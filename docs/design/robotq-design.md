@@ -1,4 +1,29 @@
+---
+document_id: "MD-001"
+title_zh: "robotd 设计文档深度解析：API 层（§3 全章）"
+title_en: "A Guide to robotd Design: APIs, Control-Loop Boundaries, and Runtime Responsibilities"
+language: "zh-CN"
+kind: "analysis_note"
+evidence_as_of: null
+indexed_on: "2026-11-23"
+---
+
 # robotd 设计文档深度解析：API 层（§3 全章）
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** robotd 的意图、状态、健康和维护接口怎样划分职责，并保护控制环的时序边界？
+
+- [FACT] 导读按上游设计文档整理意图输入、状态输出、显式启动状态机、健康判定及本地维护命名空间，区分连续意图与离散请求的接口职责。
+- [DISCUSSION] 围绕非阻塞控制环、配置归属、客户端隔离、更新回滚与多传感器对齐解释设计取舍；原文的验收条件、推迟项和开放问题需按各自阶段阅读。
+
+**适用边界：** 上游 robotd 设计文档解析与会话答疑归档，不是本仓库实现清单、当前部署状态或本次真板验证报告。
+
+**相关文档：** [MD-003 鸭子新皮质 · 设计 v1](%E9%B8%AD%E5%AD%90%E6%96%B0%E7%9A%AE%E8%B4%A8_%E8%AE%BE%E8%AE%A1v1.md)；[MD-007 语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）](../../guides/%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E5%8E%9F%E7%90%86%E4%BB%8B%E7%BB%8D.md)；[MD-011 MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）](../../report/MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88_%E7%BB%88%E7%89%88_%E5%85%A8%E6%9C%BA12x12.md)
+
+[返回总目录 · Content Index](../../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > **来源**: https://github.com/pollen-robotics/microduck/blob/main/docs/design/robotd-design.md
 > **归档日期**: 2026-09-16

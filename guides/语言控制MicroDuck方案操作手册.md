@@ -1,4 +1,30 @@
+---
+document_id: "MD-008"
+title_zh: "语言控制 MicroDuck 方案操作手册（M1+M2）"
+title_en: "MicroDuck Language-Control Operations: Persistent Sessions, Skill Evaluation, and Web v2"
+language: "zh-CN"
+kind: "operation_guide"
+evidence_as_of: "2026-11-01"
+indexed_on: "2026-11-23"
+---
+
 # 语言控制 MicroDuck 方案操作手册（M1+M2）
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 如何操作并核查 M1／M2 仿真语言控制，同时区分运行状态、契约检查和动作质量？
+
+- [LOCAL_RESULT] [AS_OF:2026-11-01] 记录 M1-A／M1-B 会话协议与中文序列、M2 技能评价器和本地 Web 原型的实现及验证；分开运行状态、契约与动作质量，单次动作通过只记 sim_smoke_passed。
+- [LOCAL_RESULT] [AS_OF:2026-11-01] 正文记录首命令从 step 0 起步时的 0.3 m 仿真距离闭环，终点误差 0.0077 m；同策略参数切换已有记录，跨模型切换和原地转向仍未验证。
+- [DISCUSSION] 已知缺口包括稳定站立后无法再起步、若干技能 pending／unknown、编码或契约限制，以及舞蹈 V4 experimental+failed；历史修复日志不表示所有能力已闭环。
+
+**适用边界：** 限持久仿真会话与本地 Web 原型；采用仿真真值定位，零新增训练且未接真机。正文各期增补与末节边界有演进痕迹，操作前应核对对应版本。
+
+**相关文档：** [MD-004 microduck 安装手册（DGX Spark / aarch64 实装记录）](microduck%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C.md)；[MD-005 网关的规则](%E7%BD%91%E5%85%B3%E7%9A%84%E8%A7%84%E5%88%99.md)；[MD-006 MicroDuck 语言控制 Web v2 · 完整操作步骤与解释](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuckWeb%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md)；[MD-007 语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E5%8E%9F%E7%90%86%E4%BB%8B%E7%BB%8D.md)；[MD-010 语言控制 MicroDuck：语音输入方案与操作说明（已实施）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E8%AF%AD%E9%9F%B3%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88%E4%B8%8E%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E.md)；[MD-013 Session 02 · MicroDuck 视频驱动舞蹈 V1–V4 两日进展](../sessions/02-MicroDuck%E8%A7%86%E9%A2%91%E9%A9%B1%E5%8A%A8%E8%88%9E%E8%B9%88V1-V4%E8%BF%9B%E5%B1%95.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 版本：M1-A/M1-B/M1-C + M2 + Web（2026-10-27）。M0 版见 `语言控制MicroDuck方案操作手册_v1.md`。
 > 原理科普（一句话如何变成仿真动作，配真实数据与图）见 `语言控制MicroDuck原理介绍.md`。

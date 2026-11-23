@@ -1,4 +1,29 @@
+---
+document_id: "MD-009"
+title_zh: "语言控制 MicroDuck：方案流程图"
+title_en: "MicroDuck Language-Control Flowcharts: Input, Validation, Acknowledgments, and Results"
+language: "zh-CN"
+kind: "technical_guide"
+evidence_as_of: null
+indexed_on: "2026-11-23"
+---
+
 # 语言控制 MicroDuck：方案流程图
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 如何用流程图查看语言输入、五道校验、50 Hz 握手和结果反馈之间的关系？
+
+- [FACT] 四张 Mermaid 图分别呈现一句话的旅程、发送后的关卡、仿真侧指令／ACK 时序，以及结果与视频返回页面的回路。
+- [DISCUSSION] 图解强调语音转文字后共用链路、预检不执行、模型只产提案、收到 ACK 才认应用、按仿真步数计时，以及失败截断后续步骤。
+
+**适用边界：** 语言控制仿真架构的配套图解，不独立证明各路径的当前实现状态、实时性能或真机可用性。
+
+**相关文档：** [MD-005 网关的规则](%E7%BD%91%E5%85%B3%E7%9A%84%E8%A7%84%E5%88%99.md)；[MD-006 MicroDuck 语言控制 Web v2 · 完整操作步骤与解释](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuckWeb%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md)；[MD-007 语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E5%8E%9F%E7%90%86%E4%BB%8B%E7%BB%8D.md)；[MD-008 语言控制 MicroDuck 方案操作手册（M1+M2）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E6%96%B9%E6%A1%88%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 日期：2026-11-01。四张流程图 + 关键设计点，拆解"从语言/文字到最终结果"的完整链路。
 > 配套：原理介绍 `语言控制MicroDuck原理介绍.md`、网关细则 `网关的规则.md`、

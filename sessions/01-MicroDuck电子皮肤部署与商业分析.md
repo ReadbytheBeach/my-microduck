@@ -1,4 +1,30 @@
+---
+document_id: "MD-012"
+title_zh: "Session 01 · MicroDuck 电子皮肤部署与商业分析"
+title_en: "MicroDuck Electronic Skin: Feasibility Discussion, Architecture, and Commercial Analysis"
+language: "zh-CN"
+kind: "analysis_note"
+evidence_as_of: null
+indexed_on: "2026-11-23"
+---
+
 # Session 01 · MicroDuck 电子皮肤部署与商业分析
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 电子皮肤方案有哪些接口与机械约束，其商业价值和端侧能力边界应怎样判断？
+
+- [PROPOSAL] 讨论四块电子皮肤的前端数字化、总线集线、robotd／tactiled 分工、两阶段接入和 Ω 形服务环，为终版工程方案提供论证背景。
+- [DISCUSSION] 商业部分比较价格、受众、生态与留存，所引订单、市场规模和算力数据保留原来源与历史语境；未证实的收购传闻不视作事实。
+- [DISCUSSION] 方案中的重量、功耗、CoP 精度与观测扩维是设计依据或估算，不替代实物测量、策略重训和耐久验证。
+
+**适用边界：** 2026-09-03 技术与商业讨论归档，没有皮肤实装或商业预测兑现证据；时效性数字和传闻不得改写为当前状态。
+
+**相关文档：** [MD-002 皮肤与新皮质对账 · 触觉通路的五次突破定位](../docs/design/%E7%9A%AE%E8%82%A4%E4%B8%8E%E6%96%B0%E7%9A%AE%E8%B4%A8%E5%AF%B9%E8%B4%A6.md)；[MD-011 MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）](../report/MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88_%E7%BB%88%E7%89%88_%E5%85%A8%E6%9C%BA12x12.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 主题：在 Pollen Robotics MicroDuck 上部署 4 块 12×12 压阻电子皮肤的技术可行性（电气 / 软件 / 机械全链路），及其商业价值与受众分析；附 Ω 形服务环工程答疑。
 > 存档日期：2026-09-03

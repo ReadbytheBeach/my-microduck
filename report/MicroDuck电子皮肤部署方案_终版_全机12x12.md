@@ -1,4 +1,30 @@
+---
+document_id: "MD-011"
+title_zh: "MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）"
+title_en: "MicroDuck Electronic-Skin Deployment Proposal: Four 12×12 Modules and a Shared Hub"
+language: "zh-CN"
+kind: "design_proposal"
+evidence_as_of: "2026-09-02"
+indexed_on: "2026-11-23"
+---
+
 # MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 如何为头部和双足设计四块电子皮肤，并控制总线、机械和运动策略集成风险？
+
+- [PROPOSAL] 提出四块统一 12×12 压阻阵列就近数字化、由 skin_hub 汇集后以单一 Dynamixel 从机接入，低优先级 tactiled 经 robotd 订阅触觉特征。
+- [PROPOSAL] 按先 I2C 零侵入验证、再总线同帧接入的两阶段路线安排扫描、电路、布线、机械安装和策略观测扩展。
+- [DISCUSSION] 带宽、功耗、增重、精度与工期属于设计核算或预期；颈部过线、总线余量和步态变化均有待台架或实物验收。
+
+**适用边界：** 以 2026-09-02 资料为基线的完整工程方案，不是皮肤已制造、已安装或已完成策略重训的部署报告。
+
+**相关文档：** [MD-001 robotd 设计文档深度解析：API 层（§3 全章）](../docs/design/robotq-design.md)；[MD-002 皮肤与新皮质对账 · 触觉通路的五次突破定位](../docs/design/%E7%9A%AE%E8%82%A4%E4%B8%8E%E6%96%B0%E7%9A%AE%E8%B4%A8%E5%AF%B9%E8%B4%A6.md)；[MD-003 鸭子新皮质 · 设计 v1](../docs/design/%E9%B8%AD%E5%AD%90%E6%96%B0%E7%9A%AE%E8%B4%A8_%E8%AE%BE%E8%AE%A1v1.md)；[MD-012 Session 01 · MicroDuck 电子皮肤部署与商业分析](../sessions/01-MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%95%86%E4%B8%9A%E5%88%86%E6%9E%90.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 **主题**：在 Pollen Robotics MicroDuck 双足机器人上部署 **4 块 12×12 = 144 点压阻式电子皮肤**（头左、头右、左脚底、右脚底）的完整工程方案——硬件架构、电路设计、通讯接入、安装固定、软件集成与实施路线。
 

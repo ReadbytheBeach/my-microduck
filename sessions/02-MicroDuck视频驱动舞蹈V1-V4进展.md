@@ -1,4 +1,30 @@
+---
+document_id: "MD-013"
+title_zh: "Session 02 · MicroDuck 视频驱动舞蹈 V1–V4 两日进展"
+title_en: "MicroDuck Video-Driven Dance V1–V4: Training Progress and Cross-Simulator Evaluation"
+language: "zh-CN"
+kind: "progress_record"
+evidence_as_of: "2026-10-18"
+indexed_on: "2026-11-23"
+---
+
 # Session 02 · MicroDuck 视频驱动舞蹈 V1–V4 两日进展
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 视频驱动舞蹈 V1–V4 的参考轨迹、奖励和地形改动改善了什么，又在哪些验收条件下失败？
+
+- [LOCAL_RESULT] [AS_OF:2026-10-18] 记录 2026-10-17 至 18 日从人体视频姿态、MicroDuck 重定向、mjlab PPO 到 ONNX 和 Isaac 回放的仿真链路；V2 改善动作幅度与原地稳定性，V3 加入坡度和轻微粗糙度。
+- [LOCAL_RESULT] [AS_OF:2026-10-18] V4 阶段一在普通、大理石和木地板九组回放中保留动作幅度，但全部 4° 组合根部位移超过 0.25 m，跨材质鲁棒性目标未通过。
+- [DISCUSSION] 结论只覆盖固定种子、单环境工程回放，没有多种子统计或真机安全验证；应同时检查漂移、接触与滑动，不能仅凭动作幅度判断改善。
+
+**适用边界：** 两日训练与跨仿真进展归档，未提供真机结果；大型模型与回放文件仅列本地项目路径，未随本文上传。
+
+**相关文档：** [MD-004 microduck 安装手册（DGX Spark / aarch64 实装记录）](../guides/microduck%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C.md)；[MD-008 语言控制 MicroDuck 方案操作手册（M1+M2）](../guides/%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E6%96%B9%E6%A1%88%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 主题：从单段人类舞蹈视频到 MicroDuck 强化学习策略，以及平地、坡地和硬质多材质地面的跨仿真验收
 > 实验日期：2026-10-17 至 2026-10-18

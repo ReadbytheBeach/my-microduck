@@ -1,4 +1,30 @@
+---
+document_id: "MD-006"
+title_zh: "MicroDuck 语言控制 Web v2 · 完整操作步骤与解释"
+title_en: "MicroDuck Language-Control Web v2: Text, Voice, Preflight Checks, and Video Operations"
+language: "zh-CN"
+kind: "operation_guide"
+evidence_as_of: "2026-11-01"
+indexed_on: "2026-11-23"
+---
+
 # MicroDuck 语言控制 Web v2 · 完整操作步骤与解释
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 如何在本地 Web v2 中审计解析结果、提交仿真动作，并查看会话与命令视频？
+
+- [FACT] [AS_OF:2026-11-01] 按页面区域说明仿真会话与 Web 启动、文字或浏览器语音输入、Kimi／规则解析切换、技能面板、停止入口及每条命令的视频片段。
+- [FACT] [AS_OF:2026-11-01] 操作区分草稿、只校验的预检和正式发送；语音先回显文本，普通动作经确认发送，停止短语走独立通道。
+- [DISCUSSION] 技能证据、使用状态和会话可执行性分别显示；正文所列可用动作与页面状态属于 2026-11-01 的本地原型说明。
+
+**适用边界：** M2 Web v2 的本地 Isaac 仿真操作指南；不是当前在线会话、生产部署或真机控制的保证。
+
+**相关文档：** [MD-004 microduck 安装手册（DGX Spark / aarch64 实装记录）](microduck%E5%AE%89%E8%A3%85%E6%89%8B%E5%86%8C.md)；[MD-005 网关的规则](%E7%BD%91%E5%85%B3%E7%9A%84%E8%A7%84%E5%88%99.md)；[MD-007 语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E5%8E%9F%E7%90%86%E4%BB%8B%E7%BB%8D.md)；[MD-008 语言控制 MicroDuck 方案操作手册（M1+M2）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E6%96%B9%E6%A1%88%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.md)；[MD-010 语言控制 MicroDuck：语音输入方案与操作说明（已实施）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E8%AF%AD%E9%9F%B3%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88%E4%B8%8E%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 日期：2026-11-01。适用版本：M2 Web v2（实时校验 + 语音 + 视频节选）。
 > 前置：`mdctl session start` 与 web 服务都用解释器 `work/dance/microduck_rl/.venv/bin/python`。

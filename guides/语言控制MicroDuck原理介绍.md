@@ -1,4 +1,30 @@
+---
+document_id: "MD-007"
+title_zh: "语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）"
+title_en: "MicroDuck Language Control: Intent Proposals, Gateway Checks, and Simulation Feedback"
+language: "zh-CN"
+kind: "technical_guide"
+evidence_as_of: "2026-11-01"
+indexed_on: "2026-11-23"
+---
+
 # 语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 一句中文如何经过解析、网关和会话服务成为可核对结果的仿真动作？
+
+- [FACT] [AS_OF:2026-11-01] 以四道关卡解释文字／语音到仿真动作的链路：模型或规则产出提案，确定性网关校验，单会话服务提交，运行时返回 ACK、状态与结果。
+- [LOCAL_RESULT] [AS_OF:2026-11-01] 以正文记录的 Isaac 运行和距离控制实例说明回执与评价器的作用；位置来源为 sim_ground_truth，单次通过限定为仿真冒烟证据。
+- [PROPOSAL] 真机 M4 仍是未来适配阶段，需独立验证技能、保留本地实时控制与急停，并替换仿真真值定位后重新标定。
+
+**适用边界：** M0–M2 与 Web v2 的历史仿真原理导读，保留站立不动吸引子、未验证技能和跨模型切换等缺口；没有 M4 真机完成结论。
+
+**相关文档：** [MD-001 robotd 设计文档深度解析：API 层（§3 全章）](../docs/design/robotq-design.md)；[MD-005 网关的规则](%E7%BD%91%E5%85%B3%E7%9A%84%E8%A7%84%E5%88%99.md)；[MD-006 MicroDuck 语言控制 Web v2 · 完整操作步骤与解释](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuckWeb%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md)；[MD-008 语言控制 MicroDuck 方案操作手册（M1+M2）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E6%96%B9%E6%A1%88%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.md)；[MD-009 语言控制 MicroDuck：方案流程图](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E7%9A%84%E6%96%B9%E6%A1%88%E6%B5%81%E7%A8%8B%E5%9B%BE.md)；[MD-010 语言控制 MicroDuck：语音输入方案与操作说明（已实施）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E8%AF%AD%E9%9F%B3%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88%E4%B8%8E%E6%93%8D%E4%BD%9C%E8%AF%B4%E6%98%8E.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 这份文档回答一个问题：**你说一句中文（或说一句语音），仿真里的鸭子是怎么动起来的？**
 > 配套：操作手册 `语言控制MicroDuck方案操作手册.md`（怎么跑命令、怎么排错）、

@@ -1,0 +1,744 @@
+{
+  "schema_version": 1,
+  "repository": "ReadbytheBeach/my-microduck",
+  "primary_language": "zh-CN",
+  "updated_on": "2026-11-23",
+  "reference_format": "https://github.com/ReadbytheBeach/robot-rsi-research",
+  "id_prefix": "MD",
+  "document_globs": [
+    "docs/**/*.md",
+    "guides/**/*.md",
+    "report/**/*.md",
+    "sessions/**/*.md"
+  ],
+  "categories": [
+    {
+      "id": "tactile",
+      "title_zh": "电子皮肤与触觉",
+      "title_en": "Electronic Skin and Touch"
+    },
+    {
+      "id": "language_control",
+      "title_zh": "语言控制与会话",
+      "title_en": "Language Control and Sessions"
+    },
+    {
+      "id": "architecture",
+      "title_zh": "运行时与世界模型架构",
+      "title_en": "Runtime and World-Model Architecture"
+    },
+    {
+      "id": "motion_learning",
+      "title_zh": "动作学习与仿真验收",
+      "title_en": "Motion Learning and Simulation Evaluation"
+    },
+    {
+      "id": "environment",
+      "title_zh": "环境安装与验证",
+      "title_en": "Environment Setup and Validation"
+    }
+  ],
+  "kinds": {
+    "analysis_note": {
+      "title_zh": "解析与讨论",
+      "title_en": "Analysis note"
+    },
+    "design_proposal": {
+      "title_zh": "设计提案",
+      "title_en": "Design proposal"
+    },
+    "operation_guide": {
+      "title_zh": "操作指南",
+      "title_en": "Operation guide"
+    },
+    "technical_guide": {
+      "title_zh": "原理导读",
+      "title_en": "Technical guide"
+    },
+    "progress_record": {
+      "title_zh": "进展记录",
+      "title_en": "Progress record"
+    }
+  },
+  "evidence_tags": {
+    "FACT": {
+      "title_zh": "来源事实",
+      "description_zh": "可核查的项目、文档或源码事实，不自动表示本项目运行通过。"
+    },
+    "AUTHOR_REPORT": {
+      "title_zh": "外部报告",
+      "description_zh": "项目作者、论文作者、独立复现者或外部评测方报告的结果，保留归属和条件。"
+    },
+    "AUTHOR_HYPOTHESIS": {
+      "title_zh": "作者假说",
+      "description_zh": "原作者提出的假说，不升级为已验证结论。"
+    },
+    "LOCAL_RESULT": {
+      "title_zh": "本地记录",
+      "description_zh": "仓库记录的本地实验、失败尝试、工具检查或合成数据结果，保留实际范围。"
+    },
+    "DISCUSSION": {
+      "title_zh": "分析推断",
+      "description_zh": "调研中的解释、推断或类比。"
+    },
+    "PROPOSAL": {
+      "title_zh": "设计建议",
+      "description_zh": "待实施或验证的设计与实验建议。"
+    },
+    "USER_CONTEXT": {
+      "title_zh": "用户前提",
+      "description_zh": "用户提供的应用条件，不据此补造未知规格。"
+    }
+  },
+  "reading_routes": [
+    {
+      "title_zh": "理解运行时与语言控制边界",
+      "title_en": "Understand runtime and language-control boundaries",
+      "document_ids": [
+        "MD-001",
+        "MD-007",
+        "MD-005",
+        "MD-009"
+      ]
+    },
+    {
+      "title_zh": "进入安装、Web 与语音仿真操作",
+      "title_en": "Explore setup, Web, and voice simulation operations",
+      "document_ids": [
+        "MD-004",
+        "MD-006",
+        "MD-010",
+        "MD-008"
+      ]
+    },
+    {
+      "title_zh": "连接电子皮肤与世界模型提案",
+      "title_en": "Connect electronic-skin and world-model proposals",
+      "document_ids": [
+        "MD-012",
+        "MD-011",
+        "MD-002",
+        "MD-003"
+      ]
+    },
+    {
+      "title_zh": "核对舞蹈迭代和技能验收",
+      "title_en": "Inspect dance iterations and skill evaluation",
+      "document_ids": [
+        "MD-013",
+        "MD-008",
+        "MD-005"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "MD-001",
+      "path": "docs/design/robotq-design.md",
+      "title_zh": "robotd 设计文档深度解析：API 层（§3 全章）",
+      "title_en": "A Guide to robotd Design: APIs, Control-Loop Boundaries, and Runtime Responsibilities",
+      "kind": "analysis_note",
+      "category": "architecture",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "topics_zh": [
+        "意图与状态接口",
+        "显式启动状态机",
+        "健康与维护职责",
+        "非阻塞控制环",
+        "多传感器时间对齐"
+      ],
+      "topics_en": [
+        "Intent and state APIs",
+        "Explicit bring-up state machine",
+        "Health and maintenance responsibilities",
+        "Non-blocking control loop",
+        "Multi-sensor time alignment"
+      ],
+      "question_zh": "robotd 的意图、状态、健康和维护接口怎样划分职责，并保护控制环的时序边界？",
+      "reading_summary": [
+        {
+          "tag": "FACT",
+          "text_zh": "导读按上游设计文档整理意图输入、状态输出、显式启动状态机、健康判定及本地维护命名空间，区分连续意图与离散请求的接口职责。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "围绕非阻塞控制环、配置归属、客户端隔离、更新回滚与多传感器对齐解释设计取舍；原文的验收条件、推迟项和开放问题需按各自阶段阅读。"
+        }
+      ],
+      "scope_zh": "上游 robotd 设计文档解析与会话答疑归档，不是本仓库实现清单、当前部署状态或本次真板验证报告。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-003",
+        "MD-007",
+        "MD-011"
+      ]
+    },
+    {
+      "document_id": "MD-002",
+      "path": "docs/design/皮肤与新皮质对账.md",
+      "title_zh": "皮肤与新皮质对账 · 触觉通路的五次突破定位",
+      "title_en": "Electronic Skin and the Neocortex Proposal: Organizing Touch Across Intelligence Layers",
+      "kind": "design_proposal",
+      "category": "tactile",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "topics_zh": [
+        "触觉通路",
+        "效价接地",
+        "传出副本与触觉残差",
+        "世界模型",
+        "事件回放优先级"
+      ],
+      "topics_en": [
+        "Tactile pathways",
+        "Valence grounding",
+        "Efference copies and tactile residuals",
+        "World models",
+        "Event replay priorities"
+      ],
+      "question_zh": "怎样把头部和足底触觉接入分层世界模型，并区分反射、预测残差与事件回放？",
+      "reading_summary": [
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "在既有皮肤与新皮质设计上，建议足底通路侧重动作条件化预测和残差，头部通路侧重稀疏触摸事件与优先回放，触觉反射保留在底层控制环。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "把超压、抚摸和滑移解释为效价原型，并讨论触觉残差与自我／世界区分的关系；这些是设计类比和待验假设，不能视作已形成自我模型的证据。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "建议对在线奖励设置衰减与上限，并用实际接触核查想象筛选的策略；具体对消机制、奖励曲线与多模态事件记录仍为开放问题。"
+        }
+      ],
+      "scope_zh": "正文明确标为未实施提案；没有触觉硬件部署、在线学习或新皮质模型验证结果。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-003",
+        "MD-011",
+        "MD-012"
+      ]
+    },
+    {
+      "document_id": "MD-003",
+      "path": "docs/design/鸭子新皮质_设计v1.md",
+      "title_zh": "鸭子新皮质 · 设计 v1",
+      "title_en": "MicroDuck Neocortex v1: An Edge–Cloud World-Model Architecture Proposal",
+      "kind": "design_proposal",
+      "category": "architecture",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "topics_zh": [
+        "边缘与云端分工",
+        "感觉流预测",
+        "迷你循环状态空间模型",
+        "日夜迭代",
+        "惊奇事件簿",
+        "分层降级"
+      ],
+      "topics_en": [
+        "Edge–cloud division of work",
+        "Sensory-stream prediction",
+        "Mini recurrent state-space model",
+        "Wake–sleep iteration",
+        "Surprise event log",
+        "Layered fallback"
+      ],
+      "question_zh": "怎样在现有反射策略与语言层之间设计持续预测感觉流的世界模型，并安排训练和降级？",
+      "reading_summary": [
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "提出端侧 L1 迷你 RSSM 预测自身感觉流、DGX Spark 上 L2 离线训练与长时程想象的分层架构，预测误差分别用于异常检测、动作预演和数据分诊。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "设计白天记录惊奇事件、夜间回传训练和蒸馏下放的循环，并要求候选经过验签与 shadow mode；MVP 先做只读预测和误差基线。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "文中模型规模、频率、资源预算和验收阈值属于方案规格；v1.1 新增事件回放优先级与持久记忆模块的开放问题。"
+        }
+      ],
+      "scope_zh": "v1／v1.1 未实施设计稿；未报告端侧推理性能、世界模型训练、闭环控制或真机验收。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-001",
+        "MD-002",
+        "MD-011"
+      ]
+    },
+    {
+      "document_id": "MD-004",
+      "path": "guides/microduck安装手册.md",
+      "title_zh": "microduck 安装手册（DGX Spark / aarch64 实装记录）",
+      "title_en": "MicroDuck Setup on DGX Spark ARM64: An Installation and Smoke-Test Record",
+      "kind": "operation_guide",
+      "category": "environment",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-09-09",
+      "topics_zh": [
+        "DGX Spark ARM64",
+        "Isaac Sim 与 Isaac Lab",
+        "CUDA 13 与 PyTorch",
+        "ONNX CPU 推理",
+        "环境隔离与冒烟验证"
+      ],
+      "topics_en": [
+        "DGX Spark ARM64",
+        "Isaac Sim and Isaac Lab",
+        "CUDA 13 and PyTorch",
+        "ONNX CPU inference",
+        "Environment isolation and smoke testing"
+      ],
+      "question_zh": "怎样在 DGX Spark 的 aarch64 环境中安装并验证 MicroDuck 的 Isaac 仿真路线？",
+      "reading_summary": [
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "记录 2026-09-09 单台 DGX Spark 上 Isaac Sim 6.0.1、Isaac Lab v3.0.0-beta2 和 PyTorch cu130 的并行安装与验证过程。"
+        },
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "本机记录包括 CUDA 可用、Isaac Lab 无头启动及 playground 冒烟：七个 ONNX 策略加载、PhysX 注册和十四关节初始化；这些检查不等于各技能动作质量验收。"
+        },
+        {
+          "tag": "FACT",
+          "text_zh": "手册保留 aarch64 的 ONNX Runtime CPU-only、conda 冲突、驱动与 Livestream 等平台限制，并给出原上游安装文档入口。"
+        }
+      ],
+      "scope_zh": "特定版本与单机环境的历史安装和仿真启动记录，不表示当前环境仍在线、通用于所有 ARM64 配置或已完成真机验证。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-006",
+        "MD-008",
+        "MD-013"
+      ]
+    },
+    {
+      "document_id": "MD-005",
+      "path": "guides/网关的规则.md",
+      "title_zh": "网关的规则",
+      "title_en": "MicroDuck Language-Control Gateway: Registry Sources, Checks, and Evidence Rules",
+      "kind": "technical_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-11-01",
+      "topics_zh": [
+        "确定性控制网关",
+        "技能注册表",
+        "指令编码与参数限值",
+        "验收证据分级",
+        "预检与停止通道"
+      ],
+      "topics_en": [
+        "Deterministic control gateway",
+        "Skill registry",
+        "Command encodings and parameter limits",
+        "Evaluation evidence levels",
+        "Preflight checks and stop channel"
+      ],
+      "question_zh": "网关怎样依据技能契约、参数来源和验收证据决定一项语言提案能否执行？",
+      "reading_summary": [
+        {
+          "tag": "FACT",
+          "text_zh": "文档将上游清单、本地技能配置和独立验收记录作为三份来源，由同一技能注册表支撑网关判决、Kimi 匹配和 Web 面板。"
+        },
+        {
+          "tag": "FACT",
+          "text_zh": "规则按编码分别校验参数，分开技能使用状态与证据状态；文件存在、哈希或形状正确都不能替代动作验收，check 预检仅校验而不发指令。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "停止与研究回放有各自明确语义；文内 available、passed 和会话可执行性的列项代表归档时不同范围，不能互相替代或推广为真机可用。"
+        }
+      ],
+      "scope_zh": "截至正文所记 2026-11-01 的仿真语言控制规则导读；不独立证明所列源码、注册表或服务的当前运行状态。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-006",
+        "MD-007",
+        "MD-008",
+        "MD-009"
+      ]
+    },
+    {
+      "document_id": "MD-006",
+      "path": "guides/语言控制MicroDuckWeb操作指南.md",
+      "title_zh": "MicroDuck 语言控制 Web v2 · 完整操作步骤与解释",
+      "title_en": "MicroDuck Language-Control Web v2: Text, Voice, Preflight Checks, and Video Operations",
+      "kind": "operation_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-11-01",
+      "topics_zh": [
+        "Web 仿真操作",
+        "文字与语音输入",
+        "技能匹配与预检",
+        "会话切换与停止",
+        "逐命令视频回放"
+      ],
+      "topics_en": [
+        "Web simulation operations",
+        "Text and voice input",
+        "Skill matching and preflight checks",
+        "Session switching and stopping",
+        "Per-command video replay"
+      ],
+      "question_zh": "如何在本地 Web v2 中审计解析结果、提交仿真动作，并查看会话与命令视频？",
+      "reading_summary": [
+        {
+          "tag": "FACT",
+          "text_zh": "按页面区域说明仿真会话与 Web 启动、文字或浏览器语音输入、Kimi／规则解析切换、技能面板、停止入口及每条命令的视频片段。"
+        },
+        {
+          "tag": "FACT",
+          "text_zh": "操作区分草稿、只校验的预检和正式发送；语音先回显文本，普通动作经确认发送，停止短语走独立通道。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "技能证据、使用状态和会话可执行性分别显示；正文所列可用动作与页面状态属于 2026-11-01 的本地原型说明。"
+        }
+      ],
+      "scope_zh": "M2 Web v2 的本地 Isaac 仿真操作指南；不是当前在线会话、生产部署或真机控制的保证。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-004",
+        "MD-005",
+        "MD-007",
+        "MD-008",
+        "MD-010"
+      ]
+    },
+    {
+      "document_id": "MD-007",
+      "path": "guides/语言控制MicroDuck原理介绍.md",
+      "title_zh": "语言控制 MicroDuck：原理介绍（M0–M2 + Web v2，M4 真机未来）",
+      "title_en": "MicroDuck Language Control: Intent Proposals, Gateway Checks, and Simulation Feedback",
+      "kind": "technical_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-11-01",
+      "topics_zh": [
+        "意图解析与任务提案",
+        "确定性网关与会话服务",
+        "指令回执与租约",
+        "仿真闭环控制",
+        "技能评价器",
+        "真机适配边界"
+      ],
+      "topics_en": [
+        "Intent parsing and task proposals",
+        "Deterministic gateway and session service",
+        "Command acknowledgments and leases",
+        "Closed-loop simulation control",
+        "Skill evaluator",
+        "Hardware-adapter boundaries"
+      ],
+      "question_zh": "一句中文如何经过解析、网关和会话服务成为可核对结果的仿真动作？",
+      "reading_summary": [
+        {
+          "tag": "FACT",
+          "text_zh": "以四道关卡解释文字／语音到仿真动作的链路：模型或规则产出提案，确定性网关校验，单会话服务提交，运行时返回 ACK、状态与结果。"
+        },
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "以正文记录的 Isaac 运行和距离控制实例说明回执与评价器的作用；位置来源为 sim_ground_truth，单次通过限定为仿真冒烟证据。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "真机 M4 仍是未来适配阶段，需独立验证技能、保留本地实时控制与急停，并替换仿真真值定位后重新标定。"
+        }
+      ],
+      "scope_zh": "M0–M2 与 Web v2 的历史仿真原理导读，保留站立不动吸引子、未验证技能和跨模型切换等缺口；没有 M4 真机完成结论。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-001",
+        "MD-005",
+        "MD-006",
+        "MD-008",
+        "MD-009",
+        "MD-010"
+      ]
+    },
+    {
+      "document_id": "MD-008",
+      "path": "guides/语言控制MicroDuck方案操作手册.md",
+      "title_zh": "语言控制 MicroDuck 方案操作手册（M1+M2）",
+      "title_en": "MicroDuck Language-Control Operations: Persistent Sessions, Skill Evaluation, and Web v2",
+      "kind": "operation_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-11-01",
+      "topics_zh": [
+        "持久仿真会话",
+        "指令协议与回执",
+        "中文序列与停止语义",
+        "距离闭环与技能切换",
+        "分级验收与已知缺口"
+      ],
+      "topics_en": [
+        "Persistent simulation sessions",
+        "Command protocol and acknowledgments",
+        "Chinese command sequences and stop semantics",
+        "Distance feedback and skill transitions",
+        "Graded evaluation and known gaps"
+      ],
+      "question_zh": "如何操作并核查 M1／M2 仿真语言控制，同时区分运行状态、契约检查和动作质量？",
+      "reading_summary": [
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "记录 M1-A／M1-B 会话协议与中文序列、M2 技能评价器和本地 Web 原型的实现及验证；分开运行状态、契约与动作质量，单次动作通过只记 sim_smoke_passed。"
+        },
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "正文记录首命令从 step 0 起步时的 0.3 m 仿真距离闭环，终点误差 0.0077 m；同策略参数切换已有记录，跨模型切换和原地转向仍未验证。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "已知缺口包括稳定站立后无法再起步、若干技能 pending／unknown、编码或契约限制，以及舞蹈 V4 experimental+failed；历史修复日志不表示所有能力已闭环。"
+        }
+      ],
+      "scope_zh": "限持久仿真会话与本地 Web 原型；采用仿真真值定位，零新增训练且未接真机。正文各期增补与末节边界有演进痕迹，操作前应核对对应版本。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-004",
+        "MD-005",
+        "MD-006",
+        "MD-007",
+        "MD-010",
+        "MD-013"
+      ]
+    },
+    {
+      "document_id": "MD-009",
+      "path": "guides/语言控制MicroDuck的方案流程图.md",
+      "title_zh": "语言控制 MicroDuck：方案流程图",
+      "title_en": "MicroDuck Language-Control Flowcharts: Input, Validation, Acknowledgments, and Results",
+      "kind": "technical_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "topics_zh": [
+        "语言控制流程图",
+        "预检与正式提交",
+        "50 Hz 指令握手",
+        "序列失败截断",
+        "结果与视频回路"
+      ],
+      "topics_en": [
+        "Language-control flowcharts",
+        "Preflight and formal submission",
+        "50 Hz command handshake",
+        "Sequence interruption on failure",
+        "Result and video feedback"
+      ],
+      "question_zh": "如何用流程图查看语言输入、五道校验、50 Hz 握手和结果反馈之间的关系？",
+      "reading_summary": [
+        {
+          "tag": "FACT",
+          "text_zh": "四张 Mermaid 图分别呈现一句话的旅程、发送后的关卡、仿真侧指令／ACK 时序，以及结果与视频返回页面的回路。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "图解强调语音转文字后共用链路、预检不执行、模型只产提案、收到 ACK 才认应用、按仿真步数计时，以及失败截断后续步骤。"
+        }
+      ],
+      "scope_zh": "语言控制仿真架构的配套图解，不独立证明各路径的当前实现状态、实时性能或真机可用性。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-005",
+        "MD-006",
+        "MD-007",
+        "MD-008"
+      ]
+    },
+    {
+      "document_id": "MD-010",
+      "path": "guides/语言控制MicroDuck语音输入方案与操作说明.md",
+      "title_zh": "语言控制 MicroDuck：语音输入方案与操作说明（已实施）",
+      "title_en": "MicroDuck Voice Input: Browser Recording, Local ASR, and Simulation Operations",
+      "kind": "operation_guide",
+      "category": "language_control",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-11-01",
+      "topics_zh": [
+        "浏览器录音",
+        "本地离线语音识别",
+        "语音回显与确认",
+        "共用语言控制链路",
+        "音频与命令视频记录"
+      ],
+      "topics_en": [
+        "Browser audio recording",
+        "Local offline speech recognition",
+        "Transcription review and confirmation",
+        "Shared language-control pipeline",
+        "Audio and command-video records"
+      ],
+      "question_zh": "如何把浏览器语音转写接入既有仿真会话，并保留确认、停止和证据记录？",
+      "reading_summary": [
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "记录 2026-10-31 将采音改为浏览器 MediaRecorder、本机 sherpa-onnx 离线转写的实施，包含 aarch64 包、模型下载、测试和 ASR 冒烟记录。"
+        },
+        {
+          "tag": "FACT",
+          "text_zh": "转写文本复用既有解析、check 预检、网关和会话链路，普通动作回显后由用户发送，停止短语独立处理；音频默认不保留。"
+        },
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "2026-11-01 增补口语同义词、页面布局和 Kimi 注册表匹配记录；正文保留较早边界描述，需按日期区分功能演进。"
+        }
+      ],
+      "scope_zh": "浏览器到本地服务器的语音输入与仿真操作记录；未接真机、未训练策略，也不提供唤醒词、声纹或连续监听。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-005",
+        "MD-006",
+        "MD-007",
+        "MD-008"
+      ]
+    },
+    {
+      "document_id": "MD-011",
+      "path": "report/MicroDuck电子皮肤部署方案_终版_全机12x12.md",
+      "title_zh": "MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）",
+      "title_en": "MicroDuck Electronic-Skin Deployment Proposal: Four 12×12 Modules and a Shared Hub",
+      "kind": "design_proposal",
+      "category": "tactile",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-09-02",
+      "topics_zh": [
+        "压阻电子皮肤",
+        "扫描前端与触觉集线",
+        "Dynamixel 总线接入",
+        "运动与触觉进程解耦",
+        "机械安装与风险预算",
+        "两阶段验证"
+      ],
+      "topics_en": [
+        "Piezoresistive electronic skin",
+        "Scanning front ends and tactile hub",
+        "Dynamixel bus integration",
+        "Motion and tactile process separation",
+        "Mechanical mounting and risk budgets",
+        "Two-stage validation"
+      ],
+      "question_zh": "如何为头部和双足设计四块电子皮肤，并控制总线、机械和运动策略集成风险？",
+      "reading_summary": [
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "提出四块统一 12×12 压阻阵列就近数字化、由 skin_hub 汇集后以单一 Dynamixel 从机接入，低优先级 tactiled 经 robotd 订阅触觉特征。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "按先 I2C 零侵入验证、再总线同帧接入的两阶段路线安排扫描、电路、布线、机械安装和策略观测扩展。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "带宽、功耗、增重、精度与工期属于设计核算或预期；颈部过线、总线余量和步态变化均有待台架或实物验收。"
+        }
+      ],
+      "scope_zh": "以 2026-09-02 资料为基线的完整工程方案，不是皮肤已制造、已安装或已完成策略重训的部署报告。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-001",
+        "MD-002",
+        "MD-003",
+        "MD-012"
+      ]
+    },
+    {
+      "document_id": "MD-012",
+      "path": "sessions/01-MicroDuck电子皮肤部署与商业分析.md",
+      "title_zh": "Session 01 · MicroDuck 电子皮肤部署与商业分析",
+      "title_en": "MicroDuck Electronic Skin: Feasibility Discussion, Architecture, and Commercial Analysis",
+      "kind": "analysis_note",
+      "category": "tactile",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "topics_zh": [
+        "电子皮肤可行性",
+        "总线与软件解耦",
+        "线缆服务环",
+        "端侧与云端边界",
+        "商业与留存分析"
+      ],
+      "topics_en": [
+        "Electronic-skin feasibility",
+        "Bus and software separation",
+        "Cable service loops",
+        "Edge and cloud boundaries",
+        "Commercial and retention analysis"
+      ],
+      "question_zh": "电子皮肤方案有哪些接口与机械约束，其商业价值和端侧能力边界应怎样判断？",
+      "reading_summary": [
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "讨论四块电子皮肤的前端数字化、总线集线、robotd／tactiled 分工、两阶段接入和 Ω 形服务环，为终版工程方案提供论证背景。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "商业部分比较价格、受众、生态与留存，所引订单、市场规模和算力数据保留原来源与历史语境；未证实的收购传闻不视作事实。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "方案中的重量、功耗、CoP 精度与观测扩维是设计依据或估算，不替代实物测量、策略重训和耐久验证。"
+        }
+      ],
+      "scope_zh": "2026-09-03 技术与商业讨论归档，没有皮肤实装或商业预测兑现证据；时效性数字和传闻不得改写为当前状态。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-002",
+        "MD-011"
+      ]
+    },
+    {
+      "document_id": "MD-013",
+      "path": "sessions/02-MicroDuck视频驱动舞蹈V1-V4进展.md",
+      "title_zh": "Session 02 · MicroDuck 视频驱动舞蹈 V1–V4 两日进展",
+      "title_en": "MicroDuck Video-Driven Dance V1–V4: Training Progress and Cross-Simulator Evaluation",
+      "kind": "progress_record",
+      "category": "motion_learning",
+      "language": "zh-CN",
+      "evidence_as_of": "2026-10-18",
+      "topics_zh": [
+        "视频人体姿态与重定向",
+        "舞蹈强化学习",
+        "跨仿真验收",
+        "坡度与硬地材质",
+        "动作幅度与根部漂移",
+        "实验可追溯性"
+      ],
+      "topics_en": [
+        "Video pose estimation and retargeting",
+        "Dance reinforcement learning",
+        "Cross-simulator evaluation",
+        "Slopes and hard-floor materials",
+        "Motion amplitude and root drift",
+        "Experiment traceability"
+      ],
+      "question_zh": "视频驱动舞蹈 V1–V4 的参考轨迹、奖励和地形改动改善了什么，又在哪些验收条件下失败？",
+      "reading_summary": [
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "记录 2026-10-17 至 18 日从人体视频姿态、MicroDuck 重定向、mjlab PPO 到 ONNX 和 Isaac 回放的仿真链路；V2 改善动作幅度与原地稳定性，V3 加入坡度和轻微粗糙度。"
+        },
+        {
+          "tag": "LOCAL_RESULT",
+          "text_zh": "V4 阶段一在普通、大理石和木地板九组回放中保留动作幅度，但全部 4° 组合根部位移超过 0.25 m，跨材质鲁棒性目标未通过。"
+        },
+        {
+          "tag": "DISCUSSION",
+          "text_zh": "结论只覆盖固定种子、单环境工程回放，没有多种子统计或真机安全验证；应同时检查漂移、接触与滑动，不能仅凭动作幅度判断改善。"
+        }
+      ],
+      "scope_zh": "两日训练与跨仿真进展归档，未提供真机结果；大型模型与回放文件仅列本地项目路径，未随本文上传。",
+      "indexed_on": "2026-11-23",
+      "related_ids": [
+        "MD-004",
+        "MD-008"
+      ]
+    }
+  ]
+}

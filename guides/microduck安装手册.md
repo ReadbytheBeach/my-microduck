@@ -1,4 +1,30 @@
+---
+document_id: "MD-004"
+title_zh: "microduck 安装手册（DGX Spark / aarch64 实装记录）"
+title_en: "MicroDuck Setup on DGX Spark ARM64: An Installation and Smoke-Test Record"
+language: "zh-CN"
+kind: "operation_guide"
+evidence_as_of: "2026-09-09"
+indexed_on: "2026-11-23"
+---
+
 # microduck 安装手册（DGX Spark / aarch64 实装记录）
+
+<!-- BEGIN GENERATED READING SUMMARY -->
+## 阅读摘要 · Reading Summary
+
+**核心问题：** 怎样在 DGX Spark 的 aarch64 环境中安装并验证 MicroDuck 的 Isaac 仿真路线？
+
+- [LOCAL_RESULT] [AS_OF:2026-09-09] 记录 2026-09-09 单台 DGX Spark 上 Isaac Sim 6.0.1、Isaac Lab v3.0.0-beta2 和 PyTorch cu130 的并行安装与验证过程。
+- [LOCAL_RESULT] [AS_OF:2026-09-09] 本机记录包括 CUDA 可用、Isaac Lab 无头启动及 playground 冒烟：七个 ONNX 策略加载、PhysX 注册和十四关节初始化；这些检查不等于各技能动作质量验收。
+- [FACT] [AS_OF:2026-09-09] 手册保留 aarch64 的 ONNX Runtime CPU-only、conda 冲突、驱动与 Livestream 等平台限制，并给出原上游安装文档入口。
+
+**适用边界：** 特定版本与单机环境的历史安装和仿真启动记录，不表示当前环境仍在线、通用于所有 ARM64 配置或已完成真机验证。
+
+**相关文档：** [MD-006 MicroDuck 语言控制 Web v2 · 完整操作步骤与解释](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuckWeb%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.md)；[MD-008 语言控制 MicroDuck 方案操作手册（M1+M2）](%E8%AF%AD%E8%A8%80%E6%8E%A7%E5%88%B6MicroDuck%E6%96%B9%E6%A1%88%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.md)；[MD-013 Session 02 · MicroDuck 视频驱动舞蹈 V1–V4 两日进展](../sessions/02-MicroDuck%E8%A7%86%E9%A2%91%E9%A9%B1%E5%8A%A8%E8%88%9E%E8%B9%88V1-V4%E8%BF%9B%E5%B1%95.md)
+
+[返回总目录 · Content Index](../README.md)
+<!-- END GENERATED READING SUMMARY -->
 
 > 本文档是 2026-09-09 在 NVIDIA DGX Spark（GB10 Grace Blackwell，ARM64）上
 > 完成 microduck-ros2-isaac 项目 **Isaac 路线** 的完整安装与验证记录。
