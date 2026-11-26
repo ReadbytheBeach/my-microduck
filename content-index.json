@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "ReadbytheBeach/my-microduck",
   "primary_language": "zh-CN",
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-11-26",
   "reference_format": "https://github.com/ReadbytheBeach/robot-rsi-research",
   "id_prefix": "MD",
   "document_globs": [
@@ -118,7 +118,8 @@
         "MD-012",
         "MD-011",
         "MD-002",
-        "MD-003"
+        "MD-003",
+        "MD-014"
       ]
     },
     {
@@ -738,6 +739,54 @@
       "related_ids": [
         "MD-004",
         "MD-008"
+      ]
+    },
+    {
+      "document_id": "MD-014",
+      "path": "docs/research/触觉交互后续研究计划.md",
+      "title_zh": "MicroDuck 夹爪、嘴喙与头部触觉交互后续研究计划",
+      "title_en": "MicroDuck Future Research Topics: Gripper, Mouth and Beak Manipulation, and Head Touch Interaction",
+      "kind": "design_proposal",
+      "category": "tactile",
+      "language": "zh-CN",
+      "evidence_as_of": null,
+      "content_date": "2026-11-26",
+      "content_date_kind": "record",
+      "topics_zh": [
+        "夹爪接触交互",
+        "嘴与喙部操作",
+        "头部触觉互动",
+        "触觉数据与标定",
+        "真实反馈与训练循环"
+      ],
+      "topics_en": [
+        "Gripper contact interaction",
+        "Mouth and beak manipulation",
+        "Head touch interaction",
+        "Tactile data and calibration",
+        "Real-world feedback and training loops"
+      ],
+      "question_zh": "未来夹爪、嘴／喙和头部触觉分别应研究哪些交互目标、接触反馈与进入条件？",
+      "reading_summary": [
+        {
+          "tag": "USER_CONTEXT",
+          "text_zh": "用户计划稍后研究增加夹爪，或利用嘴／喙与头部形成新的接触交互入口；三个主题均记为 later_research，尚未选型、实施或确定日程。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "分别保留夹爪抓取与交接、嘴／喙主动接触操作、头部触摸回应三个方向；候选最小实验与进入条件供后续选择，不作为已确定任务。"
+        },
+        {
+          "tag": "PROPOSAL",
+          "text_zh": "建议同步触觉、IMU、关节和动作结果，先建立简单特征基线，再评价预训练触觉表示对失败分析及训练内容选择的收益。"
+        }
+      ],
+      "scope_zh": "仅记录未来研究意向和候选方案；没有新增夹爪或触觉部署、硬件兼容验证、训练结果或日程承诺。现有嘴部能力、负载与传感规格需另行核实。",
+      "indexed_on": "2026-11-26",
+      "related_ids": [
+        "MD-011",
+        "MD-002",
+        "MD-003"
       ]
     }
   ]

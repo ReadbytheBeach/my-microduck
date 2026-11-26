@@ -33,6 +33,7 @@ For model readers: start with the registry's `question_zh`, `topics_zh` / `topic
 2. [MD-011 MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）](report/MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88_%E7%BB%88%E7%89%88_%E5%85%A8%E6%9C%BA12x12.md)
 3. [MD-002 皮肤与新皮质对账 · 触觉通路的五次突破定位](docs/design/%E7%9A%AE%E8%82%A4%E4%B8%8E%E6%96%B0%E7%9A%AE%E8%B4%A8%E5%AF%B9%E8%B4%A6.md)
 4. [MD-003 鸭子新皮质 · 设计 v1](docs/design/%E9%B8%AD%E5%AD%90%E6%96%B0%E7%9A%AE%E8%B4%A8_%E8%AE%BE%E8%AE%A1v1.md)
+5. [MD-014 MicroDuck 夹爪、嘴喙与头部触觉交互后续研究计划](docs/research/%E8%A7%A6%E8%A7%89%E4%BA%A4%E4%BA%92%E5%90%8E%E7%BB%AD%E7%A0%94%E7%A9%B6%E8%AE%A1%E5%88%92.md)
 
 ### 核对舞蹈迭代和技能验收 · Inspect dance iterations and skill evaluation
 
@@ -49,6 +50,7 @@ For model readers: start with the registry's `question_zh`, `topics_zh` / `topic
 | MD-002 | [皮肤与新皮质对账 · 触觉通路的五次突破定位](docs/design/%E7%9A%AE%E8%82%A4%E4%B8%8E%E6%96%B0%E7%9A%AE%E8%B4%A8%E5%AF%B9%E8%B4%A6.md) | Electronic Skin and the Neocortex Proposal: Organizing Touch Across Intelligence Layers | 设计提案 · Design proposal | 未注明 · Not specified |
 | MD-011 | [MicroDuck 电子皮肤部署方案（终版 · 全机 12×12）](report/MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E6%96%B9%E6%A1%88_%E7%BB%88%E7%89%88_%E5%85%A8%E6%9C%BA12x12.md) | MicroDuck Electronic-Skin Deployment Proposal: Four 12×12 Modules and a Shared Hub | 设计提案 · Design proposal | 2026-09-02 |
 | MD-012 | [Session 01 · MicroDuck 电子皮肤部署与商业分析](sessions/01-MicroDuck%E7%94%B5%E5%AD%90%E7%9A%AE%E8%82%A4%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%95%86%E4%B8%9A%E5%88%86%E6%9E%90.md) | MicroDuck Electronic Skin: Feasibility Discussion, Architecture, and Commercial Analysis | 解析与讨论 · Analysis note | 未注明 · Not specified |
+| MD-014 | [MicroDuck 夹爪、嘴喙与头部触觉交互后续研究计划](docs/research/%E8%A7%A6%E8%A7%89%E4%BA%A4%E4%BA%92%E5%90%8E%E7%BB%AD%E7%A0%94%E7%A9%B6%E8%AE%A1%E5%88%92.md) | MicroDuck Future Research Topics: Gripper, Mouth and Beak Manipulation, and Head Touch Interaction | 设计提案 · Design proposal | 记录 2026-11-26；证据截止未注明 |
 
 ### 语言控制与会话 · Language Control and Sessions
 
