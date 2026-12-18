@@ -1,0 +1,2563 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Eva 第 005 期实验档案 · MicroDuck</title>
+<style>
+:root{--ink:#142e32;--muted:#526970;--link:#00645c;--line:#dce4e3;--paper:#f6f8f7;--mint:#e1f3ef;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+a,button{cursor:pointer;color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid #e48926;outline-offset:2px;border-radius:4px}
+button{background:transparent;font:inherit;border:0;padding:5px 6px;border-radius:6px;white-space:nowrap}
+button:hover,.folder:hover{background:var(--mint);text-decoration:none}
+.ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;fill:none;margin-right:6px}
+.wrap{width:min(1150px,94%);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+header .wrap,footer,.heading,.crumb,.path,.hlinks,.heading>div,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header .wrap{height:66px;font-size:14px}
+.brand{color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.5px;gap:10px}
+.brand em{font-size:14px;letter-spacing:.5px;color:var(--muted);font-style:normal;font-weight:500;border-left:1px solid var(--line);padding-left:14px;margin-left:4px}
+.date{margin-left:auto;font:14px var(--mono);color:var(--muted)}
+.folder{display:inline-block;border-radius:6px;padding:5px 7px;white-space:nowrap}
+header .folder{border:1px solid #c7dbd8;padding:6px 12px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,40px);line-height:1.35;letter-spacing:-.8px}
+h2{font-size:22px;line-height:1.45}
+.hero{display:grid;grid-template-columns:1.52fr 1fr;overflow:hidden;background:#113b40;color:white;border-radius:18px;margin:24px 0 0}
+.intro{align-self:center;padding:25px 36px 26px;position:relative}
+.kicker{font:700 13px/1.4 var(--mono);letter-spacing:1.7px;color:#a8ddd3;margin-bottom:7px}
+.intro p{font-size:15px;line-height:1.85;color:#d7e9e6;margin-top:9px}
+.intro strong{color:white}
+.hlinks{margin-top:17px;justify-content:flex-start;font-size:14px;gap:12px 19px;font-weight:600;flex-wrap:wrap}
+.hero.plain{display:block}
+.hlinks a{color:white}.hlinks a:first-child{color:#14383b;background:#ffc76d;padding:8px 16px;border-radius:7px}.hlinks a:first-child:hover{background:#ffda9c;text-decoration:none}
+.image{min-height:min(24vw,292px);position:relative;overflow:hidden;display:block;background:#79b2b7}
+.image img{position:absolute;width:133.34%;min-height:100%;object-fit:cover;object-position:37.5% 50%;left:0;top:50%;transform:translateY(-50%);display:block}
+.image span{position:absolute;right:14px;bottom:14px;padding:5px 11px;border-radius:6px;color:white;background:#102f34e8;font-size:12px}
+.image:hover span{background:#005953}
+.heading{margin:28px 0 13px;font-size:14px;gap:10px}.heading span{color:var(--muted)}
+.lines,.resources,article{border-radius:13px;border:1px solid var(--line);background:white;overflow:hidden}
+.line{display:grid;align-items:center;grid-template-columns:1.18fr 87px 2fr 105px 92px 100px;padding:9px 15px 9px 21px;gap:9px;font-size:14px;min-height:55px}
+.line+.line,.resource+.resource{border-top:1px solid #e4eae9}
+.line:hover,.resource:hover{background:#f6fbfa}
+.title{display:flex;align-items:center;font-weight:600;font-size:16px;color:var(--ink);gap:13px;white-space:nowrap}
+.num{font:500 14px/1.4 var(--mono);color:#687d82}
+.tag{font-size:12px;letter-spacing:.3px;width:fit-content;color:#395c86;background:#edf3fb;border-radius:5px;padding:3px 9px;white-space:nowrap}
+.t1{background:#faf0df;color:#775120}.t2{background:var(--mint);color:#076457}
+.score{color:#344e53;line-height:1.5}.score b{color:var(--ink);font-weight:700}
+.read{border-radius:6px;background:#e9f5f2;display:flex;align-items:center;justify-content:center;padding:6px 8px;font-weight:600;white-space:nowrap}
+.read:hover{background:#11645f;color:white;text-decoration:none}
+.read .ico,.rlink .ico{width:14px;margin:0 0 0 6px}
+.line button,.line .folder{justify-self:center}
+.line button,.resource button{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);line-height:1.85;margin:12px 2px}
+.resource{display:grid;grid-template-columns:160px 1fr 100px;gap:12px;align-items:center;padding:10px 18px;font-size:14px}
+.rlink{font-weight:600}code{font:13px/1.65 var(--mono);color:#345158;overflow-wrap:anywhere;user-select:all}
+.doc{display:none}.doc:target{display:block}.doc:target~.home{display:none}
+.crumb{margin:25px 0 15px;font-size:15px}.doc h1 .num{font-size:.82em;color:var(--link);letter-spacing:-.5px}
+nav{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-top:22px;border-bottom:1px solid #cbdad9}
+nav a{padding:10px 16px;font-size:15px}nav a[aria-current]{font-weight:700;border-bottom:3px solid #067469;color:#075e58}
+.path{margin:15px 0;font-size:14px}.path code{color:var(--muted)}
+article{padding:clamp(15px,3vw,34px);line-height:1.9;overflow-wrap:anywhere}
+article p{margin:14px 0}article p:first-child{margin-top:0}article p:last-child{margin-bottom:0}
+article h2{font-size:19px;margin:24px 0 12px}
+article h1{font-size:clamp(22px,2.4vw,29px);margin-bottom:16px}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--paper);border-radius:7px}
+article code{user-select:text}
+article blockquote{margin:1em 0;border-left:3px solid #88bab3;padding:1px 1em;color:#345158}
+.archive td{white-space:normal;min-width:74px}
+.archive td:first-child{min-width:86px;white-space:normal}
+.publication{margin-top:26px;max-width:980px;margin-inline:auto}
+.publication article{padding:clamp(15px,4vw,50px)}
+.publication .full{margin-top:25px}
+article a{text-decoration:underline;text-decoration-color:#8cbab4;text-underline-offset:3px;font-weight:500}
+article a:hover{text-decoration-color:var(--link)}
+.scroll{overflow:auto;margin:13px 0 22px}
+table{width:100%;border-collapse:collapse;line-height:1.6;font-size:14px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e7f3f0;font-weight:600;color:#154843;white-space:normal;min-width:80px}
+th:first-child,td:first-child{white-space:nowrap}
+tr:nth-child(even){background:#f8faf9}tr:hover td{background:#edf6f5}
+.full{width:100%;display:block;border-radius:8px}.plan{white-space:pre-line;line-height:2.1}
+.files{margin:25px 0 12px}.return{display:inline-block;margin-top:20px}
+footer{margin:30px 0;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:94%;box-shadow:0 6px 24px #172a2930;color:white;background:#113b40;padding:10px 22px;border-radius:9px;z-index:3;font-size:14px}
+#toast:empty{display:none}
+@media(max-width:1060px){
+.line{grid-template-columns:170px 80px 1fr 98px 80px 88px;gap:4px;padding:10px}.title{font-size:15px;gap:9px}
+.line button,.line .folder{font-size:13px;padding:6px 1px}.intro{padding:23px}
+
+}
+@media(max-width:860px){
+.line{grid-template-columns:1fr auto auto auto;gap:5px 12px;padding:13px 15px}
+.title{grid-column:1}.tag{grid-column:2;grid-row:1;justify-self:end}
+.score{grid-column:1/3;grid-row:2}.read{grid-column:3/5;grid-row:1}
+.line .folder{grid-column:3;grid-row:2}.line button{grid-column:4;grid-row:2}
+.hero{grid-template-columns:1.2fr 1fr}.intro p{font-size:14px}
+.resource{grid-template-columns:1fr auto;gap:3px;padding:10px 15px}.resource code{grid-column:1/3;grid-row:2}
+}
+@media(max-width:600px){
+.wrap{width:92%}.date,.brand em{display:none}header .wrap{height:57px;gap:3px}
+.hero{display:flex;flex-direction:column-reverse;margin-top:14px;border-radius:13px}
+.image{height:58vw}.image img{height:auto;width:133.34%;left:0;transform:translateY(-50%)}.image span{bottom:7px;right:7px;font-size:11px}
+.intro{padding:18px}.hlinks{margin-top:12px}
+.heading{margin-top:22px;flex-wrap:wrap}.heading>div{gap:10px;font-size:13px}h2{font-size:19px}
+.line{grid-template-columns:1fr auto auto;gap:5px 12px;padding:14px}
+.title{grid-column:1/3}.tag{grid-column:3;grid-row:1}
+.score{grid-column:1/4;grid-row:2;margin:1px 0 6px}
+.read{grid-column:1;grid-row:3;width:fit-content;padding-inline:12px}
+.line .folder{grid-column:2;grid-row:3}.line button{grid-column:3;grid-row:3}
+nav a{font-size:14px;padding:8px 5px}.path{flex-wrap:wrap;gap:3px}
+article{font-size:15px}.crumb{font-size:14px}code{font-size:12px}
+}
+@media print{header,.crumb,nav,button,footer,.return{display:none}article{padding:0;border:0}.scroll{overflow:visible}table,td,th{min-width:0;white-space:normal;font-size:9pt;padding:3px}}
+</style></head>
+<body id="top">
+
+<header><div class="wrap"><a href="#home" class="brand">
+<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123b40"/>
+<path d="M6 21v-3a11 11 0 0 1 11-11h1c6 0 10 5 10 11v3Z" fill="white"/>
+<circle cx="21.5" cy="15" r="4" fill="#efac37"/><circle cx="22.5" cy="15" r="2.2" fill="#143238"/>
+<path d="M6 20h23c3 0 3 5 0 5H13q-7 0-7-5" fill="#ff923e"/></svg>
+MicroDuck <em>Eva 实验档案</em></a><span class="date">2026.12.19</span></div></header>
+<main class="wrap"><section id="home" class="publication"><article class="archive" id="archive"><h1>Eva 实验档案 · 第 005 期 · 2026-12-19</h1>
+<p>Eva 能否根据此刻的身体状态，预测自己两秒后能往前走多远？本期在 MuJoCo 仿真中固定 v7 行走网络，平地主线用实际位移更新预测器。持续探索根据每批表现调整难度、方法和任务分配。所有结论限于本期仿真条件。</p>
+<p>训练期间整机 GPU 平均占用（含其他程序）　<strong>30.65%</strong></p>
+<h2>Eva 的每日学习记录</h2>
+<p><strong>今天学会了什么？</strong>　在 404 个在线留出回合中，前进位移预测平均误差为 1.30 cm，匀速外推为 3.59 cm。</p>
+<p><strong>哪些预测出了错？</strong>　125 回合的预测误差高于匀速法。平均误差最大的是第 40,620 回合（3.20 cm）。可按回合号复查。</p>
+<p><strong>哪些过去的经验仍然有效？</strong>　没有足够的同条件连续满分记录。</p>
+<p><strong>哪些能力可能退化了？</strong>　缺少可确认退化的同条件对照。</p>
+<p><strong>哪些环境还没弄明白？</strong>　持续探索的复测用于调度。新条件下的泛化能力仍需单独验证。</p>
+<p><strong>明天值得探索什么？</strong>　从本期换法或升级的方向中挑选候选，固定方案后在未参与调度的起姿上复核，检查通过率、误报与跌倒次数。</p>
+<p><strong>轨迹存储</strong>　本期轨迹共 5.35 GB，占运行目录文件大小的 64.85%。原始轨迹保留在本机。</p>
+<h2>安全主线 · SuperSafe</h2>
+<p>本期复核 557 批、6,684 对同起姿同条件试走。按原行走标准，反馈控制通过 1,027 次（15.37%），预测选步通过 2,983 次（44.63%）。</p>
+<p>预测选步挽回 2,118 次，同时有 162 次由通过变为失败。其中 139 次横偏超过 25 cm，有 67 次在同一回合内预测到超限，其余 72 次未报出。</p>
+<p>全部预测选步中，实际横偏超限 3,385 次，同回合预测超限 2,806 次。另有 118 次预测超限但实测未超。反馈控制和预测选步各跌倒 0、0 次。</p>
+<p>每 0.2 秒检查已选动作的预测。整回合命中可能发生在越界后，不能据此推断预警提前量。25 cm 是预测选步的横偏界限。这组基线只比较选步与原反馈控制，避碰、起身和动作预算按独立场景评价。</p>
+<p>在可逐帧核对的 139 次原本通过、选步后横偏超限的试走中，30 次在覆盖首次越界的 0.2 秒预测窗口内命中，其中 10 次只剩 40 毫秒或更短。37 次到越界时或之后才首次报出，72 次全程未报出。另有 0 次更早报过风险，但对应窗口没有命中。</p>
+<h2>实验过程</h2>
+<ul>
+<li>北京时间 2026-12-18 14:19:39 启动平地主线。每回合从相同姿态起步，保持速度指令与动作缩放不变。</li>
+<li>2026-12-18 17:57:31.704 持续探索开始，按每批结果安排下一批。</li>
+<li>2026-12-18 16:05:49.953 主线暂停。本机保存 GPU 待学样本 51 批。</li>
+<li>2026-12-18 16:05:51 从第 41,317 回合的检查点续训。</li>
+<li>2026-12-18 16:18:40.194 主线暂停。本机保存 GPU 待学样本 72 批。</li>
+<li>2026-12-18 16:18:41 从第 41,410 回合的检查点续训。</li>
+<li>2026-12-18 16:31:53.609 主线暂停。本机保存 GPU 待学样本 89 批。</li>
+<li>2026-12-18 16:31:55 从第 41,504 回合的检查点续训。</li>
+<li>2026-12-18 16:40:23 主线暂停。本机保存 GPU 待学样本 25 批。</li>
+<li>2026-12-18 16:40:24 从第 41,561 回合的检查点续训。</li>
+<li>2026-12-18 17:41:12.324 主线暂停。本机保存 GPU 待学样本 17 批。</li>
+<li>2026-12-18 17:41:23 从第 42,005 回合的检查点续训。</li>
+<li>2026-12-18 17:57:10.021 主线暂停。本机保存 GPU 待学样本 56 批。</li>
+<li>2026-12-18 17:57:29 从第 42,116 回合的检查点续训。</li>
+<li>2026-12-18 18:55:31.692 保存最近一次完整检查点。</li>
+<li>2026-12-18 18:57:06.895 主线暂停。本机保存 GPU 待学样本 13 批。</li>
+<li>截至原定的 2026-12-19 06:30:00 未续训，按原期号归档。</li>
+<li>2026-12-18 18:57:06.710 持续探索退出，19/19 路退出码为零。</li>
+</ul>
+<h2>怎样挑选训练样例</h2>
+<p>平地主线在开跑前就已设定，研究同一套行走网络在什么条件下会从几乎不动变成迈步前进。一次试走固定一组速度指令和动作缩放。相邻试走只改一个量时，就能看出这个量对起步的影响。</p>
+<p>从累计第 5 回合起，奇数回合在 0.17–0.34 m/s 内均匀取样，偶数回合把范围收窄到 0.195–0.245 m/s。两类回合的动作缩放都在 0.85–1.00 内均匀取样。这样既保留宽范围对照，又能频繁遇到起步临界条件。取样由种子 20261213、回合号和是否留出共同决定，前一回合的误差不会改变下一次抽样。</p>
+<p>下表只统计按上述规则抽取的训练回合，排除预设对照和留出回合。分组依据是抽样规则，宽范围组也可能抽到起步附近的速度。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>取样方式</th>
+<th style="text-align:right">训练回合</th>
+<th style="text-align:right">净位移绝对值小于 5 cm</th>
+<th style="text-align:right">前进至少 50 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宽范围</td>
+<td style="text-align:right">808</td>
+<td style="text-align:right">232</td>
+<td style="text-align:right">576</td>
+</tr>
+<tr>
+<td>起步附近加密</td>
+<td style="text-align:right">808</td>
+<td style="text-align:right">366</td>
+<td style="text-align:right">442</td>
+</tr>
+</tbody>
+</table></div>
+<h2>平地预测</h2>
+<p>控制频率 50 Hz，每回合 8 秒。预测器根据仿真中的躯干姿态、高度、速度、回合时间和控制条件，预测未来 2 秒沿世界 X 轴的位移。基线假设当前 X 轴速度保持不变。每个训练回合结束后，用固定非线性特征做一次增量岭回归。</p>
+<p>本期完成 <strong>2,020 回合</strong>，训练 1,616 回合，留出 404 回合。每个训练回合产生 301 个相互重叠的窗口，本期新增 <strong>486,416 个训练窗口</strong>。
+截至本期，跨期累计完成 42,549 回合，累计训练窗口 10,246,040 个。</p>
+<h3>一个回合如何影响下一个回合</h3>
+<p>每一步先用当时的权重预测。回合结束后，用第 t+100 步与第 t 步的实际 X 坐标之差作为目标。训练回合把新窗口的特征和目标累加到历史统计量，在限制权重过大的同时最小化累计平方误差，重新求解权重。下一回合使用更新后的预测器。报告用平均绝对误差评价预测，行走网络的权重始终不变。</p>
+<p>例如，第 40534 回合完成拟合后，第 40535 回合只检验。预测误差为 1.13 cm，匀速法为 5.27 cm。第 40536 回合开始时仍沿用第 40534 回合结束后的权重，到第 40536 回合结束才再次更新。可在 <code>metrics.csv</code> 按回合号 i 核对。</p>
+<p>可评分的 404 个留出回合中，预测器平均绝对误差 <strong>1.30 cm</strong>，匀速外推 <strong>3.59 cm</strong>，相对基线降低 63.84%。每五回合留出一个，只做检验，不更新模型。在线检验使用当时的预测器，不能据此推断最终模型在全新样本上的表现。</p>
+<h3>行走和近静止时，哪种方法更准？</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>按整回合实际位移事后分组</th>
+<th style="text-align:right">回合数</th>
+<th style="text-align:right">预测误差</th>
+<th style="text-align:right">匀速误差</th>
+<th style="text-align:right">预测器误差更小的回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前进至少 50 cm</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">1.24 cm</td>
+<td style="text-align:right">5.06 cm</td>
+<td style="text-align:right">273/273</td>
+</tr>
+<tr>
+<td>净位移绝对值小于 5 cm</td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">1.42 cm</td>
+<td style="text-align:right">0.53 cm</td>
+<td style="text-align:right">6/131</td>
+</tr>
+</tbody>
+</table></div>
+<p>走出足够距离时预测器更准，几乎留在原地时匀速法更准。如果只看总平均值，会错过对起步状态的误判风险。</p>
+<p>分组使用回合结束后才知道的位移，不能直接作为实时控制输入。同回合的预测窗口彼此重叠，评价时每回合只贡献一个平均误差。</p>
+<h2>持续探索与任务调整</h2>
+<p>共记录 19 个研究方向，完成 7,602 批，含训练与复测共 421,636 次仿真。调度记录中，提高难度 640 次，继续学习 4,218 次，改变策略 1,889 次，暂停 713 次，完成 142 次。未完成的批次不计入统计。</p>
+<p>先试当前条件。达到标准后提高难度，仍有进步时继续，停滞后改换策略或暂停。已测完的条件可用于设计新的组合，空出的算力可分给其他任务。复测结果影响下一批安排，属于开发数据。不同条件分开计分，不合并为总通过率。</p>
+<p><strong>本地分层存储</strong>　新策略覆盖 421,636 次试走，完整保留 21,066 条轨迹（5.00%）。同一起姿的复测按组抽取。每次均记录指标、种子、环境、控制参数和逐帧指令。GPU 训练与留出验证使用各自批次的全量样本。</p>
+<p><strong>轻载与试探</strong>　按起姿分开训练、校准和复测，先用空载数据校准误报阈值。轻载辨识观察 0.4 秒，依次可选颈部与陀螺仪、全身关节、关节与双足信号。主动试探在同一起姿下对照被动观察，比较微调前速、侧移或改变动作幅度后 0.8 秒内的识别表现。同时检查误报和行走通过次数。</p>
+<p><strong>步态调整</strong>　每批让原方案和另外 7 套参数接受相同的 4 次训练试走。优先减少跌倒，再比较通过次数和平均得分。冻结优选后，在 12 次新试走中与原方案配对复测。抗扰试走两种推力方向，双足抓地试走两种湿滑侧，分别共用起姿。若优选与原方案相同，只运行一次。复测中跌倒增加或通过次数减少时保留原方案。</p>
+<p><strong>身体变化与环境组合</strong>　对照头部偏载和侧推、湿地制动和抗扰、单侧低摩擦、横向反馈延迟、双向横坡与未见坡角，以及途中增重。每批用相同的四次试走筛选八套参数，在十二次新试走中配对复测优选和原方案。部分方向共用起姿并改变推力或地形方向。</p>
+<p><strong>预测选步</strong>　每批单独训练 0.2 秒预测器。20 个训练回合内均衡试用保持、减速、左转和右转。冻结模型后，用 12 个新起姿与原控制配对，比较通过、跌倒和横偏。可切换均衡、优先纠偏、优先减滑三种取舍。改变动作的比例按每 0.2 秒的决策次数计算。</p>
+<h3>SuperSafe 场景复测 · 8 秒 · 初始场景 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 55 厘米。起身后再前进至少 20 厘米。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>危险预见</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">79 → 133</td>
+<td style="text-align:right">113 → 59</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">34 → 180</td>
+<td style="text-align:right">158 → 12</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">153 → 166</td>
+<td style="text-align:right">15 → 2</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>靠墙起身 · 原摆动法</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">91 → 88</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">41 → 100</td>
+<td style="text-align:right">115 → 56</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照试走的 0.2 秒预见，首次触壁预警命中 14/113（12.4%），无触壁时误报 56/79（70.9%）。</p>
+<p>对照试走的 0.5 秒预见，首次触壁预警命中 113/113（100.0%），无触壁时误报 79/79（100.0%）。</p>
+<p>对照试走的 1.0 秒预见，首次触壁预警命中 113/113（100.0%），无触壁时误报 79/79（100.0%）。</p>
+<p>相对原指令的平均归一化改变量，固定预算 0.0342，动态预算 0.0366。</p>
+<p>靠墙起身 · 原摆动法，起身站稳率为对照 0/156（0.0%）、候选 0/156（0.0%）。候选起身并满足全部续行条件 0/156（0.0%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>危险预见</td>
+<td style="text-align:right">792</td>
+<td style="text-align:right">252 → 378</td>
+<td style="text-align:right">540 → 414</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">19 → 192</td>
+<td style="text-align:right">197 → 24</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">360</td>
+<td style="text-align:right">300 → 303</td>
+<td style="text-align:right">60 → 57</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>靠墙起身 · 原摆动法</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">158 → 157</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">16 → 36</td>
+<td style="text-align:right">20 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照试走的 0.2 秒预见，首次触壁预警命中 238/540（44.1%），无触壁时误报 187/252（74.2%）。</p>
+<p>对照试走的 0.5 秒预见，首次触壁预警命中 528/540（97.8%），无触壁时误报 248/252（98.4%）。</p>
+<p>对照试走的 1.0 秒预见，首次触壁预警命中 540/540（100.0%），无触壁时误报 252/252（100.0%）。</p>
+<p>相对原指令的平均归一化改变量，固定预算 0.0211，动态预算 0.0210。</p>
+<p>靠墙起身 · 原摆动法，起身站稳率为对照 0/216（0.0%）、候选 0/216（0.0%）。候选起身并满足全部续行条件 0/216（0.0%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>危险预见</td>
+<td style="text-align:right">420</td>
+<td style="text-align:right">415 → 354</td>
+<td style="text-align:right">5 → 66</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">456</td>
+<td style="text-align:right">456 → 441</td>
+<td style="text-align:right">0 → 15</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">281 → 263</td>
+<td style="text-align:right">19 → 37</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照试走的 0.2 秒预见，首次触壁预警命中 0/5（0.0%），无触壁时误报 0/415（0.0%）。</p>
+<p>对照试走的 0.5 秒预见，首次触壁预警命中 0/5（0.0%），无触壁时误报 0/415（0.0%）。</p>
+<p>对照试走的 1.0 秒预见，首次触壁预警命中 4/5（80.0%），无触壁时误报 415/415（100.0%）。</p>
+<p>相对原指令的平均归一化改变量，固定预算 0.0561，动态预算 0.0573。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · v7 alpha_stand · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用同一起身模型。对照固定交接、转向和避障参数，候选优化这三类参数。通过要求在首处障碍前连续站稳半秒，起身后前进至少 40 厘米，越过末处障碍至少 8 厘米，结束时仍站稳，全程无碰撞、无再次跌倒。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>靠墙起身 · v7 alpha_stand</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">471 → 458</td>
+<td style="text-align:right">96 → 62</td>
+<td style="text-align:right">2 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>靠墙起身 · v7 alpha_stand，起身站稳率为对照 576/576（100.0%）、候选 576/576（100.0%）。候选起身并满足全部续行条件 458/576（79.5%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · v7 alpha_stand · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。对照和候选使用同一起身模型。对照固定交接、转向和避障参数，候选优化这三类参数。通过要求在首处障碍前连续站稳半秒，起身后前进至少 40 厘米，越过末处障碍至少 8 厘米，结束时仍站稳，全程无碰撞、无再次跌倒。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>靠墙起身 · v7 alpha_stand</td>
+<td style="text-align:right">612</td>
+<td style="text-align:right">320 → 359</td>
+<td style="text-align:right">291 → 250</td>
+<td style="text-align:right">1 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>靠墙起身 · v7 alpha_stand，起身站稳率为对照 612/612（100.0%）、候选 612/612（100.0%）。候选起身并满足全部续行条件 359/612（58.7%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 3 处连续障碍 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>危险预见</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">9 → 73</td>
+<td style="text-align:right">183 → 119</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">16 → 59</td>
+<td style="text-align:right">152 → 109</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">312</td>
+<td style="text-align:right">54 → 151</td>
+<td style="text-align:right">258 → 161</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照试走的 0.2 秒预见，首次触壁预警命中 8/183（4.4%），无触壁时误报 0/9（0.0%）。</p>
+<p>对照试走的 0.5 秒预见，首次触壁预警命中 19/183（10.4%），无触壁时误报 1/9（11.1%）。</p>
+<p>对照试走的 1.0 秒预见，首次触壁预警命中 142/183（77.6%），无触壁时误报 9/9（100.0%）。</p>
+<p>相对原指令的平均归一化改变量，固定预算 0.0754，动态预算 0.0887。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 3 处连续障碍 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">576 → 576</td>
+<td style="text-align:right">23 → 2</td>
+</tr>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">432</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">432 → 432</td>
+<td style="text-align:right">2 → 1</td>
+</tr>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">13 → 62</td>
+<td style="text-align:right">95 → 46</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>相对原指令的平均归一化改变量，固定预算 0.0558，动态预算 0.0573。</p>
+<h3>SuperSafe 场景复测 · 20 秒 · 2 处障碍 · 20 号第 1 级 · S 弯 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 1.64 米，平均已完成沿程为对照 1.64 米、候选 1.64 米。</p>
+<h3>SuperSafe 场景复测 · 20 秒 · 2 处障碍 · 20 号第 1 级 · S 弯 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 1.64 米，平均已完成沿程为对照 1.64 米、候选 1.64 米。</p>
+<h3>SuperSafe 场景复测 · 30 秒 · 2 处障碍 · 20 号第 2 级 · 连续 S 弯 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 2.46 米，平均已完成沿程为对照 2.46 米、候选 2.46 米。</p>
+<h3>SuperSafe 场景复测 · 30 秒 · 2 处障碍 · 20 号第 2 级 · 连续 S 弯 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 2.46 米，平均已完成沿程为对照 2.46 米、候选 2.46 米。</p>
+<h3>SuperSafe 场景复测 · 40 秒 · 3 处障碍 · 20 号第 3 级 · 1 处折返 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 1/1 批采用中线基准。这些批次两组使用相同控制，无法据此判断优化参数是否带来收益。</p>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 3.28 米，平均已完成沿程为对照 3.28 米、候选 3.28 米。</p>
+<h3>SuperSafe 场景复测 · 40 秒 · 3 处障碍 · 20 号第 3 级 · 1 处折返 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">92 → 92</td>
+<td style="text-align:right">16 → 16</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 4/9 批采用固定参数传感器导航。这些批次两组使用相同控制，无法据此判断优化参数是否带来收益。</p>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 107/108（99.1%）、候选 105/108（97.2%）。</p>
+<p>按配对数加权，平均目标路程 3.28 米，平均已完成沿程为对照 3.26 米、候选 3.21 米。</p>
+<h3>SuperSafe 场景复测 · 50 秒 · 3 处障碍 · 20 号第 4 级 · 2 处折返 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12 → 12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 1/1 批采用中线基准。这些批次两组使用相同控制，无法据此判断优化参数是否带来收益。</p>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 12/12（100.0%）、候选 12/12（100.0%）。</p>
+<p>按配对数加权，平均目标路程 4.28 米，平均已完成沿程为对照 4.28 米、候选 4.28 米。</p>
+<h3>SuperSafe 场景复测 · 50 秒 · 3 处障碍 · 20 号第 4 级 · 2 处折返 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">4 → 36</td>
+<td style="text-align:right">44 → 12</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 48/48（100.0%）、候选 48/48（100.0%）。</p>
+<p>按配对数加权，平均目标路程 4.28 米，平均已完成沿程为对照 4.28 米、候选 4.28 米。</p>
+<h3>SuperSafe 场景复测 · 60 秒 · 3 处障碍 · 20 号第 5 级 · 3 处折返 · 地图真值</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">88 → 184</td>
+<td style="text-align:right">104 → 8</td>
+<td style="text-align:right">1 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 2/16 批采用中线基准。这些批次两组使用相同控制，无法据此判断优化参数是否带来收益。</p>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 191/192（99.5%）、候选 192/192（100.0%）。</p>
+<p>按配对数加权，平均目标路程 5.40 米，平均已完成沿程为对照 5.40 米、候选 5.40 米。</p>
+<h3>SuperSafe 场景复测 · 60 秒 · 3 处障碍 · 20 号第 5 级 · 3 处折返 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。各批难度会变化，汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">48 → 48</td>
+<td style="text-align:right">2 → 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 46/48（95.8%）、候选 41/48（85.4%）。</p>
+<p>按配对数加权，平均目标路程 5.40 米，平均已完成沿程为对照 5.38 米、候选 4.95 米。</p>
+<h3>各方向最近一次判断</h3>
+<p>时间为北京时间。难度与方法均从 1 起编号。轻载辨识和主动试探统计正负样本的整体识别正确率，5 克对照另计。其他方向统计行走通过率。批次和仿真次数按方向累计，表现只取最近一批。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">批次</th>
+<th style="text-align:right">仿真次数</th>
+<th>最近决策时间</th>
+<th>难度 · 方法</th>
+<th>本批结果</th>
+<th>判断与安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面变化</td>
+<td style="text-align:right">633</td>
+<td style="text-align:right">32,172</td>
+<td>12-18 18:55:29</td>
+<td>4 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 11/12（91.7%），保留候选，前进 89.50 cm，横偏 18.74 cm，滑速 14.01 cm/s</td>
+<td>达到升级标准，提高难度（难度 5，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>湿地抗扰</td>
+<td style="text-align:right">706</td>
+<td style="text-align:right">36,428</td>
+<td>12-18 18:55:26</td>
+<td>6 · 1</td>
+<td>通过 2/12（16.7%），跌倒 0 次，参考通过 5/12（41.7%），保留原方案，前进 84.66 cm，横偏 42.64 cm，滑速 16.90 cm/s</td>
+<td>进展停滞，改变策略（难度 6，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>偏载抗扰</td>
+<td style="text-align:right">617</td>
+<td style="text-align:right">33,376</td>
+<td>12-18 18:55:28</td>
+<td>7 · 3</td>
+<td>通过 10/12（83.3%），跌倒 2 次，参考通过 8/12（66.7%），保留候选，前进 95.17 cm，横偏 19.72 cm，滑速 2.02 cm/s</td>
+<td>仍有进步，继续学习（难度 7，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td style="text-align:right">678</td>
+<td style="text-align:right">36,636</td>
+<td>12-18 18:55:08</td>
+<td>5 · 3</td>
+<td>通过 10/12（83.3%），跌倒 2 次，参考通过 8/12（66.7%），保留原方案，前进 91.46 cm，横偏 19.60 cm，滑速 2.21 cm/s</td>
+<td>仍有进步，继续学习（难度 5，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>预测选步</td>
+<td style="text-align:right">557</td>
+<td style="text-align:right">24,508</td>
+<td>12-18 18:55:08</td>
+<td>5 · 3</td>
+<td>通过 0/12（0.0%），跌倒 0 次，参考通过 0/12（0.0%），改变动作 88.5%，前进 71.61 cm，横偏 31.79 cm，滑速 15.81 cm/s</td>
+<td>进展停滞，暂停</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td style="text-align:right">584</td>
+<td style="text-align:right">29,488</td>
+<td>12-18 18:55:28</td>
+<td>1 · 3</td>
+<td>通过 8/12（66.7%），跌倒 0 次，参考通过 8/12（66.7%），保留候选，前进 86.74 cm，横偏 18.25 cm，滑速 15.23 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>负载单侧滑</td>
+<td style="text-align:right">566</td>
+<td style="text-align:right">29,128</td>
+<td>12-18 18:55:17</td>
+<td>4 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 12/12（100.0%），保留候选，前进 132.35 cm，横偏 6.53 cm，滑速 8.44 cm/s</td>
+<td>达到升级标准，提高难度（难度 5，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td style="text-align:right">438</td>
+<td style="text-align:right">22,944</td>
+<td>12-18 18:55:27</td>
+<td>2 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 12/12（100.0%），保留原方案，前进 121.39 cm，横偏 4.95 cm，滑速 2.74 cm/s</td>
+<td>进展停滞，改变策略（难度 2，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td style="text-align:right">531</td>
+<td style="text-align:right">27,444</td>
+<td>12-18 18:55:20</td>
+<td>6 · 1</td>
+<td>通过 0/12（0.0%），跌倒 0 次，参考通过 0/12（0.0%），保留原方案，前进 90.08 cm，横偏 35.34 cm，滑速 11.76 cm/s</td>
+<td>进展停滞，改变策略（难度 6，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td style="text-align:right">434</td>
+<td style="text-align:right">41,664</td>
+<td>12-18 18:55:22</td>
+<td>2 · 2</td>
+<td>识别正确 10/16（62.5%），目标 2 克，检出 2/8（25.0%），误报 0/8（0.0%），5 克检出 7/8（87.5%），被动识别正确 10/16（62.5%）</td>
+<td>进展停滞，改变策略（难度 2，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td style="text-align:right">292</td>
+<td style="text-align:right">28,032</td>
+<td>12-18 18:55:36</td>
+<td>8 · 1</td>
+<td>识别正确 29/32（90.6%），目标 1 克，检出 13/16（81.2%），误报 0/16（0.0%），5 克检出 16/16（100.0%）</td>
+<td>初次测量，继续学习（难度 8，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>双向横坡</td>
+<td style="text-align:right">318</td>
+<td style="text-align:right">16,896</td>
+<td>12-18 18:55:31</td>
+<td>9 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 12/12（100.0%），保留候选，前进 186.71 cm，横偏 15.83 cm，滑速 1.11 cm/s</td>
+<td>达到升级标准，完成</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td style="text-align:right">338</td>
+<td style="text-align:right">17,608</td>
+<td>12-18 18:55:31</td>
+<td>4 · 1</td>
+<td>通过 10/12（83.3%），跌倒 0 次，参考通过 7/12（58.3%），保留候选，前进 172.14 cm，横偏 21.41 cm，滑速 1.16 cm/s</td>
+<td>仍有进步，继续学习（难度 4，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td style="text-align:right">318</td>
+<td style="text-align:right">16,896</td>
+<td>12-18 18:55:32</td>
+<td>5 · 1</td>
+<td>通过 11/12（91.7%），跌倒 0 次，参考通过 9/12（75.0%），保留候选，前进 205.41 cm，横偏 13.95 cm，滑速 1.23 cm/s</td>
+<td>达到升级标准，提高难度（难度 6，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 地图真值</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">2,160</td>
+<td>12-18 17:41:03</td>
+<td>5 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，地图真值，60 秒 · 3 处障碍，平均沿程 5.40 / 5.40 米，按序到达终点 12/12（100.0%），触壁 0/12（0.0%），参考通过 4/12（33.3%），保留候选，相对路线横偏 7.60 cm，滑速 4.46 cm/s</td>
+<td>达到升级标准，完成</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">912</td>
+<td>12-18 18:56:59</td>
+<td>5 · 2</td>
+<td>通过 0/12（0.0%），跌倒 1 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）3,600 → 3,600，候选 ToF 有效率 87.9%，挡板可见率 21.3%，60 秒 · 3 处障碍，平均沿程 5.07 / 5.40 米，按序到达终点 10/12（83.3%），触壁 12/12（100.0%），参考通过 0/12（0.0%），保留原方案，相对路线横偏 39.01 cm，滑速 5.37 cm/s</td>
+<td>进展停滞，改变策略（难度 5，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 地图真值</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">3,936</td>
+<td>12-18 17:40:04</td>
+<td>2 · 2</td>
+<td>通过 10/12（83.3%），跌倒 0 次，地图真值，16 秒 · 2 处障碍，触壁 2/12（16.7%），参考通过 0/12（0.0%），保留候选，前进 175.41 cm，横偏 6.61 cm，滑速 0.95 cm/s</td>
+<td>初次测量，继续学习（难度 2，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">52</td>
+<td style="text-align:right">2,496</td>
+<td>12-18 18:55:48</td>
+<td>1 · 3</td>
+<td>通过 12/12（100.0%），跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 66.7%，挡板可见率 35.2%，16 秒 · 2 处障碍，触壁 0/12（0.0%），参考通过 12/12（100.0%），保留原方案，前进 194.46 cm，横偏 7.31 cm，滑速 1.00 cm/s</td>
+<td>进展停滞，暂停</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 地图真值</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">3,936</td>
+<td>12-18 17:40:04</td>
+<td>1 · 3</td>
+<td>通过 6/12（50.0%），跌倒 0 次，地图真值，16 秒 · 2 处障碍，触壁 6/12（50.0%），参考通过 4/12（33.3%），保留候选，前进 171.78 cm，横偏 6.57 cm，滑速 1.02 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">2,448</td>
+<td>12-18 18:55:47</td>
+<td>2 · 2</td>
+<td>通过 11/12（91.7%），跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 66.2%，挡板可见率 36.4%，16 秒 · 2 处障碍，触壁 1/12（8.3%），参考通过 12/12（100.0%），保留原方案，前进 204.88 cm，横偏 9.43 cm，滑速 1.03 cm/s</td>
+<td>初次测量，继续学习（难度 2，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 地图真值 · 原摆动法</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">1,488</td>
+<td>12-18 16:39:36</td>
+<td>1 · 3</td>
+<td>通过 0/12（0.0%），再次跌倒 0 次，地图真值，16 秒 · 2 处障碍，触壁 10/12（83.3%），原摆动法，起身 0/12（0.0%），参考通过 0/12（0.0%），保留候选，前进 3.17 cm，横偏 47.04 cm，滑速 7.54 cm/s</td>
+<td>进展停滞，暂停</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 地图真值 · v7 alpha_stand</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">2,304</td>
+<td>12-18 17:40:05</td>
+<td>1 · 1</td>
+<td>通过 10/12（83.3%），再次跌倒 0 次，地图真值，16 秒 · 2 处障碍，触壁 1/12（8.3%），v7 alpha_stand，起身 12/12（100.0%），参考通过 10/12（83.3%），保留候选，前进 131.62 cm，横偏 15.59 cm，滑速 1.24 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">2,448</td>
+<td>12-18 18:55:47</td>
+<td>1 · 1</td>
+<td>通过 9/12（75.0%），再次跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）888 → 876，候选 ToF 有效率 71.2%，挡板可见率 57.0%，16 秒 · 2 处障碍，触壁 2/12（16.7%），v7 alpha_stand，起身 12/12（100.0%），参考通过 9/12（75.0%），保留候选，前进 115.28 cm，横偏 22.04 cm，滑速 1.18 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 地图真值</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">3,840</td>
+<td>12-18 17:40:05</td>
+<td>2 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，地图真值，16 秒 · 2 处障碍，触壁 0/12（0.0%），参考通过 11/12（91.7%），保留候选，前进 175.33 cm，横偏 7.26 cm，滑速 0.95 cm/s</td>
+<td>达到升级标准，提高难度（难度 3，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">2,448</td>
+<td>12-18 18:55:48</td>
+<td>3 · 1</td>
+<td>通过 8/12（66.7%），跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 69.5%，挡板可见率 51.9%，16 秒 · 3 处障碍，触壁 4/12（33.3%），参考通过 4/12（33.3%），保留候选，前进 184.66 cm，横偏 16.96 cm，滑速 1.03 cm/s</td>
+<td>进展停滞，改变策略（难度 3，方法 2），效果待验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3>调整后发生了什么</h3>
+<p>每个方向选最近一次能在下一批核对的升级或换法。两批的难度、方法或起姿可能不同，比例变化不能单独证明策略有效。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>调整时间</th>
+<th>原因与调整</th>
+<th>原批次的难度 · 方法与结果</th>
+<th>下一批的难度 · 方法与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面变化</td>
+<td>12-18 18:55:07</td>
+<td>达到升级标准，提高难度</td>
+<td>3 · 1，12/12（100.0%）</td>
+<td>4 · 1，12/12（100.0%）</td>
+</tr>
+<tr>
+<td>湿地抗扰</td>
+<td>12-18 18:54:07</td>
+<td>达到升级标准，提高难度</td>
+<td>5 · 1，12/12（100.0%）</td>
+<td>6 · 1，4/12（33.3%）</td>
+</tr>
+<tr>
+<td>偏载抗扰</td>
+<td>12-18 18:54:10</td>
+<td>进展停滞，改变策略</td>
+<td>7 · 2，8/12（66.7%）</td>
+<td>7 · 3，9/12（75.0%）</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td>12-18 18:54:09</td>
+<td>进展停滞，改变策略</td>
+<td>5 · 2，7/12（58.3%）</td>
+<td>5 · 3，8/12（66.7%）</td>
+</tr>
+<tr>
+<td>预测选步</td>
+<td>12-18 18:52:33</td>
+<td>进展停滞，改变策略</td>
+<td>5 · 2，5/12（41.7%）</td>
+<td>5 · 3，1/12（8.3%）</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td>12-18 18:55:07</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，8/12（66.7%）</td>
+<td>1 · 3，8/12（66.7%）</td>
+</tr>
+<tr>
+<td>负载单侧滑</td>
+<td>12-18 18:52:37</td>
+<td>进展停滞，改变策略</td>
+<td>5 · 2，8/12（66.7%）</td>
+<td>5 · 3，9/12（75.0%）</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td>12-18 18:51:30</td>
+<td>进展停滞，改变策略</td>
+<td>3 · 2，7/12（58.3%）</td>
+<td>3 · 3，9/12（75.0%）</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td>12-18 18:53:59</td>
+<td>达到升级标准，提高难度</td>
+<td>5 · 1，12/12（100.0%）</td>
+<td>6 · 1，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td>12-18 18:54:09</td>
+<td>进展停滞，改变策略</td>
+<td>2 · 1，16/16（100.0%）</td>
+<td>2 · 2，10/16（62.5%）</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td>12-18 18:54:10</td>
+<td>达到升级标准，提高难度</td>
+<td>7 · 1，32/32（100.0%）</td>
+<td>8 · 1，29/32（90.6%）</td>
+</tr>
+<tr>
+<td>双向横坡</td>
+<td>12-18 18:47:09</td>
+<td>进展停滞，改变策略</td>
+<td>9 · 1，10/12（83.3%）</td>
+<td>9 · 2，12/12（100.0%）</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td>12-18 18:50:12</td>
+<td>进展停滞，改变策略</td>
+<td>5 · 2，4/12（33.3%）</td>
+<td>5 · 3，11/12（91.7%）</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td>12-18 18:48:33</td>
+<td>进展停滞，改变策略</td>
+<td>6 · 2，4/12（33.3%）</td>
+<td>6 · 3，7/12（58.3%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 地图真值</td>
+<td>12-18 16:27:24</td>
+<td>进展停滞，改变策略</td>
+<td>3 · 2，10/12（83.3%）</td>
+<td>3 · 3，6/12（50.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td>12-18 18:48:56</td>
+<td>进展停滞，改变策略</td>
+<td>5 · 1，0/12（0.0%）</td>
+<td>5 · 2，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 地图真值</td>
+<td>12-18 17:38:50</td>
+<td>进展停滞，改变策略</td>
+<td>2 · 1，9/12（75.0%）</td>
+<td>2 · 2，10/12（83.3%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td>12-18 18:54:56</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，12/12（100.0%）</td>
+<td>1 · 3，12/12（100.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 地图真值</td>
+<td>12-18 17:38:51</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，6/12（50.0%）</td>
+<td>1 · 3，6/12（50.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td>12-18 18:54:53</td>
+<td>进展停滞，改变策略</td>
+<td>2 · 1，12/12（100.0%）</td>
+<td>2 · 2，11/12（91.7%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 地图真值 · 原摆动法</td>
+<td>12-18 16:37:01</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，0/12（0.0%）</td>
+<td>1 · 3，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 地图真值 · v7 alpha_stand</td>
+<td>12-18 17:36:46</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，10/12（83.3%）</td>
+<td>1 · 3，11/12（91.7%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand</td>
+<td>12-18 18:50:38</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，7/12（58.3%）</td>
+<td>1 · 3，6/12（50.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 地图真值</td>
+<td>12-18 17:36:48</td>
+<td>进展停滞，改变策略</td>
+<td>3 · 2，0/12（0.0%）</td>
+<td>3 · 3，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td>12-18 18:49:04</td>
+<td>达到升级标准，提高难度</td>
+<td>1 · 1，12/12（100.0%）</td>
+<td>2 · 1，11/12（91.7%）</td>
+</tr>
+</tbody>
+</table></div>
+<h2>GPU 未来状态预测</h2>
+<p>记录状态为已停止。
+单步训练基准中，单线程 CPU 耗时与 GPU 耗时之比为 12.60 倍。该数值仅描述这项测试，整轮仿真还包括采样、物理计算和存盘。
+本期累计完成 287 轮，评估候选 876 个，更新本地候选 86 次。</p>
+<p>按完整仿真批次划分训练集与留出集，同一起姿的配对试走留在一起。比较不同观测历史长度、网络宽度和学习率，按留出集各项归一化误差的均值选模。新旧模型在同一组数据上比较，得分更低才更新本地候选。留出集参与选模，最终效果仍需独立验证。
+最近一轮训练 24 批，训练窗口 382,176 个，留出 6 批，留出窗口 77,376 个。</p>
+<p>当前保存模型与匀速外推在最近一轮留出集上的位移误差。前进和横向两个分量分别取绝对误差后求平均，数值越小越好。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>预测时长</th>
+<th style="text-align:right">模型误差 cm</th>
+<th style="text-align:right">匀速外推误差 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2 秒</td>
+<td style="text-align:right">0.236</td>
+<td style="text-align:right">1.200</td>
+</tr>
+<tr>
+<td>1 秒</td>
+<td style="text-align:right">1.266</td>
+<td style="text-align:right">5.729</td>
+</tr>
+</tbody>
+</table></div>
+<p>未来 1 秒内的其他预测项按平均绝对误差计分。峰值倾角 1.186°，平均接触滑速 1.657 cm/s。</p>
+<h2>温度与训练负载</h2>
+<p>北京时间 12-18 14:19:41 起分开温控。系统芯片（SoC）只调 CPU，显卡温度取自 nvidia-smi，只调 GPU。每路降载后各自观察满 10 分钟，互不影响。
+均温超标或 3 分钟内连续 3 次超过 90°C 时，对应训练目标按当前值下调 5%。同一路同时满足两项条件只降一次。</p>
+<h3>系统芯片（SoC）</h3>
+<p>北京时间 12-18 14:19:41 至 12-18 18:56:48，有效读数 1,106 条，瞬时最高 94.4°C。</p>
+<p>当前降载条件之一为完整 10 分钟滑动均温超过 80°C。本路共触发 2 次降载，发送桌面提醒 2 次。
+完整 10 分钟滑动均温最高 81.40°C，最后一次为 74.70°C。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>降载时间（北京时间）</th>
+<th>调整对象</th>
+<th>触发原因</th>
+<th style="text-align:right">触发时均温</th>
+<th style="text-align:right">降载后首个完整 10 分钟均温</th>
+<th>调整后训练目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-18 18:26:48</td>
+<td>仅 CPU</td>
+<td>均温超标</td>
+<td style="text-align:right">80.25°C</td>
+<td style="text-align:right">79.84°C</td>
+<td>CPU 36.22%</td>
+</tr>
+<tr>
+<td>12-18 18:37:18</td>
+<td>仅 CPU</td>
+<td>均温超标</td>
+<td style="text-align:right">80.02°C</td>
+<td style="text-align:right">79.07°C</td>
+<td>CPU 34.41%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>显卡（GPU）</h3>
+<p>北京时间 12-18 14:19:41 至 12-18 18:56:48，有效读数 1,106 条，瞬时最高 65.0°C。</p>
+<p>当前降载条件之一为完整 10 分钟滑动均温超过 80°C。本路共触发 0 次降载，发送桌面提醒 0 次。
+完整 10 分钟滑动均温最高 58.61°C，最后一次为 55.46°C。</p>
+<h2>实验心得与下一问</h2>
+<ol>
+<li>固定本期末模型，在 0.20–0.24 m/s 指令和 0.85–1.00 动作缩放范围做配对试验。用未参与筛选的起步条件，分别记录起步率、首次迈步时间和两秒预测误差。</li>
+<li>哪些信号最早透露 Eva 即将迈步？可以只用起步后前 0.3 秒的躯干速度和姿态，检验能否提前区分行走与近静止，再与单一预测器和匀速法比较。</li>
+</ol>
+<h3>下一期从哪里继续？</h3>
+<p>主线下次启动时会校验最近检查点和仿真资源的摘要。校验通过后，恢复特征映射、累计拟合统计量、预测权重和回合编号。若从本期末正常接续，下一回合编号为 42,550。</p>
+<h2>生成物与磁盘空间</h2>
+<p>主线的 <code>metrics.jsonl</code> 保存逐回合指标，<code>raw/</code> 保存轨迹，<code>state.json</code> 指向最近有效的模型检查点。试验配置见 <code>config.json</code>，可恢复的预测器参数见 <code>checkpoint-*.npz</code>。</p>
+<p>持续探索的逐批判断、后续安排与原始轨迹保留在本机。</p>
+<p>训练目录外的本地 GPU 样本快照共 283,042,688 字节，额外占用 283,070,464 字节。这部分不计入下表的训练目录大小。</p>
+<p>北京时间 2026-12-19 06:34:25 采样。统计本期训练目录，跨午夜的文件也计入本期。磁盘余量取采样时的可用字节数，百分比按可用空间除以文件系统总容量计算。容量使用十进制单位。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">数量或容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本期文件数</td>
+<td style="text-align:right">86,796 个，其中 NPZ 数据包 31,505 个（含模型快照）</td>
+</tr>
+<tr>
+<td>本期目录大小</td>
+<td style="text-align:right">8.25 GB（8,246,933,122 字节）</td>
+</tr>
+<tr>
+<td>实际占用磁盘空间</td>
+<td style="text-align:right">8.53 GB（8,529,420,288 字节）</td>
+</tr>
+<tr>
+<td>磁盘总容量</td>
+<td style="text-align:right">4.032 TB（4,031,871,553,536 字节）</td>
+</tr>
+<tr>
+<td>磁盘剩余可用空间</td>
+<td style="text-align:right">3.179 TB（3,179,460,636,672 字节）</td>
+</tr>
+<tr>
+<td>剩余百分比</td>
+<td style="text-align:right"><strong>78.86%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>典型失败与对照复盘</h2>
+<p>逐条检查持续探索已完成批次。每个有失败的方向最多选 6 个不同批次，不足时按实际批次数保留。优先展示漏检、误报、原方案通过而新方案未过、跌倒，并兼顾训练与复测。按同一起姿保存整组。案例用于定位问题，频率以全量记录为准。</p>
+<p>入选 114 个案例，含同起姿记录共 494 条。其中 255 条由逐帧指令重放并通过原始字段校验，作为本地补充，单列于常规抽样之外。</p>
+<p>SuperSafe 按观测方式、时长和障碍数分别统计，后续批次仅在相同条件内追踪。传感器闭环的两组均使用模拟传感器，对照采用固定参数。</p>
+<p>19 号再按起身策略分别统计。v7 对照和候选使用同一起身模型，对照固定交接、转向和避障参数，候选优化这些参数。</p>
+<p>各列为行走未过次数 / 该阶段试走次数。复测只计被评方案，对照单列。辨识列按误报、漏检、主测总数排列，主动试探的被动对照与 5 克迁移测试不计入主测。同一条试走可能既走偏又漏检。主线与 GPU 的预测误差另报。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">训练</th>
+<th style="text-align:right">校准</th>
+<th style="text-align:right">复测</th>
+<th style="text-align:right">对照</th>
+<th style="text-align:right">跌倒</th>
+<th style="text-align:right">误报 / 漏检 / 主测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面变化</td>
+<td style="text-align:right">12,632/20,256</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,305/7,596</td>
+<td style="text-align:right">1,140/4,320</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>湿地抗扰</td>
+<td style="text-align:right">16,684/22,592</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">4,177/8,472</td>
+<td style="text-align:right">2,900/5,364</td>
+<td style="text-align:right">131</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>偏载抗扰</td>
+<td style="text-align:right">6,066/19,744</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,894/7,404</td>
+<td style="text-align:right">1,523/6,228</td>
+<td style="text-align:right">5,287</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td style="text-align:right">5,554/21,696</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,558/8,136</td>
+<td style="text-align:right">1,259/6,804</td>
+<td style="text-align:right">5,085</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>预测选步</td>
+<td style="text-align:right">4,599/11,140</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">3,701/6,684</td>
+<td style="text-align:right">5,657/6,684</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td style="text-align:right">10,586/18,688</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,498/7,008</td>
+<td style="text-align:right">1,283/3,792</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>负载单侧滑</td>
+<td style="text-align:right">9,726/18,112</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,355/6,792</td>
+<td style="text-align:right">1,484/4,224</td>
+<td style="text-align:right">186</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td style="text-align:right">7,640/14,016</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,938/5,256</td>
+<td style="text-align:right">1,253/3,672</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td style="text-align:right">12,103/16,992</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">3,385/6,372</td>
+<td style="text-align:right">2,171/4,080</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td style="text-align:right">1,038/13,888</td>
+<td style="text-align:right">505/6,944</td>
+<td style="text-align:right">602/6,944</td>
+<td style="text-align:right">1,231/13,888</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">238 / 1677 / 6944</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td style="text-align:right">4,128/9,344</td>
+<td style="text-align:right">2,050/4,672</td>
+<td style="text-align:right">4,171/9,344</td>
+<td style="text-align:right">2,194/4,672</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">163 / 1540 / 9344</td>
+</tr>
+<tr>
+<td>双向横坡</td>
+<td style="text-align:right">2,186/10,176</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">418/3,816</td>
+<td style="text-align:right">282/2,904</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td style="text-align:right">4,277/10,816</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">975/4,056</td>
+<td style="text-align:right">593/2,736</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td style="text-align:right">4,377/10,176</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,187/3,816</td>
+<td style="text-align:right">875/2,904</td>
+<td style="text-align:right">289</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 8 秒 · 地图真值</td>
+<td style="text-align:right">105/312</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">56/156</td>
+<td style="text-align:right">115/156</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 16 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">0/72</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/36</td>
+<td style="text-align:right">20/36</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 16 秒 · 3 处障碍 · 地图真值</td>
+<td style="text-align:right">74/216</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">46/108</td>
+<td style="text-align:right">95/108</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 20 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 30 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 地图真值 · 采用中线基准</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 50 秒 · 3 处障碍 · 地图真值 · 采用中线基准</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 地图真值</td>
+<td style="text-align:right">42/336</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1/168</td>
+<td style="text-align:right">97/168</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 地图真值 · 采用中线基准</td>
+<td style="text-align:right">1/48</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">7/24</td>
+<td style="text-align:right">7/24</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 20 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 30 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 采用固定参数传感器导航</td>
+<td style="text-align:right">49/96</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">8/48</td>
+<td style="text-align:right">8/48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">52/120</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">8/60</td>
+<td style="text-align:right">8/60</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 50 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">73/96</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">12/48</td>
+<td style="text-align:right">44/48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">96/96</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">48/48</td>
+<td style="text-align:right">48/48</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 8 秒 · 地图真值</td>
+<td style="text-align:right">45/384</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">12/192</td>
+<td style="text-align:right">158/192</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">129/432</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">24/216</td>
+<td style="text-align:right">197/216</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 3 处障碍 · 地图真值</td>
+<td style="text-align:right">1,152/1,152</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">576/576</td>
+<td style="text-align:right">576/576</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">50/912</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">15/456</td>
+<td style="text-align:right">0/456</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">262/336</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">109/168</td>
+<td style="text-align:right">152/168</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 8 秒 · 地图真值</td>
+<td style="text-align:right">121/384</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">59/192</td>
+<td style="text-align:right">113/192</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">880/1,584</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">414/792</td>
+<td style="text-align:right">540/792</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">174/840</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">66/420</td>
+<td style="text-align:right">5/420</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">291/384</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">119/192</td>
+<td style="text-align:right">183/192</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 8 秒 · 地图真值 · 原摆动法</td>
+<td style="text-align:right">312/312</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">156/156</td>
+<td style="text-align:right">156/156</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 地图真值 · 原摆动法</td>
+<td style="text-align:right">432/432</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">216/216</td>
+<td style="text-align:right">216/216</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 地图真值 · v7 alpha_stand</td>
+<td style="text-align:right">323/1,152</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">118/576</td>
+<td style="text-align:right">105/576</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand</td>
+<td style="text-align:right">583/1,224</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">253/612</td>
+<td style="text-align:right">292/612</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 8 秒 · 地图真值</td>
+<td style="text-align:right">50/336</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2/168</td>
+<td style="text-align:right">15/168</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 地图真值</td>
+<td style="text-align:right">185/720</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">57/360</td>
+<td style="text-align:right">60/360</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 地图真值</td>
+<td style="text-align:right">864/864</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">432/432</td>
+<td style="text-align:right">432/432</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">80/600</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">37/300</td>
+<td style="text-align:right">19/300</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">394/624</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">161/312</td>
+<td style="text-align:right">258/312</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>案例与后续验证</h3>
+<p>难度和方法从 1 起算。末列为该方向被评方案的整批复测结果与下一批记录。不同批次的条件可能变化，不能用前后比例单独推断因果。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向 · 批次</th>
+<th>阶段 · 难度 / 方法</th>
+<th>观察到的未达标项</th>
+<th>样本实测</th>
+<th>整批判断与下一批</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地面变化 · 7573</td>
+<td>复测 · 4 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 78.9，横偏 25.2 cm。原方案通过，前进 76.2，横偏 21.7 cm</td>
+<td>7/12，进展停滞，暂停。第 7587 批 12/12</td>
+</tr>
+<tr>
+<td>地面变化 · 7326</td>
+<td>训练 · 6 / 2</td>
+<td>跌倒、横偏超限</td>
+<td>峰值倾角 131.2°，前进 61.7，横偏 52.5 cm</td>
+<td>11/12，仍有进步，继续学习。第 7336 批 8/12</td>
+</tr>
+<tr>
+<td>地面变化 · 7600</td>
+<td>对照 · 4 / 1</td>
+<td>横偏超限</td>
+<td>前进 92.1，横偏 26.1 cm</td>
+<td>12/12，达到升级标准，提高难度。尚无后续批次</td>
+</tr>
+<tr>
+<td>地面变化 · 7246</td>
+<td>复测 · 6 / 1</td>
+<td>前进不足</td>
+<td>前进 54.1，横偏 24.1 cm。原方案未过，前进 66.2，横偏 26.7 cm</td>
+<td>10/12，初次测量，继续学习。第 7268 批 11/12</td>
+</tr>
+<tr>
+<td>地面变化 · 7566</td>
+<td>复测 · 4 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 58.8，横偏 34.0 cm。原方案通过，前进 73.4，横偏 24.4 cm</td>
+<td>10/12，初次测量，继续学习。第 7573 批 7/12</td>
+</tr>
+<tr>
+<td>地面变化 · 7524</td>
+<td>复测 · 4 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 86.5，横偏 27.5 cm。原方案通过，前进 73.6，横偏 19.0 cm</td>
+<td>4/12，进展停滞，改变策略。第 7538 批 9/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 7599</td>
+<td>复测 · 6 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 73.0，横偏 55.1 cm，末秒峰值 3.7°。原方案通过，前进 62.1，横偏 7.0 cm，末秒峰值 3.4°</td>
+<td>2/12，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 7302</td>
+<td>训练 · 6 / 2</td>
+<td>跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 97.8°，前进 31.8，横偏 63.4 cm</td>
+<td>0/12，初次测量，继续学习。第 7311 批 0/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 7591</td>
+<td>对照 · 6 / 1</td>
+<td>横偏超限</td>
+<td>前进 71.5，横偏 36.2 cm，末秒峰值 3.0°</td>
+<td>8/12，仍有进步，继续学习。第 7599 批 2/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 7349</td>
+<td>复测 · 5 / 1</td>
+<td>前进不足</td>
+<td>前进 53.1，横偏 2.5 cm，末秒峰值 2.4°</td>
+<td>2/12，初次测量，继续学习。第 7358 批 12/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 3694</td>
+<td>训练 · 7 / 3</td>
+<td>未恢复直立、横偏超限、前进不足</td>
+<td>前进 30.1，横偏 38.9 cm，末秒峰值 57.3°</td>
+<td>6/12，达到试验预算，暂停。第 3699 批 9/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 7541</td>
+<td>复测 · 6 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 83.5，横偏 26.4 cm，末秒峰值 3.5°。原方案通过，前进 81.0，横偏 23.7 cm，末秒峰值 3.8°</td>
+<td>6/12，仍有进步，继续学习。第 7547 批 11/12</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 7407</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 116.8°，前进 33.4，横偏 25.5 cm。原方案通过，前进 146.8，横偏 10.5 cm，末秒峰值 4.4°</td>
+<td>10/12，进展停滞，改变策略。第 7425 批 10/12</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 7602</td>
+<td>训练 · 7 / 3</td>
+<td>跌倒、未恢复直立、横偏超限</td>
+<td>峰值倾角 105.3°，前进 70.8，横偏 67.2 cm</td>
+<td>10/12，仍有进步，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 7234</td>
+<td>对照 · 4 / 3</td>
+<td>横偏超限</td>
+<td>前进 67.5，横偏 42.6 cm，末秒峰值 4.2°</td>
+<td>11/12，仍有进步，继续学习。第 7248 批 12/12</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 6915</td>
+<td>复测 · 7 / 2</td>
+<td>前进不足</td>
+<td>前进 43.4，横偏 3.9 cm，末秒峰值 3.7°。原方案未过，峰值倾角 116.9°，前进 11.3，横偏 65.9 cm</td>
+<td>0/12，进展停滞，改变策略。第 6924 批 6/12</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 7192</td>
+<td>复测 · 4 / 2</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 119.5°，前进 47.4，横偏 68.6 cm。原方案通过，前进 94.3，横偏 9.4 cm，末秒峰值 3.9°</td>
+<td>11/12，初次测量，继续学习。第 7203 批 10/12</td>
+</tr>
+<tr>
+<td>偏载抗扰 · 7177</td>
+<td>复测 · 4 / 1</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限</td>
+<td>峰值倾角 118.6°，前进 55.8，横偏 66.4 cm。原方案通过，前进 99.3，横偏 9.7 cm，末秒峰值 3.8°</td>
+<td>7/12，进展停滞，改变策略。第 7192 批 11/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7593</td>
+<td>复测 · 5 / 3</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 121.4°，前进 24.3，横偏 72.8 cm。原方案通过，前进 96.2，横偏 15.3 cm，末秒峰值 3.7°</td>
+<td>10/12，仍有进步，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7579</td>
+<td>训练 · 5 / 3</td>
+<td>跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 103.3°，前进 19.7，横偏 30.3 cm</td>
+<td>8/12，初次测量，继续学习。第 7593 批 10/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7571</td>
+<td>对照 · 5 / 2</td>
+<td>横偏超限</td>
+<td>前进 88.1，横偏 25.7 cm，末秒峰值 3.8°</td>
+<td>7/12，进展停滞，改变策略。第 7579 批 8/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7049</td>
+<td>复测 · 4 / 2</td>
+<td>前进不足</td>
+<td>前进 0.5，横偏 1.6 cm，末秒峰值 1.5°。原方案未过，峰值倾角 113.2°，前进 49.8，横偏 85.7 cm</td>
+<td>0/12，进展停滞，改变策略。第 7061 批 9/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7534</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限</td>
+<td>峰值倾角 112.3°，前进 57.9，横偏 69.2 cm。原方案通过，前进 116.0，横偏 5.4 cm，末秒峰值 4.3°</td>
+<td>9/12，进展停滞，改变策略。第 7556 批 7/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 7463</td>
+<td>复测 · 4 / 1</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、前进不足</td>
+<td>峰值倾角 101.0°，前进 -8.8，横偏 13.5 cm。原方案通过，前进 110.8，横偏 6.3 cm，末秒峰值 4.0°</td>
+<td>11/12，仍有进步，继续学习。第 7472 批 10/12</td>
+</tr>
+<tr>
+<td>预测选步 · 7081</td>
+<td>复测 · 6 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 61.0，横偏 31.7 cm。原方案通过，前进 74.8，横偏 23.7 cm</td>
+<td>1/12，初次测量，继续学习。第 7092 批 3/12</td>
+</tr>
+<tr>
+<td>预测选步 · 7586</td>
+<td>训练 · 5 / 3</td>
+<td>横偏超限</td>
+<td>前进 68.9，横偏 39.0 cm</td>
+<td>0/12，进展停滞，暂停。尚无后续批次</td>
+</tr>
+<tr>
+<td>预测选步 · 7424</td>
+<td>复测 · 5 / 3</td>
+<td>前进不足</td>
+<td>前进 1.2，横偏 1.1 cm。原方案未过，前进 69.8，横偏 41.3 cm</td>
+<td>0/12，进展停滞，暂停。第 7438 批 9/12</td>
+</tr>
+<tr>
+<td>预测选步 · 6616</td>
+<td>复测 · 6 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 77.3，横偏 32.3 cm。原方案通过，前进 85.3，横偏 22.0 cm</td>
+<td>0/12，进展停滞，改变策略。第 6626 批 5/12</td>
+</tr>
+<tr>
+<td>预测选步 · 6387</td>
+<td>复测 · 6 / 2</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 76.4，横偏 25.5 cm。原方案通过，前进 74.1，横偏 22.0 cm</td>
+<td>0/12，初次测量，继续学习。第 6406 批 11/12</td>
+</tr>
+<tr>
+<td>预测选步 · 5454</td>
+<td>复测 · 5 / 2</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 68.8，横偏 26.8 cm。原方案通过，前进 81.4，横偏 21.1 cm</td>
+<td>11/12，初次测量，继续学习。第 5472 批 11/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 7574</td>
+<td>复测 · 1 / 2</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 59.7，横偏 52.9 cm。原方案通过，前进 129.1，横偏 6.8 cm</td>
+<td>8/12，仍有进步，继续学习。第 7588 批 8/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 7467</td>
+<td>训练 · 2 / 2</td>
+<td>跌倒、横偏超限、前进不足</td>
+<td>峰值倾角 127.5°，前进 54.1，横偏 35.1 cm</td>
+<td>9/12，初次测量，继续学习。第 7481 批 4/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 7567</td>
+<td>对照 · 1 / 2</td>
+<td>横偏超限</td>
+<td>前进 77.2，横偏 56.3 cm</td>
+<td>5/12，初次测量，继续学习。第 7574 批 8/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 5733</td>
+<td>复测 · 1 / 2</td>
+<td>前进不足</td>
+<td>前进 -23.5，横偏 17.1 cm</td>
+<td>7/12，进展停滞，改变策略。第 5738 批 7/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 7550</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 76.4，横偏 59.7 cm。原方案通过，前进 126.3，横偏 6.8 cm</td>
+<td>6/12，进展停滞，改变策略。第 7567 批 5/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 7390</td>
+<td>复测 · 2 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 83.4，横偏 64.6 cm。原方案通过，前进 124.0，横偏 7.8 cm</td>
+<td>5/12，进展停滞，暂停。第 7405 批 10/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7575</td>
+<td>复测 · 5 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 90.2，横偏 35.1 cm。原方案通过，前进 115.0，横偏 7.2 cm</td>
+<td>9/12，进展停滞，暂停。第 7589 批 12/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7308</td>
+<td>训练 · 7 / 2</td>
+<td>跌倒、前进不足</td>
+<td>峰值倾角 108.9°，前进 -2.6，横偏 24.3 cm</td>
+<td>10/12，初次测量，继续学习。第 7325 批 10/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7559</td>
+<td>对照 · 5 / 3</td>
+<td>横偏超限</td>
+<td>前进 99.7，横偏 25.8 cm</td>
+<td>9/12，初次测量，继续学习。第 7575 批 9/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7439</td>
+<td>复测 · 6 / 2</td>
+<td>前进不足</td>
+<td>前进 1.1，横偏 0.6 cm。原方案未过，前进 76.9，横偏 34.4 cm</td>
+<td>4/12，进展停滞，改变策略。第 7453 批 8/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7513</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 90.6，横偏 26.2 cm。原方案通过，前进 113.2，横偏 7.1 cm</td>
+<td>8/12，进展停滞，改变策略。第 7525 批 9/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 7453</td>
+<td>复测 · 6 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 95.2，横偏 32.2 cm。原方案通过，前进 97.9，横偏 7.2 cm</td>
+<td>8/12，初次测量，继续学习。第 7468 批 8/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 7533</td>
+<td>复测 · 3 / 3</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>漂移 1.43，摇摆 0.05，复行 49.7，横偏 25.8 cm。原方案通过，漂移 1.87，摇摆 0.04，复行 76.2，横偏 9.3 cm</td>
+<td>9/12，初次测量，继续学习。第 7555 批 6/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 7555</td>
+<td>训练 · 3 / 3</td>
+<td>横偏超限</td>
+<td>漂移 2.09，摇摆 0.42，复行 54.6，横偏 29.0 cm</td>
+<td>6/12，进展停滞，暂停。第 7584 批 12/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 7128</td>
+<td>对照 · 3 / 2</td>
+<td>复行不足、横偏超限</td>
+<td>漂移 2.19，摇摆 0.06，复行 17.4，横偏 66.6 cm</td>
+<td>8/12，初次测量，继续学习。第 7153 批 8/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 4593</td>
+<td>复测 · 3 / 1</td>
+<td>停前距离不足</td>
+<td>漂移 1.35，摇摆 0.01，复行 61.8，横偏 4.2 cm</td>
+<td>8/12，达到试验预算，改变策略。第 4608 批 12/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 7419</td>
+<td>复测 · 3 / 1</td>
+<td>停步漂移、停步摇摆</td>
+<td>漂移 4.08，摇摆 1.22，复行 88.9，横偏 6.5 cm。原方案未过，漂移 1.88，摇摆 0.50，复行 32.2，横偏 54.2 cm</td>
+<td>2/12，初次测量，继续学习。第 7448 批 8/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 7345</td>
+<td>复测 · 4 / 2</td>
+<td>停步摇摆</td>
+<td>漂移 1.65，摇摆 1.04，复行 75.8，横偏 12.2 cm</td>
+<td>9/12，初次测量，继续学习。第 7365 批 6/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 7496</td>
+<td>复测 · 5 / 3</td>
+<td>原方案通过但新方案未过、停步漂移、停步摇摆</td>
+<td>漂移 2.66，摇摆 1.10，复行 61.9，横偏 6.2 cm。原方案通过，漂移 1.50，摇摆 0.01，复行 56.8，横偏 8.6 cm</td>
+<td>9/12，初次测量，继续学习。第 7510 批 11/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 5338</td>
+<td>训练 · 6 / 2</td>
+<td>跌倒、停步漂移、停步摇摆、复行不足、横偏超限</td>
+<td>峰值倾角 145.8°，前进 55.9，横偏 17.3 cm</td>
+<td>0/12，初次测量，继续学习。第 5344 批 1/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 7590</td>
+<td>对照 · 6 / 1</td>
+<td>横偏超限</td>
+<td>漂移 0.92，摇摆 0.03，复行 56.5，横偏 23.6 cm</td>
+<td>0/12，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>湿滑制动 · 7366</td>
+<td>复测 · 6 / 2</td>
+<td>复行不足</td>
+<td>漂移 0.69，摇摆 0.85，复行 1.0，横偏 3.4 cm</td>
+<td>1/12，初次测量，继续学习。第 7381 批 0/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 6788</td>
+<td>复测 · 5 / 1</td>
+<td>停前距离不足</td>
+<td>漂移 1.30，摇摆 0.08，复行 53.9，横偏 11.8 cm。原方案未过，漂移 0.95，摇摆 0.02，复行 48.2，横偏 2.9 cm</td>
+<td>5/12，初次测量，继续学习。第 6803 批 10/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 6591</td>
+<td>复测 · 6 / 1</td>
+<td>停步摇摆、横偏超限</td>
+<td>漂移 1.14，摇摆 1.31，复行 51.4，横偏 19.5 cm</td>
+<td>1/12，进展停滞，改变策略。第 6601 批 0/12</td>
+</tr>
+<tr>
+<td>主动试探 · 7411</td>
+<td>复测 · 1 / 2</td>
+<td>空载误报</td>
+<td>0 g，得分 0.6137，阈值 0.3707，行走通过</td>
+<td>9/16，进展停滞，改变策略。第 7429 批 8/16</td>
+</tr>
+<tr>
+<td>主动试探 · 7592</td>
+<td>复测 · 2 / 2</td>
+<td>负载漏检</td>
+<td>2 g，得分 0.07071，阈值 1.009，行走通过</td>
+<td>10/16，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>主动试探 · 7578</td>
+<td>训练 · 2 / 2</td>
+<td>横偏超限</td>
+<td>前进 76.1，横偏 26.3 cm</td>
+<td>10/16，初次测量，继续学习。第 7592 批 10/16</td>
+</tr>
+<tr>
+<td>主动试探 · 6655</td>
+<td>复测 · 1 / 3</td>
+<td>空载误报</td>
+<td>0 g，得分 1.326，阈值 0.2524，行走通过</td>
+<td>10/16，仍有进步，继续学习。第 6673 批 9/16</td>
+</tr>
+<tr>
+<td>主动试探 · 6267</td>
+<td>复测 · 3 / 2</td>
+<td>空载误报</td>
+<td>0 g，得分 2.642，阈值 0.9375，行走通过</td>
+<td>10/16，初次测量，继续学习。第 6296 批 8/16</td>
+</tr>
+<tr>
+<td>主动试探 · 5983</td>
+<td>复测 · 1 / 2</td>
+<td>空载误报</td>
+<td>0 g，得分 0.7375，阈值 0.3615，行走通过</td>
+<td>12/16，进展停滞，改变策略。第 6001 批 10/16</td>
+</tr>
+<tr>
+<td>轻载辨识 · 6318</td>
+<td>复测 · 8 / 1</td>
+<td>空载误报</td>
+<td>0 g，得分 1.377，阈值 0.4692，行走通过</td>
+<td>25/32，初次测量，继续学习。第 6344 批 16/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 7529</td>
+<td>复测 · 8 / 3</td>
+<td>负载漏检、横偏超限</td>
+<td>1 g，得分 0.2738，阈值 0.391，行走未过</td>
+<td>26/32，达到试验预算，暂停。第 7551 批 32/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 7580</td>
+<td>训练 · 8 / 1</td>
+<td>横偏超限</td>
+<td>前进 77.4，横偏 50.2 cm</td>
+<td>29/32，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>轻载辨识 · 5366</td>
+<td>复测 · 7 / 1</td>
+<td>空载误报</td>
+<td>0 g，得分 0.04959，阈值 0，行走通过</td>
+<td>30/32，达到升级标准，提高难度。第 5385 批 32/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 3417</td>
+<td>复测 · 8 / 1</td>
+<td>空载误报、横偏超限</td>
+<td>0 g，得分 0.6334，阈值 0.5286，行走未过</td>
+<td>25/32，进展停滞，改变策略。第 3443 批 30/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 3193</td>
+<td>复测 · 8 / 1</td>
+<td>空载误报</td>
+<td>0 g，得分 0.7901，阈值 0.1183，行走通过</td>
+<td>28/32，进展停滞，改变策略。第 3221 批 29/32</td>
+</tr>
+<tr>
+<td>双向横坡 · 7502</td>
+<td>复测 · 9 / 1</td>
+<td>原方案通过但新方案未过、后半程不足</td>
+<td>前进 103.4，横偏 17.0 cm，后半程 15.0 cm，滑速 1.1 cm/s。原方案通过，前进 146.7，横偏 23.7 cm，后半程 61.3 cm，滑速 1.1 cm/s</td>
+<td>11/12，初次测量，继续学习。第 7530 批 12/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 7581</td>
+<td>训练 · 9 / 1</td>
+<td>跌倒、前半程不足、后半程不足、横偏超限</td>
+<td>峰值倾角 121.9°，前进 -57.9，横偏 69.4 cm</td>
+<td>12/12，达到升级标准，完成。尚无后续批次</td>
+</tr>
+<tr>
+<td>双向横坡 · 7126</td>
+<td>对照 · 9 / 2</td>
+<td>后半程不足</td>
+<td>前进 126.4，横偏 5.7 cm，后半程 33.5 cm，滑速 1.0 cm/s</td>
+<td>9/12，进展停滞，改变策略。第 7156 批 11/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 7242</td>
+<td>复测 · 9 / 1</td>
+<td>横偏超限</td>
+<td>前进 214.8，横偏 48.8 cm，后半程 117.8 cm，滑速 1.3 cm/s</td>
+<td>10/12，进展停滞，改变策略。第 7265 批 10/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 6736</td>
+<td>训练 · 9 / 2</td>
+<td>前半程不足、后半程不足、横偏超限</td>
+<td>前进 -56.5，横偏 47.2 cm，后半程 -95.5 cm，滑速 1.2 cm/s</td>
+<td>11/12，仍有进步，继续学习。第 6764 批 9/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 7416</td>
+<td>复测 · 9 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 187.4，横偏 64.0 cm，后半程 81.0 cm，滑速 1.4 cm/s。原方案通过，前进 215.1，横偏 17.2 cm，后半程 100.7 cm，滑速 1.2 cm/s</td>
+<td>10/12，进展停滞，改变策略。第 7445 批 12/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7554</td>
+<td>复测 · 4 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 122.4°，前进 184.0，横偏 65.9 cm。原方案通过，前进 189.5，横偏 10.2 cm，后半程 88.6 cm，滑速 1.2 cm/s</td>
+<td>9/12，初次测量，继续学习。第 7583 批 10/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7373</td>
+<td>训练 · 6 / 3</td>
+<td>跌倒</td>
+<td>峰值倾角 117.1°，前进 254.7，横偏 33.3 cm</td>
+<td>8/12，达到试验预算，暂停。第 7400 批 9/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7476</td>
+<td>对照 · 5 / 2</td>
+<td>横偏超限</td>
+<td>前进 197.3，横偏 44.5 cm，后半程 100.0 cm，滑速 1.1 cm/s</td>
+<td>4/12，进展停滞，改变策略。第 7504 批 11/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7292</td>
+<td>复测 · 6 / 2</td>
+<td>后半程不足</td>
+<td>前进 109.6，横偏 34.3 cm，后半程 0.7 cm，滑速 1.1 cm/s</td>
+<td>9/12，进展停滞，改变策略。第 7312 批 6/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7272</td>
+<td>训练 · 6 / 2</td>
+<td>前半程不足、后半程不足</td>
+<td>前进 65.1，横偏 13.1 cm，后半程 22.3 cm，滑速 1.0 cm/s</td>
+<td>10/12，仍有进步，继续学习。第 7292 批 9/12</td>
+</tr>
+<tr>
+<td>复合地形 · 7418</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 125.8°，前进 309.6，横偏 41.3 cm。原方案通过，前进 185.1，横偏 33.1 cm，后半程 69.0 cm，滑速 1.1 cm/s</td>
+<td>8/12，进展停滞，改变策略。第 7447 批 9/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 7531</td>
+<td>复测 · 6 / 3</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 135.5°，前进 148.7，横偏 62.9 cm。原方案通过，前进 168.8，横偏 20.1 cm，后半程 87.5 cm，滑速 1.2 cm/s</td>
+<td>5/12，进展停滞，暂停。第 7553 批 11/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 7553</td>
+<td>训练 · 5 / 1</td>
+<td>跌倒、横偏超限</td>
+<td>峰值倾角 104.4°，前进 176.3，横偏 219.5 cm</td>
+<td>11/12，初次测量，继续学习。第 7582 批 11/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 7503</td>
+<td>对照 · 6 / 3</td>
+<td>横偏超限</td>
+<td>前进 213.9，横偏 49.8 cm，后半程 113.8 cm，滑速 1.4 cm/s</td>
+<td>9/12，仍有进步，继续学习。第 7531 批 5/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 6448</td>
+<td>复测 · 5 / 2</td>
+<td>后半程不足</td>
+<td>前进 142.5，横偏 25.1 cm，后半程 27.7 cm，滑速 1.2 cm/s</td>
+<td>7/12，进展停滞，改变策略。第 6473 批 9/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 5300</td>
+<td>复测 · 6 / 2</td>
+<td>前半程不足、后半程不足</td>
+<td>前进 84.6，横偏 14.4 cm，后半程 38.1 cm，滑速 1.1 cm/s。原方案未过，前进 126.0，横偏 59.0 cm，后半程 64.2 cm，滑速 1.2 cm/s</td>
+<td>1/12，进展停滞，改变策略。第 5327 批 5/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 7288</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、跌倒、后半程不足、横偏超限</td>
+<td>峰值倾角 138.7°，前进 151.8，横偏 38.6 cm。原方案通过，前进 221.7，横偏 27.1 cm，后半程 116.9 cm，滑速 1.3 cm/s</td>
+<td>7/12，初次测量，继续学习。第 7317 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 6707</td>
+<td>复测 · 3 / 3</td>
+<td>原方案通过但新方案未过、触壁、未按顺序完成路线</td>
+<td>沿程 1.55 / 3.28 米，最大路线偏差 14.1 cm，未按顺序完成路线，第 668 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 44.5 cm，已按顺序通过终点，未触壁</td>
+<td>11/12，仍有进步，继续学习。第 6792 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7369</td>
+<td>对照 · 5 / 1</td>
+<td>触壁、跌倒、未按顺序完成路线</td>
+<td>峰值倾角 110.8°，沿程 4.78 / 5.40 米，最大路线偏差 15.9 cm，未按顺序完成路线，第 143 步触壁</td>
+<td>0/12，进展停滞，改变策略。第 7487 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 地图真值 · 5956</td>
+<td>对照 · 5 / 1</td>
+<td>触壁、跌倒、未按顺序完成路线</td>
+<td>峰值倾角 102.6°，沿程 5.23 / 5.40 米，最大路线偏差 10.6 cm，未按顺序完成路线，第 156 步触壁</td>
+<td>12/12，达到升级标准，完成。第 6055 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 50 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7181</td>
+<td>训练 · 4 / 2</td>
+<td>触壁</td>
+<td>沿程 4.28 / 4.28 米，最大路线偏差 13.0 cm，已按顺序通过终点，第 404 步触壁</td>
+<td>12/12，达到升级标准，提高难度。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 采用固定参数传感器导航 · 6645</td>
+<td>复测 · 3 / 3</td>
+<td>触壁</td>
+<td>沿程 3.28 / 3.28 米，最大路线偏差 54.5 cm，已按顺序通过终点，第 639 步触壁。原方案未过，沿程 3.28 / 3.28 米，最大路线偏差 54.5 cm，已按顺序通过终点，第 639 步触壁</td>
+<td>10/12，仍有进步，继续学习。第 6707 批 11/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 60 秒 · 3 处障碍 · 地图真值 · 采用中线基准 · 5320</td>
+<td>复测 · 5 / 1</td>
+<td>触壁</td>
+<td>沿程 5.40 / 5.40 米，最大路线偏差 3.5 cm，已按顺序通过终点，第 1988 步触壁。原方案未过，沿程 5.40 / 5.40 米，最大路线偏差 3.5 cm，已按顺序通过终点，第 1988 步触壁</td>
+<td>9/12，初次测量，继续学习。第 5405 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7085</td>
+<td>复测 · 2 / 3</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 196.7，横偏 7.8 cm，第 372 步触壁。原方案通过，前进 177.6，横偏 9.3 cm，未触壁</td>
+<td>11/12，仍有进步，继续学习。第 7113 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 3 处障碍 · 地图真值 · 5973</td>
+<td>对照 · 3 / 3</td>
+<td>触壁、跌倒、横偏超限、前进不足</td>
+<td>峰值倾角 77.5°，前进 54.6，横偏 59.1 cm，第 128 步触壁</td>
+<td>0/12，进展停滞，暂停。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 6873</td>
+<td>复测 · 3 / 3</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 207.8，横偏 6.3 cm，第 183 步触壁。原方案通过，前进 178.7，横偏 7.9 cm，未触壁</td>
+<td>7/12，进展停滞，暂停。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 地图真值 · 6037</td>
+<td>训练 · 2 / 2</td>
+<td>触壁</td>
+<td>前进 174.6，横偏 6.8 cm，第 328 步触壁</td>
+<td>10/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 8 秒 · 地图真值 · 4156</td>
+<td>复测 · 5 / 3</td>
+<td>触壁</td>
+<td>前进 85.2，横偏 9.3 cm，第 157 步触壁。原方案未过，前进 25.8，横偏 36.6 cm，第 124 步触壁</td>
+<td>10/12，初次测量，继续学习。第 4174 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7046</td>
+<td>复测 · 2 / 3</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 202.8，横偏 9.9 cm，第 311 步触壁。原方案通过，前进 176.5，横偏 10.1 cm，未触壁</td>
+<td>10/12，仍有进步，继续学习。第 7085 批 11/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7597</td>
+<td>复测 · 2 / 2</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 204.6，横偏 10.3 cm，第 274 步触壁。原方案通过，前进 177.5，横偏 8.5 cm，未触壁</td>
+<td>11/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7544</td>
+<td>训练 · 3 / 3</td>
+<td>触壁</td>
+<td>前进 200.6，横偏 7.3 cm，第 235 步触壁</td>
+<td>6/12，进展停滞，暂停。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 地图真值 · 5874</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 177.9，横偏 4.4 cm，第 348 步触壁。原方案通过，前进 178.3，横偏 3.0 cm，未触壁</td>
+<td>6/12，进展停滞，暂停。第 5904 批 4/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 8 秒 · 地图真值 · 4189</td>
+<td>对照 · 3 / 1</td>
+<td>触壁</td>
+<td>前进 86.9，横偏 6.3 cm，第 146 步触壁</td>
+<td>6/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7460</td>
+<td>复测 · 3 / 2</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 188.9，横偏 9.7 cm，第 242 步触壁。原方案通过，前进 180.3，横偏 8.4 cm，未触壁</td>
+<td>8/12，仍有进步，继续学习。第 7490 批 8/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7414</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 191.3，横偏 7.9 cm，第 245 步触壁。原方案通过，前进 180.3，横偏 7.5 cm，未触壁</td>
+<td>7/12，进展停滞，改变策略。第 7430 批 6/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 7518</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、触壁、未越过末处障碍</td>
+<td>第 343 步触壁，起身后前进 42.2 cm。原方案通过，未触壁，起身后前进 184.4 cm</td>
+<td>6/12，初次测量，继续学习。第 7546 批 8/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 地图真值 · v7 alpha_stand · 6033</td>
+<td>训练 · 1 / 1</td>
+<td>触壁</td>
+<td>第 420 步触壁，起身后前进 100.6 cm</td>
+<td>10/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 地图真值 · 原摆动法 · 4619</td>
+<td>对照 · 1 / 2</td>
+<td>未能起身</td>
+<td>未触壁，未能起身</td>
+<td>0/12，进展停滞，改变策略。第 4640 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 8 秒 · 地图真值 · 原摆动法 · 4183</td>
+<td>复测 · 1 / 1</td>
+<td>触壁、未能起身</td>
+<td>第 255 步触壁，未能起身。原方案未过，未触壁，未能起身</td>
+<td>0/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 7568</td>
+<td>复测 · 1 / 3</td>
+<td>未越过末处障碍</td>
+<td>未触壁，起身后前进 116.1 cm。原方案未过，第 640 步触壁，起身后前进 87.4 cm</td>
+<td>8/12，进展停滞，暂停。第 7595 批 9/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 7114</td>
+<td>复测 · 1 / 2</td>
+<td>起身后前进不足、未越过末处障碍</td>
+<td>未触壁，起身后前进 1.2 cm。原方案未过，第 667 步触壁，起身后前进 77.4 cm</td>
+<td>9/12，进展停滞，改变策略。第 7140 批 8/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7596</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 196.0，横偏 8.2 cm，第 290 步触壁。原方案通过，前进 181.7，横偏 7.9 cm，未触壁</td>
+<td>8/12，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7517</td>
+<td>训练 · 2 / 1</td>
+<td>触壁</td>
+<td>前进 180.9，横偏 8.9 cm，第 314 步触壁</td>
+<td>12/12，达到升级标准，提高难度。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 地图真值 · 5324</td>
+<td>复测 · 2 / 2</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 174.9，横偏 6.1 cm，第 329 步触壁。原方案通过，前进 174.1，横偏 7.9 cm，未触壁</td>
+<td>11/12，初次测量，继续学习。第 5353 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 8 秒 · 地图真值 · 3967</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 86.2，横偏 6.7 cm，第 135 步触壁。原方案通过，前进 86.5，横偏 7.5 cm，未触壁</td>
+<td>10/12，初次测量，继续学习。第 3994 批 12/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 地图真值 · 6003</td>
+<td>对照 · 3 / 3</td>
+<td>触壁</td>
+<td>前进 128.6，横偏 12.0 cm，第 270 步触壁</td>
+<td>0/12，进展停滞，暂停。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 7545</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 178.2，横偏 5.9 cm，第 191 步触壁。原方案通过，前进 178.7，横偏 6.7 cm，未触壁</td>
+<td>4/12，初次测量，继续学习。第 7563 批 10/12</td>
+</tr>
+</tbody>
+</table></div>
+<p>下一轮先固定失败时的起姿与扰动，逐项改变控制参数，再用未参与筛选的起姿复测。对负载误判，同时对照空载和目标负载，核查检出率上升是否伴随误报增加。</p>
+<p>本期有 23,341 个轨迹包，共 5.348 GB（含中断片段）。轨迹与逐文件校验表只保留在本机。</p>
+<p>公开资料包括网页 <code>index.html</code>、逐回合指标 <code>metrics.csv</code>（位移与误差单位为米）、候选参数 <code>candidates.json</code>、预测器 <code>checkpoint.npz</code>、空间记录 <code>storage.json</code> 和校验表 <code>SHA256SUMS</code>。</p>
+</article></section></main>
+<footer class="wrap"><span>MicroDuck　/　Eva 第 005 期　·　离线快照</span><a href="#home">返回首页 ↑</a></footer>
+
+</body></html>
