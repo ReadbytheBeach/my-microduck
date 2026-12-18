@@ -1,0 +1,13 @@
+{
+  "measured": "2026-12-18T06:34:50+08:00",
+  "logical": 68820845448,
+  "allocated": 70676271104,
+  "files": 616260,
+  "npz": 309102,
+  "traces": 265288,
+  "trace_bytes": 54128301579,
+  "total": 4031871553536,
+  "free": 3198059618304,
+  "npz_manifest_sha256": "78c9386e1050b9082d48a205f2efb2cc7c560ab5af791c320ebdb22b6af22497",
+  "alert_threshold_percent": null
+}
