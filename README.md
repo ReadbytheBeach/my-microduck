@@ -3,14 +3,14 @@
 Pollen Robotics **MicroDuck**（$399 开源 RL 双足鸭子机器人）的电子皮肤研究、商业分析与视频驱动舞蹈强化学习实验归档。
 
 <!-- BEGIN EVA LAB -->
-<!-- eva-run: 006-2026-12-19 -->
+<!-- eva-run: 007-2026-12-20 -->
 ## 🦆 Eva 自主进化实验室
 
 每期记录 MicroDuck 在 MuJoCo 仿真中如何挑选训练样例、优化参数，并用独立试验验证结果。
 
 | 最新实验 | 最近更新 | 最新报告 | 历史实验 |
 | --- | --- | --- | --- |
-| [第 006 期](https://github.com/ReadbytheBeach/my-microduck/tree/eva-archives/eva/006-2026-12-19) | 2026-12-19 | [阅读本期报告](https://github.com/ReadbytheBeach/my-microduck/blob/eva-archives/eva/006-2026-12-19/%E5%AE%9E%E9%AA%8C%E6%A1%A3%E6%A1%88_%E7%AC%AC006%E6%9C%9F_20261219.md) · [今日进化的对谈](https://github.com/ReadbytheBeach/my-microduck/blob/eva-archives/eva/006-2026-12-19/%E4%BB%8A%E6%97%A5%E8%BF%9B%E5%8C%96%E7%9A%84%E5%AF%B9%E8%B0%88_%E7%AC%AC006%E6%9C%9F_20261219.md) | [查看全部实验档案](https://github.com/ReadbytheBeach/my-microduck/tree/eva-archives/eva) |
+| [第 007 期](https://github.com/ReadbytheBeach/my-microduck/tree/eva-archives/eva/007-2026-12-20) | 2026-12-20 | [阅读本期报告](https://github.com/ReadbytheBeach/my-microduck/blob/eva-archives/eva/007-2026-12-20/%E5%AE%9E%E9%AA%8C%E6%A1%A3%E6%A1%88_%E7%AC%AC007%E6%9C%9F_20261220.md) · [今日进化的对谈](https://github.com/ReadbytheBeach/my-microduck/blob/eva-archives/eva/007-2026-12-20/%E4%BB%8A%E6%97%A5%E8%BF%9B%E5%8C%96%E7%9A%84%E5%AF%B9%E8%B0%88_%E7%AC%AC007%E6%9C%9F_20261220.md) | [查看全部实验档案](https://github.com/ReadbytheBeach/my-microduck/tree/eva-archives/eva) |
 
 <!-- END EVA LAB -->
 
