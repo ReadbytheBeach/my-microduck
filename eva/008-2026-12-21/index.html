@@ -1,0 +1,2005 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Eva 第 008 期实验档案 · MicroDuck</title>
+<style>
+:root{--ink:#142e32;--muted:#526970;--link:#00645c;--line:#dce4e3;--paper:#f6f8f7;--mint:#e1f3ef;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+a,button{cursor:pointer;color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid #e48926;outline-offset:2px;border-radius:4px}
+button{background:transparent;font:inherit;border:0;padding:5px 6px;border-radius:6px;white-space:nowrap}
+button:hover,.folder:hover{background:var(--mint);text-decoration:none}
+.ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;fill:none;margin-right:6px}
+.wrap{width:min(1150px,94%);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+header .wrap,footer,.heading,.crumb,.path,.hlinks,.heading>div,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header .wrap{height:66px;font-size:14px}
+.brand{color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.5px;gap:10px}
+.brand em{font-size:14px;letter-spacing:.5px;color:var(--muted);font-style:normal;font-weight:500;border-left:1px solid var(--line);padding-left:14px;margin-left:4px}
+.date{margin-left:auto;font:14px var(--mono);color:var(--muted)}
+.folder{display:inline-block;border-radius:6px;padding:5px 7px;white-space:nowrap}
+header .folder{border:1px solid #c7dbd8;padding:6px 12px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,40px);line-height:1.35;letter-spacing:-.8px}
+h2{font-size:22px;line-height:1.45}
+.hero{display:grid;grid-template-columns:1.52fr 1fr;overflow:hidden;background:#113b40;color:white;border-radius:18px;margin:24px 0 0}
+.intro{align-self:center;padding:25px 36px 26px;position:relative}
+.kicker{font:700 13px/1.4 var(--mono);letter-spacing:1.7px;color:#a8ddd3;margin-bottom:7px}
+.intro p{font-size:15px;line-height:1.85;color:#d7e9e6;margin-top:9px}
+.intro strong{color:white}
+.hlinks{margin-top:17px;justify-content:flex-start;font-size:14px;gap:12px 19px;font-weight:600;flex-wrap:wrap}
+.hero.plain{display:block}
+.hlinks a{color:white}.hlinks a:first-child{color:#14383b;background:#ffc76d;padding:8px 16px;border-radius:7px}.hlinks a:first-child:hover{background:#ffda9c;text-decoration:none}
+.image{min-height:min(24vw,292px);position:relative;overflow:hidden;display:block;background:#79b2b7}
+.image img{position:absolute;width:133.34%;min-height:100%;object-fit:cover;object-position:37.5% 50%;left:0;top:50%;transform:translateY(-50%);display:block}
+.image span{position:absolute;right:14px;bottom:14px;padding:5px 11px;border-radius:6px;color:white;background:#102f34e8;font-size:12px}
+.image:hover span{background:#005953}
+.heading{margin:28px 0 13px;font-size:14px;gap:10px}.heading span{color:var(--muted)}
+.lines,.resources,article{border-radius:13px;border:1px solid var(--line);background:white;overflow:hidden}
+.line{display:grid;align-items:center;grid-template-columns:1.18fr 87px 2fr 105px 92px 100px;padding:9px 15px 9px 21px;gap:9px;font-size:14px;min-height:55px}
+.line+.line,.resource+.resource{border-top:1px solid #e4eae9}
+.line:hover,.resource:hover{background:#f6fbfa}
+.title{display:flex;align-items:center;font-weight:600;font-size:16px;color:var(--ink);gap:13px;white-space:nowrap}
+.num{font:500 14px/1.4 var(--mono);color:#687d82}
+.tag{font-size:12px;letter-spacing:.3px;width:fit-content;color:#395c86;background:#edf3fb;border-radius:5px;padding:3px 9px;white-space:nowrap}
+.t1{background:#faf0df;color:#775120}.t2{background:var(--mint);color:#076457}
+.score{color:#344e53;line-height:1.5}.score b{color:var(--ink);font-weight:700}
+.read{border-radius:6px;background:#e9f5f2;display:flex;align-items:center;justify-content:center;padding:6px 8px;font-weight:600;white-space:nowrap}
+.read:hover{background:#11645f;color:white;text-decoration:none}
+.read .ico,.rlink .ico{width:14px;margin:0 0 0 6px}
+.line button,.line .folder{justify-self:center}
+.line button,.resource button{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);line-height:1.85;margin:12px 2px}
+.resource{display:grid;grid-template-columns:160px 1fr 100px;gap:12px;align-items:center;padding:10px 18px;font-size:14px}
+.rlink{font-weight:600}code{font:13px/1.65 var(--mono);color:#345158;overflow-wrap:anywhere;user-select:all}
+.doc{display:none}.doc:target{display:block}.doc:target~.home{display:none}
+.crumb{margin:25px 0 15px;font-size:15px}.doc h1 .num{font-size:.82em;color:var(--link);letter-spacing:-.5px}
+nav{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-top:22px;border-bottom:1px solid #cbdad9}
+nav a{padding:10px 16px;font-size:15px}nav a[aria-current]{font-weight:700;border-bottom:3px solid #067469;color:#075e58}
+.path{margin:15px 0;font-size:14px}.path code{color:var(--muted)}
+article{padding:clamp(15px,3vw,34px);line-height:1.9;overflow-wrap:anywhere}
+article p{margin:14px 0}article p:first-child{margin-top:0}article p:last-child{margin-bottom:0}
+article h2{font-size:19px;margin:24px 0 12px}
+article h1{font-size:clamp(22px,2.4vw,29px);margin-bottom:16px}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--paper);border-radius:7px}
+article code{user-select:text}
+article blockquote{margin:1em 0;border-left:3px solid #88bab3;padding:1px 1em;color:#345158}
+.archive td{white-space:normal;min-width:74px}
+.archive td:first-child{min-width:86px;white-space:normal}
+.publication{margin-top:26px;max-width:980px;margin-inline:auto}
+.publication article{padding:clamp(15px,4vw,50px)}
+.publication .full{margin-top:25px}
+article a{text-decoration:underline;text-decoration-color:#8cbab4;text-underline-offset:3px;font-weight:500}
+article a:hover{text-decoration-color:var(--link)}
+.scroll{overflow:auto;margin:13px 0 22px}
+table{width:100%;border-collapse:collapse;line-height:1.6;font-size:14px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e7f3f0;font-weight:600;color:#154843;white-space:normal;min-width:80px}
+th:first-child,td:first-child{white-space:nowrap}
+tr:nth-child(even){background:#f8faf9}tr:hover td{background:#edf6f5}
+.full{width:100%;display:block;border-radius:8px}.plan{white-space:pre-line;line-height:2.1}
+.files{margin:25px 0 12px}.return{display:inline-block;margin-top:20px}
+footer{margin:30px 0;padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:94%;box-shadow:0 6px 24px #172a2930;color:white;background:#113b40;padding:10px 22px;border-radius:9px;z-index:3;font-size:14px}
+#toast:empty{display:none}
+@media(max-width:1060px){
+.line{grid-template-columns:170px 80px 1fr 98px 80px 88px;gap:4px;padding:10px}.title{font-size:15px;gap:9px}
+.line button,.line .folder{font-size:13px;padding:6px 1px}.intro{padding:23px}
+
+}
+@media(max-width:860px){
+.line{grid-template-columns:1fr auto auto auto;gap:5px 12px;padding:13px 15px}
+.title{grid-column:1}.tag{grid-column:2;grid-row:1;justify-self:end}
+.score{grid-column:1/3;grid-row:2}.read{grid-column:3/5;grid-row:1}
+.line .folder{grid-column:3;grid-row:2}.line button{grid-column:4;grid-row:2}
+.hero{grid-template-columns:1.2fr 1fr}.intro p{font-size:14px}
+.resource{grid-template-columns:1fr auto;gap:3px;padding:10px 15px}.resource code{grid-column:1/3;grid-row:2}
+}
+@media(max-width:600px){
+.wrap{width:92%}.date,.brand em{display:none}header .wrap{height:57px;gap:3px}
+.hero{display:flex;flex-direction:column-reverse;margin-top:14px;border-radius:13px}
+.image{height:58vw}.image img{height:auto;width:133.34%;left:0;transform:translateY(-50%)}.image span{bottom:7px;right:7px;font-size:11px}
+.intro{padding:18px}.hlinks{margin-top:12px}
+.heading{margin-top:22px;flex-wrap:wrap}.heading>div{gap:10px;font-size:13px}h2{font-size:19px}
+.line{grid-template-columns:1fr auto auto;gap:5px 12px;padding:14px}
+.title{grid-column:1/3}.tag{grid-column:3;grid-row:1}
+.score{grid-column:1/4;grid-row:2;margin:1px 0 6px}
+.read{grid-column:1;grid-row:3;width:fit-content;padding-inline:12px}
+.line .folder{grid-column:2;grid-row:3}.line button{grid-column:3;grid-row:3}
+nav a{font-size:14px;padding:8px 5px}.path{flex-wrap:wrap;gap:3px}
+article{font-size:15px}.crumb{font-size:14px}code{font-size:12px}
+}
+@media print{header,.crumb,nav,button,footer,.return{display:none}article{padding:0;border:0}.scroll{overflow:visible}table,td,th{min-width:0;white-space:normal;font-size:9pt;padding:3px}}
+</style></head>
+<body id="top">
+
+<header><div class="wrap"><a href="#home" class="brand">
+<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123b40"/>
+<path d="M6 21v-3a11 11 0 0 1 11-11h1c6 0 10 5 10 11v3Z" fill="white"/>
+<circle cx="21.5" cy="15" r="4" fill="#efac37"/><circle cx="22.5" cy="15" r="2.2" fill="#143238"/>
+<path d="M6 20h23c3 0 3 5 0 5H13q-7 0-7-5" fill="#ff923e"/></svg>
+MicroDuck <em>Eva 实验档案</em></a><span class="date">2026.12.21</span></div></header>
+<main class="wrap"><section id="home" class="publication"><article class="archive" id="archive"><h1>Eva 实验档案 · 第 008 期 · 2026-12-21</h1>
+<p>Eva 能否根据此刻的身体状态，预测自己两秒后能往前走多远？本期在 MuJoCo 仿真中固定 v7 行走网络，平地主线用实际位移更新预测器。持续探索根据每批表现调整难度、方法和任务分配。所有结论限于本期仿真条件。</p>
+<p>训练及可视化平均占用整机 CPU　<strong>36.42%</strong></p>
+<p>训练期间整机 GPU 平均占用（含其他程序）　<strong>31.61%</strong></p>
+<h2>Eva 的每日学习记录</h2>
+<p><strong>今天学会了什么？</strong>　在 1,817 个在线留出回合中，前进位移预测平均误差为 2.41 cm，匀速外推为 6.10 cm。</p>
+<p><strong>哪些预测出了错？</strong>　587 回合的预测误差高于匀速法。平均误差最大的是第 15,135 回合（13.91 cm）。可按回合号复查。</p>
+<p><strong>哪些过去的经验仍然有效？</strong>　没有足够的同条件连续满分记录。</p>
+<p><strong>哪些能力可能退化了？</strong>　缺少可确认退化的同条件对照。</p>
+<p><strong>哪些环境还没弄明白？</strong>　持续探索的复测用于调度。新条件下的泛化能力仍需单独验证。</p>
+<p><strong>明天值得探索什么？</strong>　从本期换法或升级的方向中挑选候选，固定方案后在未参与调度的起姿上复核，检查通过率、误报与跌倒次数。</p>
+<p><strong>轨迹存储</strong>　本期轨迹共 11.04 GB，占运行目录文件大小的 67.40%。原始轨迹保留在本机。</p>
+<h2>安全主线 · SuperSafe · 第 1 档 · μ 0.32</h2>
+<p>本期复核 953 批、11,436 对同起姿同条件试走。按原行走标准，反馈控制通过 2,483 次（21.71%），预测选步通过 2,568 次（22.46%）。</p>
+<p>预测选步挽回 1,442 次，同时有 1,357 次由通过变为失败。其中 1,357 次横偏超过 25 cm，有 1,355 次在同一回合内预测到超限，其余 2 次未报出。</p>
+<p>全部预测选步中，实际横偏超限 8,866 次，同回合预测超限 8,857 次。另有 78 次预测超限但实测未超。反馈控制和预测选步各跌倒 18、12 次。</p>
+<p>每 0.2 秒检查已选动作的预测。整回合命中可能发生在越界后，不能据此推断预警提前量。25 cm 是预测选步的横偏界限。这组基线只比较选步与原反馈控制，避碰、起身和动作预算按独立场景评价。</p>
+<p>在可逐帧核对的 1,357 次原本通过、选步后横偏超限的试走中，1,146 次在覆盖首次越界的 0.2 秒预测窗口内命中，其中 246 次只剩 40 毫秒或更短。199 次到越界时或之后才首次报出，2 次全程未报出。另有 10 次更早报过风险，但对应窗口没有命中。</p>
+<h2>实验过程</h2>
+<ul>
+<li>北京时间 2026-12-20 07:41:03 启动平地主线。每回合从相同姿态起步，保持速度指令与动作缩放不变。</li>
+<li>2026-12-20 14:58:54.056 持续探索开始，按每批结果安排下一批。</li>
+<li>2026-12-20 13:08:56.631 主线暂停。本机保存 GPU 待学样本 57 批。</li>
+<li>2026-12-20 14:58:52 从第 16,814 回合的检查点续训。</li>
+<li>2026-12-21 05:50:01.312 保存最近一次完整检查点。</li>
+<li>2026-12-21 05:50:52.434 主线暂停。本机保存 GPU 待学样本 62 批。</li>
+<li>截至原定的 2026-12-21 06:30:00 未续训，按原期号归档。</li>
+<li>2026-12-21 05:50:52.380 持续探索退出，19/19 路退出码为零。</li>
+</ul>
+<h2>怎样挑选训练样例</h2>
+<p>平地主线在开跑前就已设定，研究同一套行走网络在什么条件下会从几乎不动变成迈步前进。一次试走固定一组速度指令和动作缩放。相邻试走只改一个量时，就能看出这个量对起步的影响。</p>
+<p>从累计第 5 回合起，奇数回合在 0.17–0.34 m/s 内均匀取样，偶数回合把范围收窄到 0.195–0.245 m/s。两类回合的动作缩放都在 0.85–1.00 内均匀取样。这样既保留宽范围对照，又能频繁遇到起步临界条件。取样由种子 20261213、回合号和是否留出共同决定，前一回合的误差不会改变下一次抽样。</p>
+<p>下表只统计按上述规则抽取的训练回合，排除预设对照和留出回合。分组依据是抽样规则，宽范围组也可能抽到起步附近的速度。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>取样方式</th>
+<th style="text-align:right">训练回合</th>
+<th style="text-align:right">净位移绝对值小于 5 cm</th>
+<th style="text-align:right">前进至少 50 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宽范围</td>
+<td style="text-align:right">3,635</td>
+<td style="text-align:right">949</td>
+<td style="text-align:right">2,653</td>
+</tr>
+<tr>
+<td>起步附近加密</td>
+<td style="text-align:right">3,634</td>
+<td style="text-align:right">1,349</td>
+<td style="text-align:right">2,182</td>
+</tr>
+</tbody>
+</table></div>
+<h2>平地预测</h2>
+<p>控制频率 50 Hz，每回合 8 秒。预测器根据仿真中的躯干姿态、高度、速度、回合时间和控制条件，预测未来 2 秒沿世界 X 轴的位移。基线假设当前 X 轴速度保持不变。每个训练回合结束后，用固定非线性特征做一次增量岭回归。</p>
+<p>本期完成 <strong>9,086 回合</strong>，训练 7,269 回合，留出 1,817 回合。每个训练回合产生 301 个相互重叠的窗口，本期新增 <strong>2,187,969 个训练窗口</strong>。
+截至本期，本硬件版本自第 006 期起累计完成 23,463 回合，累计训练窗口 5,650,071 个。</p>
+<h3>一个回合如何影响下一个回合</h3>
+<p>每一步先用当时的权重预测。回合结束后，用第 t+100 步与第 t 步的实际 X 坐标之差作为目标。训练回合把新窗口的特征和目标累加到历史统计量，在限制权重过大的同时最小化累计平方误差，重新求解权重。下一回合使用更新后的预测器。报告用平均绝对误差评价预测，行走网络的权重始终不变。</p>
+<p>例如，第 14379 回合完成拟合后，第 14380 回合只检验。预测误差为 3.05 cm，匀速法为 6.86 cm。第 14381 回合开始时仍沿用第 14379 回合结束后的权重，到第 14381 回合结束才再次更新。可在 <code>metrics.csv</code> 按回合号 i 核对。</p>
+<p>可评分的 1,817 个留出回合中，预测器平均绝对误差 <strong>2.41 cm</strong>，匀速外推 <strong>6.10 cm</strong>，相对基线降低 60.43%。每五回合留出一个，只做检验，不更新模型。在线检验使用当时的预测器，不能据此推断最终模型在全新样本上的表现。</p>
+<h3>行走和近静止时，哪种方法更准？</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>按整回合实际位移事后分组</th>
+<th style="text-align:right">回合数</th>
+<th style="text-align:right">预测误差</th>
+<th style="text-align:right">匀速误差</th>
+<th style="text-align:right">预测器误差更小的回合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前进至少 50 cm</td>
+<td style="text-align:right">1218</td>
+<td style="text-align:right">2.49 cm</td>
+<td style="text-align:right">8.82 cm</td>
+<td style="text-align:right">1218/1218</td>
+</tr>
+<tr>
+<td>净位移绝对值小于 5 cm</td>
+<td style="text-align:right">568</td>
+<td style="text-align:right">2.09 cm</td>
+<td style="text-align:right">0.35 cm</td>
+<td style="text-align:right">3/568</td>
+</tr>
+<tr>
+<td>其余</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">5.06 cm</td>
+<td style="text-align:right">4.62 cm</td>
+<td style="text-align:right">9/31</td>
+</tr>
+</tbody>
+</table></div>
+<p>走出足够距离时预测器更准，几乎留在原地时匀速法更准。如果只看总平均值，会错过对起步状态的误判风险。</p>
+<p>分组使用回合结束后才知道的位移，不能直接作为实时控制输入。同回合的预测窗口彼此重叠，评价时每回合只贡献一个平均误差。</p>
+<h2>持续探索与任务调整</h2>
+<p>共记录 19 个研究方向，完成 15,132 批，含训练与复测共 776,928 次仿真。调度记录中，提高难度 220 次，继续学习 11,444 次，改变策略 2,352 次，暂停 1,116 次。未完成的批次不计入统计。</p>
+<p>先试当前条件。达到标准后提高难度，仍有进步时继续，停滞后改换策略或暂停。已测完的条件可用于设计新的组合，空出的算力可分给其他任务。复测结果影响下一批安排，属于开发数据。不同条件分开计分，不合并为总通过率。</p>
+<p><strong>本地分层存储</strong>　新策略覆盖 776,928 次试走，完整保留 38,887 条轨迹（5.01%）。同一起姿的复测按组抽取。每次均记录指标、种子、环境、控制参数和逐帧指令。GPU 训练与留出验证使用各自批次的全量样本。</p>
+<p><strong>轻载与试探</strong>　按起姿分开训练、校准和复测，先用空载数据校准误报阈值。轻载辨识观察 0.4 秒，依次可选颈部与陀螺仪、全身关节、关节与双足信号。主动试探在同一起姿下对照被动观察，比较微调前速、侧移或改变动作幅度后 0.8 秒内的识别表现。同时检查误报和行走通过次数。</p>
+<p><strong>步态调整</strong>　每批让原方案和另外 7 套参数接受相同的 4 次训练试走。优先减少跌倒，再比较通过次数和平均得分。冻结优选后，在 12 次新试走中与原方案配对复测。抗扰试走两种推力方向，双足抓地试走两种湿滑侧，分别共用起姿。若优选与原方案相同，只运行一次。复测中跌倒增加或通过次数减少时保留原方案。</p>
+<h3>今日配对实验</h3>
+<p>每批固定对照条件，按实际试走难度分档统计。回测计入所测档位。</p>
+<h4>第 1 档</h4>
+<p>各行按对照 → 实验排列。转头、起身观察和记忆时长按批轮换，每批与同起姿的原控制器对比。不同批次的起姿不同。时间只统计通过的试走，起身场景只计再次跌倒。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>导航条件</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过</th>
+<th style="text-align:right">触壁</th>
+<th style="text-align:right">跌倒</th>
+<th style="text-align:right">通过用时（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 档 · 墙距 30 cm · 起身后低速观察</td>
+<td style="text-align:right">4176</td>
+<td style="text-align:right">1245 → 1188</td>
+<td style="text-align:right">2394 → 1948</td>
+<td style="text-align:right">165 → 146</td>
+<td style="text-align:right">11.03 → 10.51</td>
+</tr>
+<tr>
+<td>第 1 档 · 墙距 30 cm · 起身后低速扫视</td>
+<td style="text-align:right">4176</td>
+<td style="text-align:right">1307 → 1207</td>
+<td style="text-align:right">2335 → 1864</td>
+<td style="text-align:right">164 → 147</td>
+<td style="text-align:right">10.99 → 10.57</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一趟试走中，两次加载 20 克都能测出恢复时间且实际复用了补偿的有 46 趟。第一次减第二次的平均恢复时间差为 +0.02 秒，正数表示第二次更快。</p>
+<p><strong>低摩擦选步 · 第 1 档 · μ 0.32</strong>　11436 组同起姿复测，按原反馈、原预测、收益超过校准误差才介入的顺序，通过次数为 2483、3557、2568。校准前后每 0.2 秒改变动作的比例为 71.0% → 20.6%，跌倒 10 → 12 次。</p>
+<p><strong>单侧打滑选步 · 第 1 档 · μ 0.32</strong>　11484 组同起姿复测，按原反馈、原预测、收益超过校准误差才介入的顺序，通过次数为 7064、7593、7156。校准前后每 0.2 秒改变动作的比例为 72.2% → 20.9%，跌倒 802 → 955 次。</p>
+<p><strong>双向横坡选步 · 第 1 档 · ±1°</strong>　1692 组同起姿复测，按原反馈、原预测、收益超过校准误差才介入的顺序，通过次数为 1638、1608、1638。校准前后每 0.2 秒改变动作的比例为 70.7% → 22.1%，跌倒 0 → 0 次。</p>
+<p><strong>20 克卸载后再加 20 克 · 第 1 档 · μ 1</strong>　8040 组中，两臂均依次识别三次变化且无多余报警的有 2846 组。确认存在速度偏离且两臂均持续恢复的有 394 组。复用补偿后恢复更快 67 组、持平 286 组、更慢 41 组。</p>
+<p>记忆组的实际观测均值为首次检出 0.83 秒（7401 趟），再加载检出 0.84 秒（6385 趟），卸载后 0.6 秒相对空载的平均速度差 0.18 cm/s（8040 趟）。</p>
+<p><strong>20 克卸载后再加 30 克 · 第 1 档 · μ 1</strong>　8040 组中，两臂均依次识别三次变化且无多余报警的有 3757 组。确认存在速度偏离且两臂均持续恢复的有 643 组。复用补偿后恢复更快 127 组、持平 441 组、更慢 75 组。</p>
+<p>记忆组的实际观测均值为首次检出 0.83 秒（7401 趟），再加载检出 0.67 秒（6831 趟），卸载后 0.6 秒相对空载的平均速度差 0.18 cm/s（8040 趟）。</p>
+<h4>第 2 档</h4>
+<p>各行按对照 → 实验排列。转头、起身观察和记忆时长按批轮换，每批与同起姿的原控制器对比。不同批次的起姿不同。时间只统计通过的试走，起身场景只计再次跌倒。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>导航条件</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过</th>
+<th style="text-align:right">触壁</th>
+<th style="text-align:right">跌倒</th>
+<th style="text-align:right">通过用时（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 2 档 · 柜边 8 cm · 筛选预警</td>
+<td style="text-align:right">8184</td>
+<td style="text-align:right">4017 → 118</td>
+<td style="text-align:right">3793 → 8064</td>
+<td style="text-align:right">87 → 359</td>
+<td style="text-align:right">8.51 → 8.39</td>
+</tr>
+<tr>
+<td>第 2 档 · 柜边 8 cm · 主动转头</td>
+<td style="text-align:right">4092</td>
+<td style="text-align:right">2025 → 2580</td>
+<td style="text-align:right">1906 → 1199</td>
+<td style="text-align:right">55 → 79</td>
+<td style="text-align:right">8.51 → 8.54</td>
+</tr>
+<tr>
+<td>第 2 档 · 柜边 8 cm · 转头并减速</td>
+<td style="text-align:right">4080</td>
+<td style="text-align:right">2006 → 2581</td>
+<td style="text-align:right">1886 → 1392</td>
+<td style="text-align:right">54 → 55</td>
+<td style="text-align:right">8.51 → 9.32</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 5 Hz 视觉决策中，侧移避障占比从 100.0% 变为 15.2%。预警命中和误报统计的是原始报警，筛选只影响是否实际介入。</p>
+<p>只转头时，挡板可见帧占比 42.4% → 36.8%，平均峰值倾角 8.8° → 9.3°。两臂均通过的 1383 对试走中，平均用时变化 -0.01 秒。可见帧占比反映视野变化，是否改善避障还需结合触壁和通过次数。</p>
+<p>转头并减速时，挡板可见帧占比 42.6% → 42.5%，平均峰值倾角 8.8° → 8.6°。两臂均通过的 1476 对试走中，平均用时变化 +0.80 秒。可见帧占比反映视野变化，是否改善避障还需结合触壁和通过次数。</p>
+<p><strong>双向横坡选步 · 第 2 档 · ±1.5°</strong>　1524 组同起姿复测，按原反馈、原预测、收益超过校准误差才介入的顺序，通过次数为 1438、1418、1435。校准前后每 0.2 秒改变动作的比例为 70.6% → 22.5%，跌倒 0 → 2 次。</p>
+<h4>第 3 档</h4>
+<p>各行按对照 → 实验排列。转头、起身观察和记忆时长按批轮换，每批与同起姿的原控制器对比。不同批次的起姿不同。时间只统计通过的试走，起身场景只计再次跌倒。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>导航条件</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过</th>
+<th style="text-align:right">触壁</th>
+<th style="text-align:right">跌倒</th>
+<th style="text-align:right">通过用时（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.2 秒</td>
+<td style="text-align:right">864</td>
+<td style="text-align:right">57 → 71</td>
+<td style="text-align:right">807 → 793</td>
+<td style="text-align:right">44 → 42</td>
+<td style="text-align:right">24.48 → 24.39</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.4 秒</td>
+<td style="text-align:right">864</td>
+<td style="text-align:right">59 → 74</td>
+<td style="text-align:right">805 → 790</td>
+<td style="text-align:right">44 → 40</td>
+<td style="text-align:right">24.54 → 24.66</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 1 秒</td>
+<td style="text-align:right">864</td>
+<td style="text-align:right">55 → 65</td>
+<td style="text-align:right">809 → 799</td>
+<td style="text-align:right">47 → 49</td>
+<td style="text-align:right">24.62 → 24.46</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 2 秒</td>
+<td style="text-align:right">856</td>
+<td style="text-align:right">55 → 62</td>
+<td style="text-align:right">801 → 794</td>
+<td style="text-align:right">43 → 47</td>
+<td style="text-align:right">24.61 → 24.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>折返按弯道方向和负载拆分。每格为无记忆通过数 → 有记忆通过数 / 配对数。同批八个条件共享起姿种子，左右弯的横向初始条件互为镜像。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记忆与方向</th>
+<th style="text-align:right">0 克</th>
+<th style="text-align:right">5 克</th>
+<th style="text-align:right">10 克</th>
+<th style="text-align:right">20 克</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.2 秒 · −Y</td>
+<td style="text-align:right">13 → 17 / 108</td>
+<td style="text-align:right">13 → 16 / 108</td>
+<td style="text-align:right">7 → 6 / 108</td>
+<td style="text-align:right">8 → 8 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.2 秒 · +Y</td>
+<td style="text-align:right">5 → 11 / 108</td>
+<td style="text-align:right">4 → 9 / 108</td>
+<td style="text-align:right">7 → 3 / 108</td>
+<td style="text-align:right">0 → 1 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.4 秒 · −Y</td>
+<td style="text-align:right">10 → 20 / 108</td>
+<td style="text-align:right">13 → 13 / 108</td>
+<td style="text-align:right">13 → 14 / 108</td>
+<td style="text-align:right">4 → 1 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 0.4 秒 · +Y</td>
+<td style="text-align:right">8 → 12 / 108</td>
+<td style="text-align:right">5 → 7 / 108</td>
+<td style="text-align:right">6 → 5 / 108</td>
+<td style="text-align:right">0 → 2 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 1 秒 · −Y</td>
+<td style="text-align:right">17 → 19 / 108</td>
+<td style="text-align:right">11 → 11 / 108</td>
+<td style="text-align:right">5 → 10 / 108</td>
+<td style="text-align:right">5 → 5 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 1 秒 · +Y</td>
+<td style="text-align:right">9 → 8 / 108</td>
+<td style="text-align:right">7 → 8 / 108</td>
+<td style="text-align:right">1 → 4 / 108</td>
+<td style="text-align:right">0 → 0 / 108</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 2 秒 · −Y</td>
+<td style="text-align:right">13 → 9 / 107</td>
+<td style="text-align:right">10 → 11 / 107</td>
+<td style="text-align:right">11 → 13 / 107</td>
+<td style="text-align:right">3 → 4 / 107</td>
+</tr>
+<tr>
+<td>第 3 档 · 40 秒 · 记忆 2 秒 · +Y</td>
+<td style="text-align:right">5 → 11 / 107</td>
+<td style="text-align:right">8 → 8 / 107</td>
+<td style="text-align:right">5 → 5 / 107</td>
+<td style="text-align:right">0 → 1 / 107</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>双向横坡选步 · 第 3 档 · ±2°</strong>　5532 组同起姿复测，按原反馈、原预测、收益超过校准误差才介入的顺序，通过次数为 5113、5110、5124。校准前后每 0.2 秒改变动作的比例为 70.5% → 21.2%，跌倒 6 → 11 次。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · 第 2 档 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批在相同起姿和环境下对照固定策略与预先指定的实验策略。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>危险预见</td>
+<td style="text-align:right">8,184</td>
+<td style="text-align:right">4,017 → 118</td>
+<td style="text-align:right">3,793 → 8,064</td>
+<td style="text-align:right">87 → 359</td>
+</tr>
+<tr>
+<td>柜壁避碰</td>
+<td style="text-align:right">8,172</td>
+<td style="text-align:right">4,031 → 5,161</td>
+<td style="text-align:right">3,792 → 2,591</td>
+<td style="text-align:right">109 → 134</td>
+</tr>
+</tbody>
+</table></div>
+<p>对照试走的 0.2 秒预见，首次触壁预警命中 345/3793（9.1%），无触壁时误报 359/4391（8.2%）。</p>
+<p>对照试走的 0.5 秒预见，首次触壁预警命中 1847/3793（48.7%），无触壁时误报 1020/4391（23.2%）。</p>
+<p>对照试走的 1.0 秒预见，首次触壁预警命中 3753/3793（98.9%），无触壁时误报 4391/4391（100.0%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">3,864</td>
+<td style="text-align:right">1,471 → 2,810</td>
+<td style="text-align:right">2,198 → 631</td>
+<td style="text-align:right">81 → 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>相对原指令的平均归一化改变量，固定预算 0.0651，动态预算 0.0782。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 2 处连续障碍 · v7 alpha_stand · 第 1 档 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批在相同起姿和环境下对照固定策略与预先指定的实验策略。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。对照和候选使用同一起身模型。对照固定交接、转向和避障参数，候选在交接后增加 0.4 秒低速观察或扫视。通过要求在首处障碍前连续站稳半秒，起身后前进至少 40 厘米，越过末处障碍至少 8 厘米，结束时仍站稳，全程无碰撞、无再次跌倒。汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>靠墙起身 · v7 alpha_stand</td>
+<td style="text-align:right">8,352</td>
+<td style="text-align:right">2,552 → 2,395</td>
+<td style="text-align:right">4,729 → 3,812</td>
+<td style="text-align:right">329 → 293</td>
+</tr>
+</tbody>
+</table></div>
+<p>靠墙起身 · v7 alpha_stand，起身站稳率为对照 8352/8352（100.0%）、候选 8352/8352（100.0%）。候选起身并满足全部续行条件 2395/8352（28.7%）。</p>
+<h3>SuperSafe 场景复测 · 16 秒 · 3 处连续障碍 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批先筛选动作参数，再从未参与本批筛选的起姿做配对试走。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。通过要求无碰撞、无跌倒，行走横偏不超过 25 厘米。靠墙起身从倒地姿态开始，需连续站稳半秒，结束时仍站稳，全程不再次跌倒。行走至少前进 1.10 米。起身场景要求在第一处障碍前站稳，起身后再前进至少 40 厘米。五个方向均需越过最后一处障碍至少 8 厘米。汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态动作预算</td>
+<td style="text-align:right">420</td>
+<td style="text-align:right">2 → 33</td>
+<td style="text-align:right">418 → 387</td>
+<td style="text-align:right">24 → 9</td>
+</tr>
+</tbody>
+</table></div>
+<p>相对原指令的平均归一化改变量，固定预算 0.0979，动态预算 0.1327。</p>
+<h3>SuperSafe 场景复测 · 40 秒 · 3 处障碍 · 20 号第 3 级 · 1 处折返 · 传感器闭环（GC2093 + ToF 仿真）</h3>
+<p>每批在相同起姿和环境下对照固定策略与预先指定的实验策略。表中按对照 → 候选排列。触壁按发生过接触的回合计数。对照和候选使用相同的模拟传感器，对照采用固定参数。候选的 ToF 有效率按有效测距分区占比统计，挡板可见率按识别到挡板的决策帧占比统计。前两级为 S 弯，从第三级起逐级增加折返。通过要求全程无碰撞、无跌倒，按顺序经过所有转弯和障碍后通过终点。沿程按路线计量，折返时世界 X 坐标可以减小。横偏相对于路线计算。汇总仅代表本期仿真样本。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">通过次数</th>
+<th style="text-align:right">触壁次数</th>
+<th style="text-align:right">跌倒次数（起身只计再次跌倒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿滑窄道</td>
+<td style="text-align:right">3,448</td>
+<td style="text-align:right">226 → 272</td>
+<td style="text-align:right">3,222 → 3,176</td>
+<td style="text-align:right">178 → 178</td>
+</tr>
+</tbody>
+</table></div>
+<p>按序到达终点的回合中可能含触壁或跌倒。到达率为对照 2576/3448（74.7%）、候选 2585/3448（75.0%）。</p>
+<p>按配对数加权，平均目标路程 3.28 米，平均已完成沿程为对照 2.62 米、候选 2.63 米。</p>
+<h3>各方向最近一次判断</h3>
+<p>时间为北京时间。难度与方法均从 1 起编号。轻载辨识和主动试探统计正负样本的整体识别正确率，5 克对照另计。其他方向统计行走通过率。批次和仿真次数按方向累计，表现只取最近一批。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">批次</th>
+<th style="text-align:right">仿真次数</th>
+<th>最近决策时间</th>
+<th>难度 · 方法</th>
+<th>本批结果</th>
+<th>判断与安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿地抗扰</td>
+<td style="text-align:right">1,170</td>
+<td style="text-align:right">61,524</td>
+<td>12-21 05:50:29</td>
+<td>4 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 9/12（75.0%），保留候选，前进 86.66 cm，横偏 9.27 cm，滑速 6.18 cm/s</td>
+<td>达到升级标准，提高难度（难度 5，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>地面变化</td>
+<td style="text-align:right">975</td>
+<td style="text-align:right">50,604</td>
+<td>12-21 05:50:28</td>
+<td>1 · 1</td>
+<td>通过 0/12（0.0%），跌倒 2 次，参考通过 0/12（0.0%），保留原方案，前进 60.22 cm，横偏 40.46 cm，滑速 9.73 cm/s</td>
+<td>进展停滞，改变策略（难度 1，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>再负重记忆</td>
+<td style="text-align:right">1,340</td>
+<td style="text-align:right">56,280</td>
+<td>12-21 05:50:10</td>
+<td>1 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 12/12（100.0%），前进 106.12 cm，横偏 9.61 cm，滑速 1.14 cm/s</td>
+<td>继续本档配对复测（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td style="text-align:right">1,146</td>
+<td style="text-align:right">61,716</td>
+<td>12-21 05:50:12</td>
+<td>1 · 3</td>
+<td>通过 11/12（91.7%），跌倒 1 次，参考通过 8/12（66.7%），保留原方案，前进 89.10 cm，横偏 11.98 cm，滑速 1.65 cm/s</td>
+<td>仍有进步，继续学习（难度 1，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td style="text-align:right">1,115</td>
+<td style="text-align:right">55,960</td>
+<td>12-21 05:50:25</td>
+<td>1 · 2</td>
+<td>通过 0/12（0.0%），跌倒 1 次，参考通过 0/12（0.0%），保留候选，前进 9.20 cm，横偏 4.74 cm，滑速 1.28 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>预测选步</td>
+<td style="text-align:right">953</td>
+<td style="text-align:right">57,180</td>
+<td>12-21 05:50:18</td>
+<td>1 · 1</td>
+<td>通过 2/12（16.7%），跌倒 0 次，参考通过 1/12（8.3%），改变动作 14.6%，前进 82.43 cm，横偏 37.37 cm，滑速 8.33 cm/s</td>
+<td>继续本档配对复测（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td style="text-align:right">812</td>
+<td style="text-align:right">42,172</td>
+<td>12-21 05:50:18</td>
+<td>1 · 3</td>
+<td>通过 4/12（33.3%），跌倒 0 次，参考通过 2/12（16.7%），保留候选，前进 131.57 cm，横偏 13.30 cm，滑速 1.20 cm/s</td>
+<td>进展停滞，暂停</td>
+</tr>
+<tr>
+<td>单侧滑选步</td>
+<td style="text-align:right">957</td>
+<td style="text-align:right">57,420</td>
+<td>12-21 05:50:21</td>
+<td>1 · 1</td>
+<td>通过 8/12（66.7%），跌倒 1 次，参考通过 6/12（50.0%），前进 101.72 cm，横偏 21.81 cm，滑速 4.09 cm/s</td>
+<td>继续本档配对复测（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>横坡选步</td>
+<td style="text-align:right">729</td>
+<td style="text-align:right">43,740</td>
+<td>12-21 05:50:25</td>
+<td>2 · 1</td>
+<td>通过 12/12（100.0%），跌倒 0 次，参考通过 11/12（91.7%），前进 99.22 cm，横偏 12.49 cm，滑速 1.14 cm/s</td>
+<td>继续本档配对复测（难度 2，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td style="text-align:right">764</td>
+<td style="text-align:right">40,360</td>
+<td>12-21 05:50:21</td>
+<td>1 · 1</td>
+<td>通过 2/12（16.7%），跌倒 2 次，参考通过 1/12（8.3%），保留原方案，前进 100.57 cm，横偏 28.83 cm，滑速 4.71 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand</td>
+<td style="text-align:right">696</td>
+<td style="text-align:right">16,704</td>
+<td>12-21 05:50:30</td>
+<td>1 · 1</td>
+<td>通过 2/12（16.7%），再次跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）885 → 885，候选 ToF 有效率 69.9%，挡板可见率 33.3%，16 秒 · 2 处障碍，触壁 5/12（41.7%），v7 alpha_stand，起身 12/12（100.0%），参考通过 4/12（33.3%），前进 89.66 cm，横偏 13.22 cm，滑速 1.01 cm/s</td>
+<td>继续本档配对复测（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">681</td>
+<td style="text-align:right">16,344</td>
+<td>12-21 05:50:30</td>
+<td>2 · 1</td>
+<td>通过 10/12（83.3%），跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 49.1%，挡板可见率 34.9%，16 秒 · 2 处障碍，触壁 2/12（16.7%），参考通过 4/12（33.3%），前进 211.06 cm，横偏 13.58 cm，滑速 1.12 cm/s</td>
+<td>继续本档配对复测（难度 2，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">682</td>
+<td style="text-align:right">16,368</td>
+<td>12-21 05:50:16</td>
+<td>2 · 1</td>
+<td>通过 1/12（8.3%），跌倒 2 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 54.0%，挡板可见率 46.9%，16 秒 · 2 处障碍，触壁 11/12（91.7%），参考通过 5/12（41.7%），前进 183.21 cm，横偏 18.79 cm，滑速 1.41 cm/s</td>
+<td>继续本档配对复测（难度 2，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td style="text-align:right">615</td>
+<td style="text-align:right">59,040</td>
+<td>12-21 05:50:02</td>
+<td>1 · 2</td>
+<td>识别正确 27/32（84.4%），目标 2 克，检出 12/16（75.0%），误报 1/16（6.2%），5 克检出 16/16（100.0%）</td>
+<td>初次测量，继续学习（难度 1，方法 2），效果待验证</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td style="text-align:right">618</td>
+<td style="text-align:right">59,328</td>
+<td>12-21 05:50:27</td>
+<td>1 · 2</td>
+<td>识别正确 8/16（50.0%），目标 2 克，检出 2/8（25.0%），误报 2/8（25.0%），5 克检出 6/8（75.0%），被动识别正确 8/16（50.0%）</td>
+<td>进展停滞，改变策略（难度 1，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td style="text-align:right">545</td>
+<td style="text-align:right">28,924</td>
+<td>12-21 05:50:10</td>
+<td>1 · 1</td>
+<td>通过 11/12（91.7%），跌倒 0 次，参考通过 11/12（91.7%），保留候选，前进 214.40 cm，横偏 25.67 cm，滑速 1.17 cm/s</td>
+<td>仍有进步，继续学习（难度 1，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td style="text-align:right">546</td>
+<td style="text-align:right">29,232</td>
+<td>12-21 05:50:36</td>
+<td>1 · 3</td>
+<td>通过 4/12（33.3%），跌倒 5 次，参考通过 6/12（50.0%），保留原方案，前进 139.41 cm，横偏 53.81 cm，滑速 1.97 cm/s</td>
+<td>初次测量，继续学习（难度 1，方法 3），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">431</td>
+<td style="text-align:right">6,896</td>
+<td>12-21 05:50:43</td>
+<td>3 · 1</td>
+<td>通过 0/8（0.0%），跌倒 1 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）1,600 → 1,600，候选 ToF 有效率 67.2%，挡板可见率 44.2%，40 秒 · 3 处障碍，平均沿程 2.45 / 3.28 米，按序到达终点 5/8（62.5%），触壁 8/8（100.0%），参考通过 1/8（12.5%），相对路线横偏 37.86 cm，滑速 1.84 cm/s</td>
+<td>继续本档配对复测（难度 3，方法 1），效果待验证</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">357</td>
+<td style="text-align:right">17,136</td>
+<td>12-21 05:50:29</td>
+<td>1 · 1</td>
+<td>通过 10/12（83.3%），跌倒 0 次，传感器闭环（GC2093 + ToF 仿真），决策帧（对照 → 候选）960 → 960，候选 ToF 有效率 51.0%，挡板可见率 36.4%，16 秒 · 2 处障碍，触壁 1/12（8.3%），参考通过 7/12（58.3%），保留候选，前进 210.47 cm，横偏 14.47 cm，滑速 1.11 cm/s</td>
+<td>进展停滞，改变策略（难度 1，方法 2），效果待验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3>调整后发生了什么</h3>
+<p>每个方向选最近一次能在下一批核对的升级或换法。两批的难度、方法或起姿可能不同，比例变化不能单独证明策略有效。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>调整时间</th>
+<th>原因与调整</th>
+<th>原批次的难度 · 方法与结果</th>
+<th>下一批的难度 · 方法与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿地抗扰</td>
+<td>12-21 05:49:53</td>
+<td>达到升级标准，提高难度</td>
+<td>3 · 1，12/12（100.0%）</td>
+<td>4 · 1，12/12（100.0%）</td>
+</tr>
+<tr>
+<td>地面变化</td>
+<td>12-21 05:44:51</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，0/12（0.0%）</td>
+<td>1 · 3，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td>12-21 05:48:02</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，8/12（66.7%）</td>
+<td>1 · 3，5/12（41.7%）</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td>12-21 05:49:46</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 1，0/12（0.0%）</td>
+<td>1 · 2，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td>12-21 05:45:21</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，1/12（8.3%）</td>
+<td>1 · 3，2/12（16.7%）</td>
+</tr>
+<tr>
+<td>横坡选步</td>
+<td>12-21 05:00:36</td>
+<td>按计划配对复测，提高难度</td>
+<td>2 · 1，12/12（100.0%）</td>
+<td>3 · 1，11/12（91.7%）</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td>12-21 05:45:47</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，0/12（0.0%）</td>
+<td>1 · 3，0/12（0.0%）</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td>12-21 05:48:08</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 1，24/32（75.0%）</td>
+<td>1 · 2，27/32（84.4%）</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td>12-21 05:46:26</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 1，8/16（50.0%）</td>
+<td>1 · 2，8/16（50.0%）</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td>12-21 05:41:21</td>
+<td>进展停滞，改变策略</td>
+<td>2 · 2，10/12（83.3%）</td>
+<td>2 · 3，10/12（83.3%）</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td>12-21 05:49:24</td>
+<td>进展停滞，改变策略</td>
+<td>1 · 2，1/12（8.3%）</td>
+<td>1 · 3，4/12（33.3%）</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td>12-21 05:33:51</td>
+<td>进展停滞，改变策略</td>
+<td>2 · 2，8/12（66.7%）</td>
+<td>2 · 3，8/12（66.7%）</td>
+</tr>
+</tbody>
+</table></div>
+<h2>GPU 未来状态预测</h2>
+<p>记录状态为已停止。
+单步训练基准中，单线程 CPU 耗时与 GPU 耗时之比为 7.21 倍。该数值仅描述这项测试，整轮仿真还包括采样、物理计算和存盘。
+本期累计完成 574 轮，评估候选 1,947 个，更新本地候选 65 次。</p>
+<p>按完整仿真批次划分训练集与留出集，同一起姿的配对试走留在一起。比较不同观测历史长度、网络宽度和学习率，按留出集各项归一化误差的均值选模。新旧模型在同一组数据上比较，得分更低才更新本地候选。留出集参与选模，最终效果仍需独立验证。
+最近一轮训练 24 批，训练窗口 286,912 个，留出 6 批，留出窗口 64,512 个。</p>
+<p>当前保存模型与匀速外推在最近一轮留出集上的位移误差。前进和横向两个分量分别取绝对误差后求平均，数值越小越好。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>预测时长</th>
+<th style="text-align:right">模型误差 cm</th>
+<th style="text-align:right">匀速外推误差 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2 秒</td>
+<td style="text-align:right">0.237</td>
+<td style="text-align:right">1.347</td>
+</tr>
+<tr>
+<td>1 秒</td>
+<td style="text-align:right">1.363</td>
+<td style="text-align:right">6.865</td>
+</tr>
+</tbody>
+</table></div>
+<p>未来 1 秒内的其他预测项按平均绝对误差计分。峰值倾角 1.769°，平均接触滑速 0.946 cm/s。</p>
+<h2>温度与训练负载</h2>
+<p>北京时间 12-20 07:41:05 起分开温控。系统芯片（SoC）只调 CPU，显卡温度取自 nvidia-smi，只调 GPU。每路降载后各自观察满 10 分钟，互不影响。
+均温超标或 3 分钟内连续 3 次超过 90°C 时，对应训练目标按当前值下调 5%。同一路同时满足两项条件只降一次。</p>
+<h3>系统芯片（SoC）</h3>
+<p>北京时间 12-20 07:41:05 至 12-21 05:50:40，有效读数 4,879 条，瞬时最高 96.6°C。</p>
+<p>当前降载条件之一为完整 10 分钟滑动均温超过 80°C。本路共触发 1 次降载，发送桌面提醒 1 次。
+完整 10 分钟滑动均温最高 80.14°C，最后一次为 71.08°C。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>降载时间（北京时间）</th>
+<th>调整对象</th>
+<th>触发原因</th>
+<th style="text-align:right">触发时均温</th>
+<th style="text-align:right">降载后首个完整 10 分钟均温</th>
+<th>调整后训练目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-20 12:30:50</td>
+<td>仅 CPU</td>
+<td>均温超标</td>
+<td style="text-align:right">80.04°C</td>
+<td style="text-align:right">79.31°C</td>
+<td>CPU 36.22%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>显卡（GPU）</h3>
+<p>北京时间 12-20 07:41:05 至 12-21 05:50:40，有效读数 4,879 条，瞬时最高 67.0°C。</p>
+<p>当前降载条件之一为完整 10 分钟滑动均温超过 80°C。本路共触发 0 次降载，发送桌面提醒 0 次。
+完整 10 分钟滑动均温最高 63.29°C，最后一次为 52.71°C。</p>
+<h2>实验心得与下一问</h2>
+<ol>
+<li>固定本期末模型，在 0.20–0.24 m/s 指令和 0.85–1.00 动作缩放范围做配对试验。用未参与筛选的起步条件，分别记录起步率、首次迈步时间和两秒预测误差。</li>
+<li>哪些信号最早透露 Eva 即将迈步？可以只用起步后前 0.3 秒的躯干速度和姿态，检验能否提前区分行走与近静止，再与单一预测器和匀速法比较。</li>
+</ol>
+<h3>下一期从哪里继续？</h3>
+<p>主线下次启动时会校验最近检查点和仿真资源的摘要。校验通过后，恢复特征映射、累计拟合统计量、预测权重和回合编号。若从本期末正常接续，下一回合编号为 23,464。</p>
+<h2>生成物与磁盘空间</h2>
+<p>主线的 <code>metrics.jsonl</code> 保存逐回合指标，<code>raw/</code> 保存轨迹，<code>state.json</code> 指向最近有效的模型检查点。试验配置见 <code>config.json</code>，可恢复的预测器参数见 <code>checkpoint-*.npz</code>。</p>
+<p>持续探索的逐批判断、后续安排与原始轨迹保留在本机。</p>
+<p>持续探索另有 1 批未完成，中断记录仅保存在本机，不计入完整批次的成绩。</p>
+<p>训练目录外的本地 GPU 样本快照共 801,578,496 字节，额外占用 801,705,984 字节。这部分不计入下表的训练目录大小。</p>
+<p>北京时间 2026-12-21 07:58:18 采样。统计本期训练目录，跨午夜的文件也计入本期。磁盘余量取采样时的可用字节数，百分比按可用空间除以文件系统总容量计算。容量使用十进制单位。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">数量或容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本期文件数</td>
+<td style="text-align:right">183,284 个，其中 NPZ 数据包 68,810 个（含模型快照）</td>
+</tr>
+<tr>
+<td>本期目录大小</td>
+<td style="text-align:right">16.37 GB（16,372,414,276 字节）</td>
+</tr>
+<tr>
+<td>实际占用磁盘空间</td>
+<td style="text-align:right">16.97 GB（16,965,750,784 字节）</td>
+</tr>
+<tr>
+<td>磁盘总容量</td>
+<td style="text-align:right">4.032 TB（4,031,871,553,536 字节）</td>
+</tr>
+<tr>
+<td>磁盘剩余可用空间</td>
+<td style="text-align:right">3.143 TB（3,143,499,730,944 字节）</td>
+</tr>
+<tr>
+<td>剩余百分比</td>
+<td style="text-align:right"><strong>77.97%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>典型失败与对照复盘</h2>
+<p>逐条检查持续探索已完成批次。每个有失败的方向最多选 6 个不同批次，不足时按实际批次数保留。优先展示漏检、误报、原方案通过而新方案未过、跌倒，并兼顾训练与复测。按同一起姿保存整组。案例用于定位问题，频率以全量记录为准。</p>
+<p>入选 109 个案例，含同起姿记录共 447 条。其中 214 条由逐帧指令重放并通过原始字段校验，作为本地补充，单列于常规抽样之外。</p>
+<p>SuperSafe 按观测方式、时长和障碍数分别统计，后续批次仅在相同条件内追踪。传感器闭环的两组均使用模拟传感器，对照采用固定参数。</p>
+<p>19 号按起身策略、观察方式和难度分别统计，同一对试走使用相同起身模型。</p>
+<p>各列为行走未过次数 / 该阶段试走次数。复测只计被评方案，对照单列。辨识列按误报、漏检、主测总数排列，主动试探的被动对照与 5 克迁移测试不计入主测。同一条试走可能既走偏又漏检。主线与 GPU 的预测误差另报。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">训练</th>
+<th style="text-align:right">校准</th>
+<th style="text-align:right">复测</th>
+<th style="text-align:right">对照</th>
+<th style="text-align:right">跌倒</th>
+<th style="text-align:right">误报 / 漏检 / 主测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿地抗扰</td>
+<td style="text-align:right">21,781/37,440</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">6,578/14,040</td>
+<td style="text-align:right">4,464/10,044</td>
+<td style="text-align:right">8,069</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>地面变化</td>
+<td style="text-align:right">29,853/31,200</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">11,111/11,700</td>
+<td style="text-align:right">7,317/7,704</td>
+<td style="text-align:right">7,216</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>再负重记忆 · 第 1 档 · μ 1</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0/16,080</td>
+<td style="text-align:right">0/16,080</td>
+<td style="text-align:right">1/24,120</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>负载抗扰</td>
+<td style="text-align:right">14,730/36,672</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">4,492/13,752</td>
+<td style="text-align:right">3,298/11,292</td>
+<td style="text-align:right">12,066</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>双足抓地</td>
+<td style="text-align:right">34,335/35,680</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">12,951/13,380</td>
+<td style="text-align:right">6,368/6,900</td>
+<td style="text-align:right">15,658</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32</td>
+<td style="text-align:right">12,706/17,154</td>
+<td style="text-align:right">3,939/5,718</td>
+<td style="text-align:right">16,747/22,872</td>
+<td style="text-align:right">8,953/11,436</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>湿滑制动</td>
+<td style="text-align:right">21,661/25,984</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">7,039/9,744</td>
+<td style="text-align:right">4,584/6,444</td>
+<td style="text-align:right">594</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32</td>
+<td style="text-align:right">6,019/17,226</td>
+<td style="text-align:right">1,962/5,742</td>
+<td style="text-align:right">8,219/22,968</td>
+<td style="text-align:right">4,420/11,484</td>
+<td style="text-align:right">4,545</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 1 档 · ±1°</td>
+<td style="text-align:right">150/2,538</td>
+<td style="text-align:right">47/846</td>
+<td style="text-align:right">138/3,384</td>
+<td style="text-align:right">54/1,692</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 2 档 · ±1.5°</td>
+<td style="text-align:right">152/2,286</td>
+<td style="text-align:right">43/762</td>
+<td style="text-align:right">195/3,048</td>
+<td style="text-align:right">86/1,524</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 3 档 · ±2°</td>
+<td style="text-align:right">533/8,298</td>
+<td style="text-align:right">222/2,766</td>
+<td style="text-align:right">830/11,064</td>
+<td style="text-align:right">419/5,532</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>干湿走停</td>
+<td style="text-align:right">23,482/24,448</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">8,659/9,168</td>
+<td style="text-align:right">6,341/6,744</td>
+<td style="text-align:right">3,303</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后低速观察 · 第 1 档 · 墙距 30 cm</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,988/4,176</td>
+<td style="text-align:right">2,931/4,176</td>
+<td style="text-align:right">311</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后扫视 · 第 1 档 · 墙距 30 cm</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,969/4,176</td>
+<td style="text-align:right">2,869/4,176</td>
+<td style="text-align:right">311</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 只转头 · 第 2 档 · 柜边 8 cm</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,512/4,092</td>
+<td style="text-align:right">2,067/4,092</td>
+<td style="text-align:right">134</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 转头并减速 · 第 2 档 · 柜边 8 cm</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,499/4,080</td>
+<td style="text-align:right">2,074/4,080</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">8,066/8,184</td>
+<td style="text-align:right">4,167/8,184</td>
+<td style="text-align:right">446</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>轻载辨识</td>
+<td style="text-align:right">10,605/19,680</td>
+<td style="text-align:right">5,246/9,840</td>
+<td style="text-align:right">10,797/19,680</td>
+<td style="text-align:right">5,679/9,840</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">590 / 4952 / 19680</td>
+</tr>
+<tr>
+<td>主动试探</td>
+<td style="text-align:right">10,472/19,776</td>
+<td style="text-align:right">5,079/9,888</td>
+<td style="text-align:right">5,380/9,888</td>
+<td style="text-align:right">10,726/19,776</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">580 / 3716 / 9888</td>
+</tr>
+<tr>
+<td>陌生坡角</td>
+<td style="text-align:right">7,712/17,440</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">2,222/6,540</td>
+<td style="text-align:right">1,546/4,944</td>
+<td style="text-align:right">2,273</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>复合地形</td>
+<td style="text-align:right">14,176/17,472</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">5,062/6,552</td>
+<td style="text-align:right">4,058/5,208</td>
+<td style="text-align:right">5,930</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.2 秒 · 第 3 档 · 40 秒</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">793/864</td>
+<td style="text-align:right">807/864</td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.4 秒 · 第 3 档 · 40 秒</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">790/864</td>
+<td style="text-align:right">805/864</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 1 秒 · 第 3 档 · 40 秒</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">799/864</td>
+<td style="text-align:right">809/864</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 2 秒 · 第 3 档 · 40 秒</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">794/856</td>
+<td style="text-align:right">801/856</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">2,205/7,728</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1,054/3,864</td>
+<td style="text-align:right">2,393/3,864</td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真）</td>
+<td style="text-align:right">789/840</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">387/420</td>
+<td style="text-align:right">418/420</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>案例与后续验证</h3>
+<p>难度和方法从 1 起算。末列为该方向被评方案的整批复测结果与下一批记录。不同批次的条件可能变化，不能用前后比例单独推断因果。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向 · 批次</th>
+<th>阶段 · 难度 / 方法</th>
+<th>观察到的未达标项</th>
+<th>样本实测</th>
+<th>整批判断与下一批</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿地抗扰 · 14677</td>
+<td>复测 · 5 / 1</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限</td>
+<td>峰值倾角 97.8°，前进 61.1，横偏 61.6 cm。原方案通过，前进 72.5，横偏 15.3 cm，末秒峰值 7.2°</td>
+<td>5/12，进展停滞，改变策略。第 14690 批 4/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 15120</td>
+<td>训练 · 3 / 1</td>
+<td>跌倒、未恢复直立、前进不足</td>
+<td>峰值倾角 124.3°，前进 -29.2，横偏 15.9 cm</td>
+<td>12/12，达到升级标准，提高难度。第 15133 批 12/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 15104</td>
+<td>对照 · 3 / 1</td>
+<td>横偏超限</td>
+<td>前进 82.4，横偏 25.4 cm，末秒峰值 6.9°</td>
+<td>11/12，仍有进步，继续学习。第 15120 批 12/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 14864</td>
+<td>复测 · 5 / 3</td>
+<td>前进不足</td>
+<td>前进 21.5，横偏 25.0 cm，末秒峰值 8.3°。原方案未过，峰值倾角 119.4°，前进 66.6，横偏 38.2 cm</td>
+<td>3/12，达到试验预算，暂停。第 14878 批 12/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 14788</td>
+<td>复测 · 5 / 2</td>
+<td>未恢复直立</td>
+<td>前进 79.6，横偏 17.3 cm，末秒峰值 10.3°</td>
+<td>2/12，初次测量，继续学习。第 14802 批 5/12</td>
+</tr>
+<tr>
+<td>湿地抗扰 · 14634</td>
+<td>复测 · 5 / 3</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限</td>
+<td>峰值倾角 95.3°，前进 82.7，横偏 52.2 cm。原方案通过，前进 57.7，横偏 23.2 cm，末秒峰值 7.3°</td>
+<td>6/12，达到试验预算，暂停。第 14651 批 12/12</td>
+</tr>
+<tr>
+<td>地面变化 · 14937</td>
+<td>复测 · 1 / 2</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 78.3，横偏 46.3 cm。原方案通过，前进 77.0，横偏 18.6 cm</td>
+<td>0/12，初次测量，继续学习。第 14954 批 0/12</td>
+</tr>
+<tr>
+<td>地面变化 · 15100</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒、横偏超限、前进不足</td>
+<td>峰值倾角 120.2°，前进 42.2，横偏 36.8 cm</td>
+<td>0/12，初次测量，继续学习。第 15114 批 1/12</td>
+</tr>
+<tr>
+<td>地面变化 · 15114</td>
+<td>对照 · 1 / 1</td>
+<td>前进不足</td>
+<td>前进 1.1，横偏 0.2 cm</td>
+<td>1/12，仍有进步，继续学习。第 15131 批 0/12</td>
+</tr>
+<tr>
+<td>地面变化 · 15071</td>
+<td>复测 · 1 / 3</td>
+<td>横偏超限</td>
+<td>前进 62.1，横偏 51.7 cm。原方案未过，前进 1.1，横偏 1.1 cm</td>
+<td>0/12，初次测量，继续学习。第 15085 批 0/12</td>
+</tr>
+<tr>
+<td>地面变化 · 14920</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 75.3，横偏 51.0 cm。原方案通过，前进 60.1，横偏 14.9 cm</td>
+<td>0/12，进展停滞，改变策略。第 14937 批 0/12</td>
+</tr>
+<tr>
+<td>地面变化 · 14904</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 69.2，横偏 31.7 cm。原方案通过，前进 66.9，横偏 20.6 cm</td>
+<td>0/12，仍有进步，继续学习。第 14920 批 0/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 15110</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 108.8°，前进 4.4，横偏 27.5 cm。原方案通过，前进 106.7，横偏 8.4 cm，末秒峰值 5.7°</td>
+<td>5/12，初次测量，继续学习。第 15123 批 11/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 15123</td>
+<td>训练 · 1 / 3</td>
+<td>跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 102.3°，前进 50.3，横偏 52.8 cm</td>
+<td>11/12，仍有进步，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>负载抗扰 · 14813</td>
+<td>对照 · 1 / 3</td>
+<td>横偏超限</td>
+<td>前进 66.8，横偏 26.8 cm，末秒峰值 6.0°</td>
+<td>7/12，达到试验预算，暂停。第 14827 批 8/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 14190</td>
+<td>复测 · 1 / 3</td>
+<td>未恢复直立</td>
+<td>前进 88.5，横偏 11.9 cm，末秒峰值 11.4°。原方案未过，峰值倾角 105.7°，前进 -33.0，横偏 28.1 cm</td>
+<td>9/12，初次测量，继续学习。第 14207 批 10/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 15072</td>
+<td>复测 · 1 / 2</td>
+<td>前进不足</td>
+<td>前进 1.3，横偏 1.2 cm，末秒峰值 2.9°。原方案未过，峰值倾角 104.0°，前进 -12.6，横偏 24.2 cm</td>
+<td>0/12，初次测量，继续学习。第 15083 批 9/12</td>
+</tr>
+<tr>
+<td>负载抗扰 · 15097</td>
+<td>复测 · 1 / 2</td>
+<td>原方案通过但新方案未过、跌倒、未恢复直立、横偏超限、前进不足</td>
+<td>峰值倾角 109.3°，前进 29.8，横偏 48.7 cm。原方案通过，前进 98.3，横偏 9.8 cm，末秒峰值 5.7°</td>
+<td>8/12，进展停滞，改变策略。第 15110 批 5/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 11139</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 117.5°，前进 72.6，横偏 35.2 cm。原方案通过，前进 58.0，横偏 17.4 cm</td>
+<td>1/12，初次测量，继续学习。第 11155 批 0/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 15132</td>
+<td>训练 · 1 / 2</td>
+<td>跌倒、横偏超限、前进不足</td>
+<td>峰值倾角 113.9°，前进 18.9，横偏 26.4 cm</td>
+<td>0/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>双足抓地 · 15070</td>
+<td>对照 · 1 / 3</td>
+<td>前进不足</td>
+<td>前进 1.1，横偏 0.4 cm</td>
+<td>0/12，初次测量，继续学习。第 15086 批 0/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 13802</td>
+<td>复测 · 1 / 1</td>
+<td>横偏超限、前进不足</td>
+<td>前进 37.8，横偏 69.2 cm。原方案未过，前进 1.1，横偏 0.5 cm</td>
+<td>5/12，初次测量，继续学习。第 13821 批 0/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 11124</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、前进不足</td>
+<td>前进 1.2，横偏 0.3 cm。原方案通过，前进 89.7，横偏 7.0 cm</td>
+<td>0/12，进展停滞，暂停。第 11139 批 1/12</td>
+</tr>
+<tr>
+<td>双足抓地 · 11112</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、前进不足</td>
+<td>前进 1.1，横偏 0.6 cm。原方案通过，前进 75.0，横偏 6.6 cm</td>
+<td>0/12，初次测量，继续学习。第 11124 批 0/12</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 15094</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 79.7，横偏 37.6 cm。原方案通过，前进 93.4，横偏 23.7 cm</td>
+<td>3/12，按计划配对复测，继续学习。第 15109 批 1/12</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 14325</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒、前进不足</td>
+<td>峰值倾角 114.4°，前进 -35.8，横偏 19.6 cm</td>
+<td>2/12，按计划配对复测，继续学习。第 14341 批 5/12</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 15124</td>
+<td>校准 · 1 / 1</td>
+<td>横偏超限</td>
+<td>前进 83.8，横偏 33.2 cm</td>
+<td>2/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 15048</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 87.8，横偏 30.2 cm。原方案通过，前进 102.5，横偏 18.6 cm</td>
+<td>1/12，按计划配对复测，继续学习。第 15064 批 4/12</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 15019</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 77.6，横偏 43.8 cm。原方案通过，前进 105.9，横偏 17.2 cm</td>
+<td>2/12，按计划配对复测，继续学习。第 15030 批 5/12</td>
+</tr>
+<tr>
+<td>预测选步 · 第 1 档 · μ 0.32 · 14953</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 84.6，横偏 41.0 cm。原方案通过，前进 97.7，横偏 15.9 cm</td>
+<td>3/12，按计划配对复测，继续学习。第 14966 批 1/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 15074</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、跌倒、停步漂移、停步摇摆、复行不足、横偏超限、停前距离不足</td>
+<td>峰值倾角 115.4°，前进 -61.6，横偏 28.4 cm。原方案通过，漂移 1.02，摇摆 0.16，复行 66.2，横偏 8.9 cm</td>
+<td>2/12，初次测量，继续学习。第 15095 批 4/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 15051</td>
+<td>训练 · 1 / 2</td>
+<td>跌倒、停步漂移、停步摇摆、复行不足、横偏超限、停前距离不足</td>
+<td>峰值倾角 115.3°，前进 -15.2，横偏 108.4 cm</td>
+<td>1/12，进展停滞，改变策略。第 15074 批 2/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 15095</td>
+<td>对照 · 1 / 3</td>
+<td>停步漂移、横偏超限</td>
+<td>漂移 4.74，摇摆 0.02，复行 37.4，横偏 25.2 cm</td>
+<td>4/12，仍有进步，继续学习。第 15117 批 4/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 15034</td>
+<td>复测 · 1 / 2</td>
+<td>横偏超限</td>
+<td>漂移 2.44，摇摆 0.41，复行 66.8，横偏 18.7 cm</td>
+<td>3/12，初次测量，继续学习。第 15051 批 1/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 14879</td>
+<td>复测 · 1 / 2</td>
+<td>复行不足</td>
+<td>漂移 1.54，摇摆 0.01，复行 1.0，横偏 5.7 cm</td>
+<td>1/12，仍有进步，继续学习。第 14894 批 3/12</td>
+</tr>
+<tr>
+<td>湿滑制动 · 14594</td>
+<td>复测 · 1 / 2</td>
+<td>停步摇摆</td>
+<td>漂移 2.04，摇摆 1.11，复行 70.2，横偏 7.2 cm</td>
+<td>2/12，初次测量，继续学习。第 14609 批 5/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 15075</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 112.8°，前进 95.3，横偏 30.4 cm。原方案通过，前进 111.8，横偏 10.9 cm</td>
+<td>7/12，按计划配对复测，继续学习。第 15092 批 6/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 15125</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒、横偏超限</td>
+<td>峰值倾角 70.1°，前进 79.5，横偏 42.6 cm</td>
+<td>8/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 15108</td>
+<td>校准 · 1 / 1</td>
+<td>横偏超限</td>
+<td>前进 82.6，横偏 52.6 cm</td>
+<td>5/12，按计划配对复测，继续学习。第 15125 批 8/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 14957</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、跌倒</td>
+<td>峰值倾角 109.2°，前进 84.6，横偏 21.5 cm。原方案通过，前进 89.1，横偏 17.3 cm</td>
+<td>8/12，按计划配对复测，继续学习。第 14976 批 7/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 14929</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限、前进不足</td>
+<td>峰值倾角 111.9°，前进 53.5，横偏 28.5 cm。原方案通过，前进 117.7，横偏 14.1 cm</td>
+<td>8/12，按计划配对复测，继续学习。第 14942 批 7/12</td>
+</tr>
+<tr>
+<td>负载单侧滑 · 第 1 档 · μ 0.32 · 15092</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 73.5，横偏 69.1 cm。原方案通过，前进 118.1，横偏 17.0 cm</td>
+<td>6/12，按计划配对复测，继续学习。第 15108 批 5/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 3 档 · ±2° · 14859</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、跌倒</td>
+<td>峰值倾角 119.7°，前进 74.7，横偏 20.3 cm。原方案通过，前进 103.1，横偏 14.1 cm</td>
+<td>10/12，按计划配对复测，继续学习。第 14903 批 12/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 1 档 · ±1° · 11699</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒</td>
+<td>峰值倾角 121.7°，前进 65.6，横偏 21.0 cm</td>
+<td>11/12，按计划配对复测，继续学习。第 11797 批 12/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 2 档 · ±1.5° · 15122</td>
+<td>对照 · 2 / 1</td>
+<td>横偏超限</td>
+<td>前进 85.5，横偏 26.0 cm</td>
+<td>12/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 3 档 · ±2° · 12987</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、跌倒、横偏超限</td>
+<td>峰值倾角 70.9°，前进 98.4，横偏 32.9 cm。原方案通过，前进 98.3，横偏 19.0 cm</td>
+<td>11/12，按计划配对复测，继续学习。第 14484 批 11/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 2 档 · ±1.5° · 15102</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 102.0，横偏 27.9 cm。原方案通过，前进 83.9，横偏 23.1 cm</td>
+<td>10/12，按计划配对复测，继续学习。第 15122 批 12/12</td>
+</tr>
+<tr>
+<td>双向横坡 · 第 2 档 · ±1.5° · 15078</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 98.1，横偏 33.8 cm。原方案通过，前进 88.0，横偏 5.9 cm</td>
+<td>10/12，按计划配对复测，继续学习。第 15102 批 10/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 15059</td>
+<td>复测 · 1 / 2</td>
+<td>原方案通过但新方案未过、复行不足、横偏超限</td>
+<td>漂移 2.45，摇摆 0.02，复行 -0.6，横偏 99.1 cm。原方案通过，漂移 1.89，摇摆 0.36，复行 72.3，横偏 7.0 cm</td>
+<td>0/12，进展停滞，改变策略。第 15080 批 0/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 15119</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒</td>
+<td>峰值倾角 111.9°，前进 92.1，横偏 12.1 cm</td>
+<td>2/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>干湿走停 · 15101</td>
+<td>对照 · 1 / 3</td>
+<td>横偏超限、停前距离不足</td>
+<td>漂移 2.41，摇摆 0.04，复行 36.0，横偏 43.7 cm</td>
+<td>0/12，进展停滞，暂停。第 15119 批 2/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 15011</td>
+<td>复测 · 1 / 1</td>
+<td>停步漂移、停步摇摆、横偏超限</td>
+<td>漂移 6.81，摇摆 4.89，复行 86.7，横偏 32.5 cm。原方案未过，峰值倾角 120.2°，前进 94.5，横偏 38.5 cm</td>
+<td>0/12，进展停滞，改变策略。第 15033 批 2/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 14687</td>
+<td>复测 · 1 / 1</td>
+<td>复行不足、横偏超限</td>
+<td>漂移 1.19，摇摆 0.04，复行 17.7，横偏 69.0 cm。原方案未过，峰值倾角 116.0°，前进 19.9，横偏 67.3 cm</td>
+<td>0/12，进展停滞，改变策略。第 14706 批 1/12</td>
+</tr>
+<tr>
+<td>干湿走停 · 12784</td>
+<td>复测 · 1 / 1</td>
+<td>停前距离不足</td>
+<td>漂移 1.67，摇摆 0.03，复行 45.9，横偏 12.0 cm。原方案未过，漂移 3.13，摇摆 0.01，复行 21.7，横偏 52.5 cm</td>
+<td>0/12，初次测量，继续学习。第 12807 批 1/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后低速观察 · 第 1 档 · 墙距 30 cm · 15022</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>第 380 步触壁，起身后前进 217.2 cm。原方案通过，未触壁，起身后前进 206.7 cm</td>
+<td>3/12，按计划配对复测，继续学习。第 15061 批 2/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后扫视 · 第 1 档 · 墙距 30 cm · 15002</td>
+<td>对照 · 1 / 1</td>
+<td>触壁、未越过末处障碍</td>
+<td>第 386 步触壁，起身后前进 64.8 cm</td>
+<td>6/12，按计划配对复测，继续学习。第 15038 批 3/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后扫视 · 第 1 档 · 墙距 30 cm · 15082</td>
+<td>复测 · 1 / 1</td>
+<td>未越过末处障碍</td>
+<td>未触壁，起身后前进 92.7 cm。原方案未过，未触壁，起身后前进 90.0 cm</td>
+<td>4/12，按计划配对复测，继续学习。第 15127 批 2/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后扫视 · 第 1 档 · 墙距 30 cm · 15127</td>
+<td>复测 · 1 / 1</td>
+<td>起身后前进不足、未越过末处障碍</td>
+<td>未触壁，起身后前进 -1.0 cm。原方案未过，未触壁，起身后前进 64.8 cm</td>
+<td>2/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后低速观察 · 第 1 档 · 墙距 30 cm · 14746</td>
+<td>复测 · 1 / 1</td>
+<td>再次跌倒、起身后前进不足、未越过末处障碍</td>
+<td>未触壁，起身后前进 -12.4 cm，再次跌倒。原方案未过，未触壁，起身后前进 -12.4 cm，再次跌倒</td>
+<td>2/12，按计划配对复测，继续学习。第 14794 批 3/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 靠墙起身 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · v7 alpha_stand · 起身后扫视 · 第 1 档 · 墙距 30 cm · 14723</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、未越过末处障碍</td>
+<td>未触壁，起身后前进 81.3 cm。原方案通过，未触壁，起身后前进 110.7 cm</td>
+<td>1/12，按计划配对复测，继续学习。第 14772 批 4/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 只转头 · 第 2 档 · 柜边 8 cm · 14641</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁、跌倒、横偏超限</td>
+<td>峰值倾角 128.0°，前进 149.3，横偏 53.5 cm，第 335 步触壁。原方案通过，前进 211.0，横偏 20.9 cm，未触壁</td>
+<td>9/12，按计划配对复测，继续学习。第 14692 批 6/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 转头并减速 · 第 2 档 · 柜边 8 cm · 15105</td>
+<td>对照 · 2 / 1</td>
+<td>触壁</td>
+<td>前进 208.4，横偏 8.0 cm，第 279 步触壁</td>
+<td>7/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 只转头 · 第 2 档 · 柜边 8 cm · 15032</td>
+<td>复测 · 2 / 1</td>
+<td>横偏超限</td>
+<td>前进 225.0，横偏 27.2 cm，未触壁。原方案未过，前进 218.3，横偏 21.0 cm，第 153 步触壁</td>
+<td>6/12，按计划配对复测，继续学习。第 15081 批 9/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 转头并减速 · 第 2 档 · 柜边 8 cm · 13822</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁、跌倒、横偏超限</td>
+<td>峰值倾角 102.0°，前进 187.6，横偏 47.8 cm，第 334 步触壁。原方案通过，前进 208.3，横偏 18.0 cm，未触壁</td>
+<td>6/12，按计划配对复测，继续学习。第 13867 批 8/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 只转头 · 第 2 档 · 柜边 8 cm · 15128</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 210.7，横偏 7.9 cm，第 291 步触壁。原方案通过，前进 210.0，横偏 8.0 cm，未触壁</td>
+<td>10/12，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 柜壁避碰 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 转头并减速 · 第 2 档 · 柜边 8 cm · 14964</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 199.8，横偏 12.8 cm，第 317 步触壁。原方案通过，前进 219.0，横偏 9.3 cm，未触壁</td>
+<td>6/12，按计划配对复测，继续学习。第 15010 批 6/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 15045</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁、跌倒、前进不足</td>
+<td>峰值倾角 105.3°，前进 51.4，横偏 12.9 cm，第 254 步触壁。原方案通过，前进 210.8，横偏 7.0 cm，未触壁</td>
+<td>0/12，按计划配对复测，继续学习。第 15067 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 13768</td>
+<td>对照 · 2 / 1</td>
+<td>触壁</td>
+<td>前进 210.8，横偏 9.3 cm，第 293 步触壁</td>
+<td>1/12，按计划配对复测，继续学习。第 13791 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 13362</td>
+<td>复测 · 2 / 1</td>
+<td>横偏超限</td>
+<td>前进 207.7，横偏 31.0 cm，未触壁。原方案未过，前进 209.0，横偏 12.2 cm，第 276 步触壁</td>
+<td>0/12，按计划配对复测，继续学习。第 13389 批 1/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 15067</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 223.9，横偏 5.0 cm，第 158 步触壁。原方案通过，前进 213.7，横偏 6.0 cm，未触壁</td>
+<td>0/12，按计划配对复测，继续学习。第 15091 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 15023</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 197.8，横偏 8.2 cm，第 106 步触壁。原方案通过，前进 210.1，横偏 5.4 cm，未触壁</td>
+<td>0/12，按计划配对复测，继续学习。第 15045 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 危险预见 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 第 2 档 · 柜边 8 cm · 15005</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 203.9，横偏 18.2 cm，第 105 步触壁。原方案通过，前进 216.6，横偏 8.9 cm，未触壁</td>
+<td>0/12，按计划配对复测，继续学习。第 15023 批 0/12</td>
+</tr>
+<tr>
+<td>轻载辨识 · 14821</td>
+<td>复测 · 1 / 3</td>
+<td>空载误报、横偏超限</td>
+<td>0 g，得分 3.841，阈值 1.921，行走未过</td>
+<td>20/32，初次测量，继续学习。第 14850 批 17/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 15021</td>
+<td>复测 · 1 / 3</td>
+<td>负载漏检、横偏超限</td>
+<td>2 g，得分 -0.3761，阈值 0.211，行走未过</td>
+<td>24/32，初次测量，继续学习。第 15039 批 24/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 15111</td>
+<td>训练 · 1 / 2</td>
+<td>横偏超限</td>
+<td>前进 98.8，横偏 44.4 cm</td>
+<td>27/32，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>轻载辨识 · 14672</td>
+<td>复测 · 1 / 3</td>
+<td>空载误报</td>
+<td>0 g，得分 0.21，阈值 0.1374，行走通过</td>
+<td>23/32，初次测量，继续学习。第 14693 批 19/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 14561</td>
+<td>复测 · 1 / 1</td>
+<td>空载误报、横偏超限</td>
+<td>0 g，得分 0.495，阈值 0.377，行走未过</td>
+<td>24/32，初次测量，继续学习。第 14589 批 19/32</td>
+</tr>
+<tr>
+<td>轻载辨识 · 14510</td>
+<td>复测 · 2 / 3</td>
+<td>空载误报</td>
+<td>0 g，得分 0.6，阈值 0.1613，行走通过</td>
+<td>24/32，初次测量，继续学习。第 14534 批 17/32</td>
+</tr>
+<tr>
+<td>主动试探 · 14745</td>
+<td>复测 · 1 / 2</td>
+<td>空载误报、横偏超限</td>
+<td>0 g，得分 0.847，阈值 0.5698，行走未过</td>
+<td>12/16，仍有进步，继续学习。第 14771 批 8/16</td>
+</tr>
+<tr>
+<td>主动试探 · 15116</td>
+<td>复测 · 1 / 2</td>
+<td>负载漏检、横偏超限</td>
+<td>2 g，得分 0.2895，阈值 0.5422，行走未过</td>
+<td>8/16，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>主动试探 · 15090</td>
+<td>训练 · 1 / 2</td>
+<td>横偏超限</td>
+<td>前进 93.6，横偏 56.2 cm</td>
+<td>8/16，初次测量，继续学习。第 15116 批 8/16</td>
+</tr>
+<tr>
+<td>主动试探 · 14722</td>
+<td>复测 · 1 / 2</td>
+<td>空载误报、横偏超限</td>
+<td>0 g，得分 2.108，阈值 1.699，行走未过</td>
+<td>8/16，初次测量，继续学习。第 14745 批 12/16</td>
+</tr>
+<tr>
+<td>主动试探 · 14695</td>
+<td>复测 · 1 / 1</td>
+<td>空载误报</td>
+<td>0 g，得分 4.788，阈值 2.259，行走通过</td>
+<td>8/16，进展停滞，改变策略。第 14722 批 8/16</td>
+</tr>
+<tr>
+<td>主动试探 · 13704</td>
+<td>复测 · 1 / 3</td>
+<td>空载误报</td>
+<td>0 g，得分 1.122，阈值 0.4239，行走通过</td>
+<td>9/16，进展停滞，暂停。第 13727 批 9/16</td>
+</tr>
+<tr>
+<td>陌生坡角 · 15056</td>
+<td>复测 · 2 / 3</td>
+<td>原方案通过但新方案未过、跌倒、后半程不足、横偏超限</td>
+<td>峰值倾角 113.7°，前进 69.6，横偏 72.5 cm。原方案通过，前进 197.5，横偏 27.8 cm，后半程 74.5 cm，滑速 1.2 cm/s</td>
+<td>4/12，进展停滞，暂停。第 15084 批 8/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 15113</td>
+<td>训练 · 1 / 1</td>
+<td>跌倒、后半程不足、横偏超限</td>
+<td>峰值倾角 107.8°，前进 111.4，横偏 90.0 cm</td>
+<td>11/12，仍有进步，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>陌生坡角 · 15084</td>
+<td>对照 · 1 / 1</td>
+<td>后半程不足</td>
+<td>前进 163.2，横偏 24.8 cm，后半程 46.6 cm，滑速 1.1 cm/s</td>
+<td>8/12，初次测量，继续学习。第 15113 批 11/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 14835</td>
+<td>复测 · 3 / 3</td>
+<td>横偏超限</td>
+<td>前进 208.6，横偏 35.4 cm，后半程 82.2 cm，滑速 1.3 cm/s</td>
+<td>5/12，初次测量，继续学习。第 14860 批 2/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 8910</td>
+<td>复测 · 4 / 2</td>
+<td>前半程不足</td>
+<td>前进 100.3，横偏 13.0 cm，后半程 50.7 cm，滑速 1.0 cm/s。原方案未过，前进 231.3，横偏 73.3 cm，后半程 115.2 cm，滑速 1.3 cm/s</td>
+<td>0/12，进展停滞，改变策略。第 8942 批 2/12</td>
+</tr>
+<tr>
+<td>陌生坡角 · 15025</td>
+<td>复测 · 2 / 3</td>
+<td>原方案通过但新方案未过、跌倒、后半程不足、横偏超限</td>
+<td>峰值倾角 107.7°，前进 93.1，横偏 61.9 cm。原方案通过，前进 187.9，横偏 20.6 cm，后半程 75.9 cm，滑速 1.1 cm/s</td>
+<td>10/12，初次测量，继续学习。第 15056 批 4/12</td>
+</tr>
+<tr>
+<td>复合地形 · 15126</td>
+<td>复测 · 1 / 3</td>
+<td>原方案通过但新方案未过、跌倒、后半程不足、横偏超限</td>
+<td>峰值倾角 133.5°，前进 128.6，横偏 50.3 cm。原方案通过，前进 206.6，横偏 14.8 cm，后半程 104.3 cm，滑速 1.2 cm/s</td>
+<td>4/12，初次测量，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>复合地形 · 15098</td>
+<td>训练 · 1 / 2</td>
+<td>跌倒、前半程不足、后半程不足</td>
+<td>峰值倾角 121.5°，前进 -1.2，横偏 19.2 cm</td>
+<td>1/12，进展停滞，改变策略。第 15126 批 4/12</td>
+</tr>
+<tr>
+<td>复合地形 · 15037</td>
+<td>对照 · 1 / 1</td>
+<td>后半程不足</td>
+<td>前进 134.8，横偏 13.3 cm，后半程 31.5 cm，滑速 1.3 cm/s</td>
+<td>6/12，进展停滞，改变策略。第 15068 批 5/12</td>
+</tr>
+<tr>
+<td>复合地形 · 14781</td>
+<td>复测 · 1 / 1</td>
+<td>横偏超限</td>
+<td>前进 189.8，横偏 39.6 cm，后半程 66.3 cm，滑速 1.2 cm/s</td>
+<td>2/12，初次测量，继续学习。第 14803 批 2/12</td>
+</tr>
+<tr>
+<td>复合地形 · 12669</td>
+<td>复测 · 1 / 2</td>
+<td>前半程不足、后半程不足</td>
+<td>前进 78.3，横偏 34.6 cm，后半程 28.7 cm，滑速 1.6 cm/s。原方案未过，前进 226.2，横偏 82.6 cm，后半程 110.8 cm，滑速 1.1 cm/s</td>
+<td>1/12，初次测量，继续学习。第 12688 批 3/12</td>
+</tr>
+<tr>
+<td>复合地形 · 15068</td>
+<td>复测 · 1 / 2</td>
+<td>原方案通过但新方案未过、跌倒、前半程不足、后半程不足、横偏超限</td>
+<td>峰值倾角 134.8°，前进 9.2，横偏 90.4 cm。原方案通过，前进 192.4，横偏 17.6 cm，后半程 74.7 cm，滑速 1.2 cm/s</td>
+<td>5/12，初次测量，继续学习。第 15098 批 1/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 1 秒 · 第 3 档 · 40 秒 · 15130</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>沿程 3.28 / 3.28 米，最大路线偏差 60.1 cm，已按顺序通过终点，第 584 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 145.7 cm，已按顺序通过终点，未触壁</td>
+<td>0/8，按计划配对复测，继续学习。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.2 秒 · 第 3 档 · 40 秒 · 7901</td>
+<td>对照 · 3 / 1</td>
+<td>触壁、跌倒、未按顺序完成路线</td>
+<td>峰值倾角 117.7°，沿程 1.68 / 3.28 米，最大路线偏差 16.9 cm，未按顺序完成路线，第 631 步触壁</td>
+<td>2/8，按计划配对复测，继续学习。第 8041 批 0/8</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.4 秒 · 第 3 档 · 40 秒 · 14939</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁、未按顺序完成路线</td>
+<td>沿程 0.00 / 3.28 米，最大路线偏差 14.6 cm，未按顺序完成路线，第 631 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 30.5 cm，已按顺序通过终点，未触壁</td>
+<td>2/8，按计划配对复测，继续学习。第 15089 批 2/8</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 2 秒 · 第 3 档 · 40 秒 · 14710</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>沿程 3.28 / 3.28 米，最大路线偏差 38.2 cm，已按顺序通过终点，第 552 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 56.6 cm，已按顺序通过终点，未触壁</td>
+<td>0/8，按计划配对复测，继续学习。第 14863 批 2/8</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.4 秒 · 第 3 档 · 40 秒 · 14347</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁、未按顺序完成路线</td>
+<td>沿程 3.05 / 3.28 米，最大路线偏差 14.2 cm，未按顺序完成路线，第 562 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 107.2 cm，已按顺序通过终点，未触壁</td>
+<td>0/8，按计划配对复测，继续学习。第 14499 批 0/8</td>
+</tr>
+<tr>
+<td>SuperSafe · 湿滑窄道 · 40 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 记忆 0.2 秒 · 第 3 档 · 40 秒 · 14313</td>
+<td>复测 · 3 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>沿程 3.28 / 3.28 米，最大路线偏差 42.6 cm，已按顺序通过终点，第 521 步触壁。原方案通过，沿程 3.28 / 3.28 米，最大路线偏差 77.6 cm，已按顺序通过终点，未触壁</td>
+<td>0/8，按计划配对复测，继续学习。第 14454 批 0/8</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 14481</td>
+<td>复测 · 2 / 2</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 208.0，横偏 9.1 cm，第 206 步触壁。原方案通过，前进 206.4，横偏 11.4 cm，未触壁</td>
+<td>9/12，进展停滞，改变策略。第 14530 批 6/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 14125</td>
+<td>对照 · 3 / 2</td>
+<td>触壁、跌倒、前进不足</td>
+<td>峰值倾角 102.4°，前进 60.1，横偏 13.1 cm，第 228 步触壁</td>
+<td>2/12，仍有进步，继续学习。第 14172 批 2/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 15103</td>
+<td>训练 · 1 / 1</td>
+<td>横偏超限</td>
+<td>前进 193.3，横偏 27.2 cm，未触壁</td>
+<td>10/12，进展停滞，改变策略。尚无后续批次</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 3 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 14172</td>
+<td>复测 · 3 / 2</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 227.4，横偏 8.3 cm，第 148 步触壁。原方案通过，前进 214.9，横偏 6.9 cm，未触壁</td>
+<td>2/12，进展停滞，改变策略。第 14217 批 0/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 13151</td>
+<td>复测 · 2 / 1</td>
+<td>原方案通过但新方案未过、触壁</td>
+<td>前进 194.9，横偏 15.9 cm，第 288 步触壁。原方案通过，前进 211.5，横偏 8.5 cm，未触壁</td>
+<td>6/12，进展停滞，改变策略。第 13194 批 7/12</td>
+</tr>
+<tr>
+<td>SuperSafe · 动态动作预算 · 16 秒 · 2 处障碍 · 传感器闭环（GC2093 + ToF 仿真） · 12947</td>
+<td>复测 · 1 / 1</td>
+<td>原方案通过但新方案未过、横偏超限</td>
+<td>前进 216.7，横偏 40.8 cm，未触壁。原方案通过，前进 215.8，横偏 21.5 cm，未触壁</td>
+<td>11/12，初次测量，继续学习。第 12977 批 10/12</td>
+</tr>
+<tr>
+<td>再负重记忆 · 第 1 档 · μ 1 · 8199</td>
+<td>对照 · 1 / 1</td>
+<td>横偏超限</td>
+<td>前进 108.8，横偏 26.0 cm，末秒峰值 6.1°</td>
+<td>12/12，按计划配对复测，继续学习。第 8214 批 12/12</td>
+</tr>
+</tbody>
+</table></div>
+<p>下一轮先固定失败时的起姿与扰动，逐项改变控制参数，再用未参与筛选的起姿复测。对负载误判，同时对照空载和目标负载，核查检出率上升是否伴随误报增加。</p>
+<p>本期有 48,187 个轨迹包，共 11.035 GB（含中断片段）。轨迹与逐文件校验表只保留在本机。</p>
+<p>公开资料包括网页 <code>index.html</code>、逐回合指标 <code>metrics.csv</code>（位移与误差单位为米）、候选参数 <code>candidates.json</code>、预测器 <code>checkpoint.npz</code>、空间记录 <code>storage.json</code> 和校验表 <code>SHA256SUMS</code>。仿真截图 <code>window.png</code> 对应北京时间 2026-12-21 05:50:00。</p>
+<img class="full" src="data:image/png;base64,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" alt="Eva 仿真截图"></article></section></main>
+<footer class="wrap"><span>MicroDuck　/　Eva 第 008 期　·　离线快照</span><a href="#home">返回首页 ↑</a></footer>
+
+</body></html>
