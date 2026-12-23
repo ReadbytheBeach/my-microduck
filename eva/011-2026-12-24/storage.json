@@ -1,0 +1,16 @@
+{
+  "measured": "2026-12-24T06:32:19+08:00",
+  "logical": 7618700864,
+  "allocated": 7896399872,
+  "files": 86589,
+  "incomplete_batches": 3,
+  "pending_bytes": 265234560,
+  "pending_allocated": 265273344,
+  "npz": 32528,
+  "traces": 22970,
+  "trace_bytes": 5053161509,
+  "total": 4031871553536,
+  "free": 3096361918464,
+  "npz_manifest_sha256": "b66f7901ce8cb9ddfd18c124a8137887679b7e4fed9363e0341c5a2d30f09332",
+  "alert_threshold_percent": null
+}
