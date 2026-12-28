@@ -1,0 +1,16 @@
+{
+  "terrain_order": [
+    "vx",
+    "scale",
+    "yaw"
+  ],
+  "response_order": [
+    "vx",
+    "scale",
+    "yaw_feedback",
+    "side_feedback",
+    "stop_scale"
+  ],
+  "terrain": {},
+  "responses": {}
+}
